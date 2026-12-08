@@ -48,6 +48,62 @@ function familyDefine(device: Device): string {
   return `-DPICKY_FAMILY_${map[device.family] ?? 'PIC14'}`;
 }
 
+/** Candidate Microchip "packs/Microchip" roots, most complete first. */
+function packsBases(cfg: PickyConfig): string[] {
+  const bases: string[] = [];
+  if (cfg.packsDir) {
+    bases.push(cfg.packsDir);
+  }
+  // An installed MPLAB X bundles the full device database under packs/Microchip.
+  const mplabx = path.join(path.sep, 'opt', 'microchip', 'mplabx');
+  try {
+    const vers = fs
+      .readdirSync(mplabx)
+      .filter((v) => /^v[0-9.]+$/i.test(v))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    for (let i = vers.length - 1; i >= 0; i--) {
+      bases.push(path.join(mplabx, vers[i], 'packs', 'Microchip'));
+    }
+  } catch {
+    /* MPLAB X not installed */
+  }
+  const home = process.env.HOME || process.env.USERPROFILE || '';
+  if (home) {
+    bases.push(path.join(home, '.mchp_packs', 'Microchip'));
+  }
+  return bases.filter((b) => {
+    try {
+      return fs.existsSync(b);
+    } catch {
+      return false;
+    }
+  });
+}
+
+/**
+ * Resolve the highest-versioned DFP directory for `packName` that actually
+ * carries the requested compiler's device support (subdir "xc8" or "xc32").
+ * Returns the version directory (e.g. …/PIC16Fxxx_DFP/1.8.167); the caller
+ * appends the subdir. Best-effort: undefined if nothing is found.
+ */
+function findDfpDir(cfg: PickyConfig, packName: string, subdir: string): string | undefined {
+  for (const base of packsBases(cfg)) {
+    const packDir = path.join(base, packName);
+    let versions: string[];
+    try {
+      versions = fs.readdirSync(packDir).filter((v) => fs.existsSync(path.join(packDir, v, subdir)));
+    } catch {
+      continue;
+    }
+    if (versions.length === 0) {
+      continue;
+    }
+    versions.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+    return path.join(packDir, versions[versions.length - 1]);
+  }
+  return undefined;
+}
+
 /** Build a toolchain-specific plan. Throws if the device/compiler combo is unsupported. */
 export function makeBuildPlan(ctx: BuildContext): BuildPlan {
   switch (ctx.cfg.compiler) {
@@ -103,8 +159,18 @@ function xc8Plan(ctx: BuildContext): BuildPlan {
     throw new Error(`Für ${device.name} ist kein XC8-Target (xc8Mcpu) definiert. XC8 deckt PIC10/12/16/18 ab.`);
   }
   const hexPath = path.join(ctx.buildDir, `${ctx.project}.hex`);
+  // XC8 v3+ keeps device support in packs: without -mdfp it aborts with
+  // "no device-support files specified". Resolve it from the device's DFP.
+  const mdfp: string[] = [];
+  if (device.xc8DfpName) {
+    const dfpDir = findDfpDir(cfg, device.xc8DfpName, 'xc8');
+    if (dfpDir) {
+      mdfp.push(`-mdfp=${path.join(dfpDir, 'xc8')}`);
+    }
+  }
   const args = [
     `-mcpu=${device.xc8Mcpu}`,
+    ...mdfp,
     `-DF_CPU=${cfg.clockHz}UL`,
     familyDefine(device),
     '-O2',
@@ -197,29 +263,69 @@ function xc16Plan(ctx: BuildContext): BuildPlan {
 /**
  * Locate a PIC32 Device Family Pack (required by XC32 v5+ for -mprocessor).
  * Honours an explicit configured path; otherwise picks the highest installed
- * version of the device's pack (default PIC32MX_DFP) under ~/.mchp_packs.
+ * version of the device's pack (default PIC32MX_DFP) from the MPLAB X packs or
+ * ~/.mchp_packs.
  */
 function findXc32Dfp(cfg: PickyConfig, device: Device): string | undefined {
   if (cfg.xc32Dfp) {
     return cfg.xc32Dfp;
   }
   const packName = device.xc32DfpName || 'PIC32MX_DFP';
-  const home = process.env.HOME || process.env.USERPROFILE || '';
-  const base = path.join(home, '.mchp_packs', 'Microchip', packName);
-  let versions: string[];
-  try {
-    versions = fs.readdirSync(base).filter((v) => fs.existsSync(path.join(base, v, 'xc32')));
-  } catch {
-    return undefined;
+  // Names the device's xc32 support directory may carry (seen both with and
+  // without the "PIC" prefix across packs).
+  const names = [device.name, device.xc32Mcpu]
+    .filter((s): s is string => !!s)
+    .map((s) => s.toLowerCase());
+
+  for (const base of packsBases(cfg)) {
+    const packDir = path.join(base, packName);
+    let versions: string[];
+    try {
+      versions = fs.readdirSync(packDir);
+    } catch {
+      continue;
+    }
+    versions.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+    for (let i = versions.length - 1; i >= 0; i--) {
+      const verDir = path.join(packDir, versions[i]);
+      // Flat layout (PIC32 MIPS, PIC32CX-SG…): xc32 directly under the version.
+      if (fs.existsSync(path.join(verDir, 'xc32'))) {
+        return verDir;
+      }
+      // Nested layout (PIC32CK, PIC32CM-JH…): <ver>/<sub-variant>/xc32, where the
+      // sub-variant that carries this part has xc32/<deviceName>/.
+      let fallback: string | undefined;
+      let entries: fs.Dirent[];
+      try {
+        entries = fs.readdirSync(verDir, { withFileTypes: true });
+      } catch {
+        continue;
+      }
+      for (const e of entries) {
+        if (!e.isDirectory()) {
+          continue;
+        }
+        const xc32 = path.join(verDir, e.name, 'xc32');
+        if (!fs.existsSync(xc32)) {
+          continue;
+        }
+        fallback = fallback ?? path.join(verDir, e.name);
+        let devDirs: string[];
+        try {
+          devDirs = fs.readdirSync(xc32);
+        } catch {
+          devDirs = [];
+        }
+        if (devDirs.some((d) => names.includes(d.toLowerCase()))) {
+          return path.join(verDir, e.name);
+        }
+      }
+      if (fallback) {
+        return fallback;
+      }
+    }
   }
-  if (versions.length === 0) {
-    return undefined;
-  }
-  // Highest version wins (numeric-aware sort).
-  versions.sort((a, b) =>
-    a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
-  );
-  return path.join(base, versions[versions.length - 1]);
+  return undefined;
 }
 
 function xc32Plan(ctx: BuildContext): BuildPlan {

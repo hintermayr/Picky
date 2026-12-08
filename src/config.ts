@@ -21,6 +21,9 @@ export interface PickyConfig {
   xc32BinDir: string;
   /** Path to the PIC32 Device Family Pack (DFP). Empty = auto-detect. */
   xc32Dfp: string;
+  /** Microchip packs root (…/packs/Microchip) for XC8/XC32 device support.
+   * Empty = auto-detect the installed MPLAB X packs and ~/.mchp_packs. */
+  packsDir: string;
   gpsimPath: string;
   flashTool: 'pk2cmd' | 'ipecmd';
   flashToolPath: string;
@@ -45,6 +48,7 @@ export function getConfig(scope?: vscode.Uri): PickyConfig {
     xc32Path: c.get<string>('xc32Path', 'xc32-gcc'),
     xc32BinDir: c.get<string>('xc32BinDir', ''),
     xc32Dfp: c.get<string>('xc32Dfp', ''),
+    packsDir: c.get<string>('packsDir', ''),
     gpsimPath: c.get<string>('gpsimPath', 'gpsim'),
     flashTool: c.get<'pk2cmd' | 'ipecmd'>('flashTool', 'pk2cmd'),
     flashToolPath: c.get<string>('flashToolPath', 'pk2cmd'),

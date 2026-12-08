@@ -35,6 +35,8 @@ export interface Device {
   sdccProc?: string;
   /** XC8 -mcpu value, e.g. "16F877A". */
   xc8Mcpu?: string;
+  /** Device Family Pack name for XC8 (v3+ needs -mdfp), e.g. "PIC16Fxxx_DFP". */
+  xc8DfpName?: string;
   /** XC16 -mcpu value, e.g. "24FJ128GA010". */
   xc16Mcpu?: string;
   /** XC32 -mprocessor value, e.g. "32MX795F512L". */
