@@ -1,0 +1,1390 @@
+[
+  {
+    "id": "pic12f675",
+    "name": "PIC12F675",
+    "family": "pic14",
+    "sdccProc": "12f675",
+    "xc8Mcpu": "12F675",
+    "gpsim": "p12f675",
+    "flashWords": 1024,
+    "ramBytes": 64,
+    "pins": 8,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 6
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "adc",
+      "timer0",
+      "timer1",
+      "comparator",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "Intern RC (GP4/GP5 I/O)",
+        "options": [
+          {
+            "label": "Intern RC (GP4/GP5 I/O)",
+            "sdcc": "_INTRC_OSC_NOCLKOUT",
+            "xc": "INTRCIO"
+          },
+          {
+            "label": "Extern XT",
+            "sdcc": "_XT_OSC",
+            "xc": "XT"
+          },
+          {
+            "label": "Extern HS",
+            "sdcc": "_HS_OSC",
+            "xc": "HS"
+          }
+        ]
+      },
+      {
+        "setting": "WDTE",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_WDT_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_WDT_ON",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "MCLRE",
+        "label": "MCLR-Pin",
+        "default": "I/O",
+        "options": [
+          {
+            "label": "I/O",
+            "sdcc": "_MCLRE_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "Reset",
+            "sdcc": "_MCLRE_ON",
+            "xc": "ON"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic16f628a",
+    "name": "PIC16F628A",
+    "family": "pic14",
+    "sdccProc": "16f628a",
+    "xc8Mcpu": "16F628A",
+    "gpsim": "p16f628a",
+    "flashWords": 2048,
+    "ramBytes": 224,
+    "pins": 18,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 8
+      },
+      {
+        "name": "B",
+        "bits": 8
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "timer0",
+      "timer1",
+      "timer2",
+      "ccp",
+      "comparator",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "Intern RC (I/O an RA6/RA7)",
+        "options": [
+          {
+            "label": "Intern RC (I/O an RA6/RA7)",
+            "sdcc": "_INTOSC_OSC_NOCLKOUT",
+            "xc": "INTOSCIO"
+          },
+          {
+            "label": "Extern XT",
+            "sdcc": "_XT_OSC",
+            "xc": "XT"
+          },
+          {
+            "label": "Extern HS",
+            "sdcc": "_HS_OSC",
+            "xc": "HS"
+          }
+        ]
+      },
+      {
+        "setting": "WDTE",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_WDT_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_WDT_ON",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "LVP",
+        "label": "Low-Voltage-Programming",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_LVP_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_LVP_ON",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "MCLRE",
+        "label": "MCLR-Pin",
+        "default": "Reset",
+        "options": [
+          {
+            "label": "Reset",
+            "sdcc": "_MCLRE_ON",
+            "xc": "ON"
+          },
+          {
+            "label": "I/O",
+            "sdcc": "_MCLRE_OFF",
+            "xc": "OFF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic16f877a",
+    "name": "PIC16F877A",
+    "family": "pic14",
+    "sdccProc": "16f877a",
+    "xc8Mcpu": "16F877A",
+    "gpsim": "p16f877a",
+    "flashWords": 8192,
+    "ramBytes": 368,
+    "pins": 40,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 6
+      },
+      {
+        "name": "B",
+        "bits": 8
+      },
+      {
+        "name": "C",
+        "bits": 8
+      },
+      {
+        "name": "D",
+        "bits": 8
+      },
+      {
+        "name": "E",
+        "bits": 3
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer0",
+      "timer1",
+      "timer2",
+      "ccp",
+      "spi",
+      "i2c",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "HS",
+        "options": [
+          {
+            "label": "HS",
+            "sdcc": "_HS_OSC",
+            "xc": "HS"
+          },
+          {
+            "label": "XT",
+            "sdcc": "_XT_OSC",
+            "xc": "XT"
+          },
+          {
+            "label": "LP",
+            "sdcc": "_LP_OSC",
+            "xc": "LP"
+          },
+          {
+            "label": "RC",
+            "sdcc": "_RC_OSC",
+            "xc": "RC"
+          }
+        ]
+      },
+      {
+        "setting": "WDTE",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_WDT_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_WDT_ON",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "PWRTE",
+        "label": "Power-up-Timer",
+        "default": "An",
+        "options": [
+          {
+            "label": "An",
+            "sdcc": "_PWRTE_ON",
+            "xc": "ON"
+          },
+          {
+            "label": "Aus",
+            "sdcc": "_PWRTE_OFF",
+            "xc": "OFF"
+          }
+        ]
+      },
+      {
+        "setting": "BOREN",
+        "label": "Brown-out-Reset",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_BODEN_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_BODEN_ON",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "LVP",
+        "label": "Low-Voltage-Programming",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_LVP_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_LVP_ON",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "CP",
+        "label": "Code-Protection",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_CP_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_CP_ALL",
+            "xc": "ON"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic18f4550",
+    "name": "PIC18F4550",
+    "family": "pic16",
+    "sdccProc": "18f4550",
+    "xc8Mcpu": "18F4550",
+    "gpsim": "p18f4550",
+    "flashWords": 16384,
+    "ramBytes": 2048,
+    "pins": 40,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 7
+      },
+      {
+        "name": "B",
+        "bits": 8
+      },
+      {
+        "name": "C",
+        "bits": 8
+      },
+      {
+        "name": "D",
+        "bits": 8
+      },
+      {
+        "name": "E",
+        "bits": 4
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer0",
+      "timer1",
+      "timer2",
+      "timer3",
+      "ccp",
+      "spi",
+      "i2c",
+      "usb",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "HS",
+        "options": [
+          {
+            "label": "HS",
+            "sdcc": "_FOSC_HS_1H",
+            "xc": "HS"
+          },
+          {
+            "label": "HS+PLL (USB)",
+            "sdcc": "_FOSC_HSPLL_HS_1H",
+            "xc": "HSPLL_HS"
+          },
+          {
+            "label": "Intern RC",
+            "sdcc": "_FOSC_INTOSCIO_EC_1H",
+            "xc": "INTOSCIO_EC"
+          }
+        ]
+      },
+      {
+        "setting": "WDT",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_WDT_OFF_2H",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_WDT_ON_2H",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "LVP",
+        "label": "Low-Voltage-Programming",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_LVP_OFF_4L",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_LVP_ON_4L",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "MCLRE",
+        "label": "MCLR-Pin",
+        "default": "Reset",
+        "options": [
+          {
+            "label": "Reset",
+            "sdcc": "_MCLRE_ON_3H",
+            "xc": "ON"
+          },
+          {
+            "label": "I/O",
+            "sdcc": "_MCLRE_OFF_3H",
+            "xc": "OFF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic24fj128ga010",
+    "name": "PIC24FJ128GA010",
+    "family": "pic24",
+    "xc16Mcpu": "24FJ128GA010",
+    "flashWords": 44032,
+    "ramBytes": 8192,
+    "pins": 100,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 16
+      },
+      {
+        "name": "B",
+        "bits": 16
+      },
+      {
+        "name": "C",
+        "bits": 16
+      },
+      {
+        "name": "D",
+        "bits": 16
+      },
+      {
+        "name": "E",
+        "bits": 16
+      },
+      {
+        "name": "F",
+        "bits": 16
+      },
+      {
+        "name": "G",
+        "bits": 16
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer1",
+      "timer2",
+      "timer3",
+      "spi",
+      "i2c",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FNOSC",
+        "label": "Oszillator-Quelle",
+        "default": "Primär",
+        "options": [
+          {
+            "label": "Primär",
+            "xc": "PRI"
+          },
+          {
+            "label": "Schnell-RC (FRC)",
+            "xc": "FRC"
+          },
+          {
+            "label": "FRC+PLL",
+            "xc": "FRCPLL"
+          }
+        ]
+      },
+      {
+        "setting": "POSCMOD",
+        "label": "Primär-Oszillator-Modus",
+        "default": "HS",
+        "options": [
+          {
+            "label": "HS",
+            "xc": "HS"
+          },
+          {
+            "label": "XT",
+            "xc": "XT"
+          },
+          {
+            "label": "Aus",
+            "xc": "NONE"
+          }
+        ]
+      },
+      {
+        "setting": "FWDTEN",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "ICS",
+        "label": "ICD-Pins",
+        "default": "PGx1",
+        "options": [
+          {
+            "label": "PGx1",
+            "xc": "PGx1"
+          },
+          {
+            "label": "PGx2",
+            "xc": "PGx2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dspic33fj128mc802",
+    "name": "dsPIC33FJ128MC802",
+    "family": "dspic",
+    "xc16Mcpu": "33FJ128MC802",
+    "flashWords": 44032,
+    "ramBytes": 16384,
+    "pins": 28,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 5
+      },
+      {
+        "name": "B",
+        "bits": 16
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer1",
+      "timer2",
+      "timer3",
+      "spi",
+      "i2c",
+      "pwm",
+      "qei",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FNOSC",
+        "label": "Oszillator-Quelle",
+        "default": "Schnell-RC (FRC)",
+        "options": [
+          {
+            "label": "Schnell-RC (FRC)",
+            "xc": "FRC"
+          },
+          {
+            "label": "FRC+PLL",
+            "xc": "FRCPLL"
+          },
+          {
+            "label": "Primär",
+            "xc": "PRI"
+          },
+          {
+            "label": "Primär+PLL",
+            "xc": "PRIPLL"
+          }
+        ]
+      },
+      {
+        "setting": "POSCMD",
+        "label": "Primär-Oszillator-Modus",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "NONE"
+          },
+          {
+            "label": "XT",
+            "xc": "XT"
+          },
+          {
+            "label": "HS",
+            "xc": "HS"
+          },
+          {
+            "label": "EC",
+            "xc": "EC"
+          }
+        ]
+      },
+      {
+        "setting": "FWDTEN",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "OSCIOFNC",
+        "label": "OSC2-Pin",
+        "default": "I/O",
+        "options": [
+          {
+            "label": "I/O",
+            "xc": "ON"
+          },
+          {
+            "label": "Takt-Ausgang",
+            "xc": "OFF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic16f84a",
+    "name": "PIC16F84A",
+    "family": "pic14",
+    "sdccProc": "16f84a",
+    "xc8Mcpu": "16F84A",
+    "gpsim": "p16f84a",
+    "flashWords": 1024,
+    "ramBytes": 68,
+    "pins": 18,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 5
+      },
+      {
+        "name": "B",
+        "bits": 8
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "timer0",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "XT",
+        "options": [
+          {
+            "label": "XT",
+            "sdcc": "_XT_OSC",
+            "xc": "XT"
+          },
+          {
+            "label": "HS",
+            "sdcc": "_HS_OSC",
+            "xc": "HS"
+          },
+          {
+            "label": "RC",
+            "sdcc": "_RC_OSC",
+            "xc": "RC"
+          }
+        ]
+      },
+      {
+        "setting": "WDTE",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_WDT_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_WDT_ON",
+            "xc": "ON"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic16f88",
+    "name": "PIC16F88",
+    "family": "pic14",
+    "sdccProc": "16f88",
+    "xc8Mcpu": "16F88",
+    "gpsim": "p16f88",
+    "flashWords": 4096,
+    "ramBytes": 368,
+    "pins": 18,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 8
+      },
+      {
+        "name": "B",
+        "bits": 8
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer0",
+      "timer1",
+      "timer2",
+      "ccp",
+      "spi",
+      "i2c",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "Intern RC",
+        "options": [
+          {
+            "label": "Intern RC",
+            "sdcc": "_INTRC_IO",
+            "xc": "INTOSCIO"
+          },
+          {
+            "label": "HS",
+            "sdcc": "_HS_OSC",
+            "xc": "HS"
+          },
+          {
+            "label": "XT",
+            "sdcc": "_XT_OSC",
+            "xc": "XT"
+          }
+        ]
+      },
+      {
+        "setting": "WDTE",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_WDT_OFF",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_WDT_ON",
+            "xc": "ON"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic18f2550",
+    "name": "PIC18F2550",
+    "family": "pic16",
+    "sdccProc": "18f2550",
+    "xc8Mcpu": "18F2550",
+    "gpsim": "p18f2550",
+    "flashWords": 16384,
+    "ramBytes": 2048,
+    "pins": 28,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 7
+      },
+      {
+        "name": "B",
+        "bits": 8
+      },
+      {
+        "name": "C",
+        "bits": 8
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer0",
+      "timer1",
+      "timer2",
+      "ccp",
+      "spi",
+      "i2c",
+      "usb",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "HS",
+        "options": [
+          {
+            "label": "HS",
+            "sdcc": "_FOSC_HS_1H",
+            "xc": "HS"
+          },
+          {
+            "label": "Intern RC",
+            "sdcc": "_FOSC_INTOSCIO_EC_1H",
+            "xc": "INTOSCIO_EC"
+          }
+        ]
+      },
+      {
+        "setting": "WDT",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_WDT_OFF_2H",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_WDT_ON_2H",
+            "xc": "ON"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic18f4520",
+    "name": "PIC18F4520",
+    "family": "pic16",
+    "sdccProc": "18f4520",
+    "xc8Mcpu": "18F4520",
+    "gpsim": "p18f4520",
+    "flashWords": 16384,
+    "ramBytes": 1536,
+    "pins": 40,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 7
+      },
+      {
+        "name": "B",
+        "bits": 8
+      },
+      {
+        "name": "C",
+        "bits": 8
+      },
+      {
+        "name": "D",
+        "bits": 8
+      },
+      {
+        "name": "E",
+        "bits": 4
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer0",
+      "timer1",
+      "timer2",
+      "timer3",
+      "ccp",
+      "spi",
+      "i2c",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "HS",
+        "options": [
+          {
+            "label": "HS",
+            "sdcc": "_FOSC_HS_1H",
+            "xc": "HS"
+          },
+          {
+            "label": "Intern RC",
+            "sdcc": "_FOSC_INTIO67_1H",
+            "xc": "INTIO67"
+          }
+        ]
+      },
+      {
+        "setting": "WDT",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "sdcc": "_WDT_OFF_2H",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "sdcc": "_WDT_ON_2H",
+            "xc": "ON"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic24fj64ga002",
+    "name": "PIC24FJ64GA002",
+    "family": "pic24",
+    "xc16Mcpu": "24FJ64GA002",
+    "flashWords": 22016,
+    "ramBytes": 8192,
+    "pins": 28,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 4
+      },
+      {
+        "name": "B",
+        "bits": 16
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer1",
+      "timer2",
+      "timer3",
+      "spi",
+      "i2c",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FNOSC",
+        "label": "Oszillator-Quelle",
+        "default": "Schnell-RC (FRC)",
+        "options": [
+          {
+            "label": "Schnell-RC (FRC)",
+            "xc": "FRC"
+          },
+          {
+            "label": "FRC+PLL",
+            "xc": "FRCPLL"
+          },
+          {
+            "label": "Primär",
+            "xc": "PRI"
+          }
+        ]
+      },
+      {
+        "setting": "FWDTEN",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "xc": "ON"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dspic30f4011",
+    "name": "dsPIC30F4011",
+    "family": "dspic",
+    "xc16Mcpu": "30F4011",
+    "flashWords": 24576,
+    "ramBytes": 2048,
+    "pins": 40,
+    "ports": [
+      {
+        "name": "B",
+        "bits": 9
+      },
+      {
+        "name": "C",
+        "bits": 16
+      },
+      {
+        "name": "D",
+        "bits": 4
+      },
+      {
+        "name": "E",
+        "bits": 8
+      },
+      {
+        "name": "F",
+        "bits": 7
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer1",
+      "timer2",
+      "timer3",
+      "spi",
+      "i2c",
+      "pwm",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FOSC",
+        "label": "Oszillator",
+        "default": "Intern FRC",
+        "options": [
+          {
+            "label": "Intern FRC",
+            "xc": "FRC"
+          },
+          {
+            "label": "XT+PLL8",
+            "xc": "XT_PLL8"
+          },
+          {
+            "label": "HS",
+            "xc": "HS"
+          }
+        ]
+      },
+      {
+        "setting": "FWDT",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "WDT_OFF"
+          },
+          {
+            "label": "An",
+            "xc": "WDT_ON"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic32mx795f512l",
+    "name": "PIC32MX795F512L",
+    "family": "pic32",
+    "xc32Mcpu": "32MX795F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "flashWords": 131072,
+    "ramBytes": 131072,
+    "pins": 100,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 16
+      },
+      {
+        "name": "B",
+        "bits": 16
+      },
+      {
+        "name": "C",
+        "bits": 16
+      },
+      {
+        "name": "D",
+        "bits": 16
+      },
+      {
+        "name": "E",
+        "bits": 16
+      },
+      {
+        "name": "F",
+        "bits": 16
+      },
+      {
+        "name": "G",
+        "bits": 16
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer1",
+      "timer2",
+      "timer3",
+      "spi",
+      "i2c",
+      "pwm",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FNOSC",
+        "label": "Taktquelle",
+        "default": "Intern FRC",
+        "options": [
+          {
+            "label": "Intern FRC (8 MHz)",
+            "xc": "FRC"
+          },
+          {
+            "label": "FRC + PLL",
+            "xc": "FRCPLL"
+          },
+          {
+            "label": "Primär-Osz. + PLL",
+            "xc": "PRIPLL"
+          }
+        ]
+      },
+      {
+        "setting": "FPBDIV",
+        "label": "Peripheriebus-Teiler",
+        "default": "1",
+        "options": [
+          {
+            "label": "1",
+            "xc": "DIV_1"
+          },
+          {
+            "label": "2",
+            "xc": "DIV_2"
+          },
+          {
+            "label": "4",
+            "xc": "DIV_4"
+          },
+          {
+            "label": "8",
+            "xc": "DIV_8"
+          }
+        ]
+      },
+      {
+        "setting": "FWDTEN",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "POSCMOD",
+        "label": "Primär-Oszillator",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "OFF"
+          },
+          {
+            "label": "XT",
+            "xc": "XT"
+          },
+          {
+            "label": "HS",
+            "xc": "HS"
+          },
+          {
+            "label": "EC",
+            "xc": "EC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pic32mx250f128b",
+    "name": "PIC32MX250F128B",
+    "family": "pic32",
+    "xc32Mcpu": "32MX250F128B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "flashWords": 32768,
+    "ramBytes": 32768,
+    "pins": 28,
+    "ports": [
+      {
+        "name": "A",
+        "bits": 4
+      },
+      {
+        "name": "B",
+        "bits": 16
+      }
+    ],
+    "peripherals": [
+      "gpio",
+      "uart",
+      "adc",
+      "timer1",
+      "timer2",
+      "spi",
+      "i2c",
+      "interrupt"
+    ],
+    "fuses": [
+      {
+        "setting": "FNOSC",
+        "label": "Taktquelle",
+        "default": "Intern FRC",
+        "options": [
+          {
+            "label": "Intern FRC (8 MHz)",
+            "xc": "FRC"
+          },
+          {
+            "label": "FRC + PLL",
+            "xc": "FRCPLL"
+          },
+          {
+            "label": "Primär-Osz. + PLL",
+            "xc": "PRIPLL"
+          }
+        ]
+      },
+      {
+        "setting": "FPBDIV",
+        "label": "Peripheriebus-Teiler",
+        "default": "1",
+        "options": [
+          {
+            "label": "1",
+            "xc": "DIV_1"
+          },
+          {
+            "label": "2",
+            "xc": "DIV_2"
+          },
+          {
+            "label": "4",
+            "xc": "DIV_4"
+          },
+          {
+            "label": "8",
+            "xc": "DIV_8"
+          }
+        ]
+      },
+      {
+        "setting": "FWDTEN",
+        "label": "Watchdog",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "OFF"
+          },
+          {
+            "label": "An",
+            "xc": "ON"
+          }
+        ]
+      },
+      {
+        "setting": "POSCMOD",
+        "label": "Primär-Oszillator",
+        "default": "Aus",
+        "options": [
+          {
+            "label": "Aus",
+            "xc": "OFF"
+          },
+          {
+            "label": "XT",
+            "xc": "XT"
+          },
+          {
+            "label": "HS",
+            "xc": "HS"
+          },
+          {
+            "label": "EC",
+            "xc": "EC"
+          }
+        ]
+      }
+    ]
+  }
+]

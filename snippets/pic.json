@@ -1,0 +1,44 @@
+{
+  "Picky main": {
+    "prefix": "picky-main",
+    "body": [
+      "#include \"hal.h\"",
+      "#include \"mcc_config.h\"",
+      "",
+      "void main(void)",
+      "{",
+      "    SYSTEM_Initialize();",
+      "",
+      "    for (;;) {",
+      "        $0",
+      "    }",
+      "}"
+    ],
+    "description": "Grundgerüst eines Picky-PIC-Programms"
+  },
+  "HAL Pin als Ausgang": {
+    "prefix": "hal-output",
+    "body": ["HAL_PIN_OUTPUT(${1:B}, ${2:0});"],
+    "description": "Pin als Ausgang konfigurieren"
+  },
+  "HAL Pin schreiben/toggeln": {
+    "prefix": "hal-toggle",
+    "body": ["HAL_PIN_TOGGLE(${1:B}, ${2:0});"],
+    "description": "Ausgangspin umschalten"
+  },
+  "HAL Delay": {
+    "prefix": "hal-delay",
+    "body": ["hal_delay_ms(${1:500});"],
+    "description": "Verzögerung in Millisekunden"
+  },
+  "HAL UART init+print": {
+    "prefix": "hal-uart",
+    "body": ["hal_uart_init(${1:9600}UL);", "hal_uart_puts(\"${2:Hallo}\\r\\n\");"],
+    "description": "UART initialisieren und Text senden"
+  },
+  "HAL ADC lesen": {
+    "prefix": "hal-adc",
+    "body": ["hal_adc_init();", "uint16_t ${1:wert} = hal_adc_read(${2:0});"],
+    "description": "ADC-Kanal einlesen"
+  }
+}

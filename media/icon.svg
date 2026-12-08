@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2a20"/>
+      <stop offset="1" stop-color="#081912"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f8a63"/>
+      <stop offset="1" stop-color="#0B6E4F"/>
+    </linearGradient>
+    <radialGradient id="led" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6cf"/>
+      <stop offset="0.45" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#e3920c"/>
+    </radialGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="128" height="128" rx="26" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="24" fill="none" stroke="#1d5c45" stroke-width="2"/>
+
+  <!-- pins -->
+  <g fill="#9fe6c9">
+    <rect x="30" y="31"  width="10" height="7" rx="2"/>
+    <rect x="30" y="48"  width="10" height="7" rx="2"/>
+    <rect x="30" y="65"  width="10" height="7" rx="2"/>
+    <rect x="30" y="82"  width="10" height="7" rx="2"/>
+    <rect x="88" y="31"  width="10" height="7" rx="2"/>
+    <rect x="88" y="48"  width="10" height="7" rx="2"/>
+    <rect x="88" y="65"  width="10" height="7" rx="2"/>
+    <rect x="88" y="82"  width="10" height="7" rx="2"/>
+  </g>
+
+  <!-- chip body -->
+  <rect x="38" y="28" width="52" height="64" rx="9" fill="url(#chip)" stroke="#073c2b" stroke-width="2"/>
+  <!-- orientation notch -->
+  <path d="M 56 28 a 8 8 0 0 0 16 0 Z" fill="#073c2b"/>
+
+  <!-- mammoth tusks -->
+  <g fill="#f4ecd8" stroke="#cdbf9b" stroke-width="1">
+    <path d="M 57 70 q -9 9 -4 20 q 5 -3 7 -10 q 1 -6 -3 -10 Z"/>
+    <path d="M 71 70 q 9 9 4 20 q -5 -3 -7 -10 q -1 -6 3 -10 Z"/>
+  </g>
+
+  <!-- the blinking LED -->
+  <circle cx="64" cy="52" r="9" fill="url(#led)" filter="url(#glow)"/>
+  <circle cx="61" cy="49" r="2.6" fill="#fffdf4" opacity="0.9"/>
+</svg>

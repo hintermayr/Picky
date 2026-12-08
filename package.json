@@ -1,0 +1,434 @@
+{
+  "name": "picky",
+  "displayName": "Picky — PIC / dsPIC C & Debugger",
+  "description": "C-Entwicklung für PIC10/12/16/18, PIC24/dsPIC, PIC32 (MIPS) und PIC32C (ARM Cortex-M): Build (SDCC, XC8, XC16, XC32), Flash (pk2cmd/MPLAB IPE), Source-Level-Debugging (gpsim/GDB), Toolchain-Installation, Build-Log-Diagnose und Geräte-Import aus Microchip-Packs.",
+  "version": "0.3.0",
+  "publisher": "picky",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hintermayr/Picky.git"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#081912",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "pic",
+    "pic16",
+    "pic18",
+    "pic24",
+    "dspic",
+    "microchip",
+    "sdcc",
+    "xc8",
+    "xc16",
+    "gpsim",
+    "embedded",
+    "microcontroller"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:c",
+    "workspaceContains:**/*.pic.json"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "picky",
+          "title": "Picky",
+          "icon": "media/picky-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "picky": [
+        {
+          "id": "pickyActions",
+          "name": "PIC-Projekt"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "pickyActions",
+        "contents": "C-Entwicklung für PIC / dsPIC / PIC32 (MIPS & ARM).\n\n[Neues Projekt anlegen](command:picky.initProject)\n[Compiler & Ziel-MCU wählen](command:picky.selectDevice)\n[Hardware-Konfigurator](command:picky.configure)\n\n[Build](command:picky.build)\n[Flash auf Gerät](command:picky.flash)\n[Code prüfen](command:picky.check)\n\n[Toolchain-Status](command:picky.showToolchain)\n[IntelliSense einrichten](command:picky.configureIntelliSense)\n[Geräte aus Packs importieren](command:picky.importPacks)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "picky.initProject",
+        "title": "Picky: Neues PIC/dsPIC-Projekt anlegen",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.build",
+        "title": "Picky: Build (kompilieren + linken)",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.clean",
+        "title": "Picky: Clean (Build-Artefakte löschen)",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.flash",
+        "title": "Picky: Flash auf Gerät",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.selectDevice",
+        "title": "Picky: Compiler & Ziel-MCU auswählen",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.configure",
+        "title": "Picky: Hardware-Konfigurator öffnen",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.showToolchain",
+        "title": "Picky: Toolchain-Status anzeigen",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.check",
+        "title": "Picky: Code prüfen (cppcheck)",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.configureIntelliSense",
+        "title": "Picky: IntelliSense/Checker einrichten",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.importPacks",
+        "title": "Picky: Geräte aus Microchip-Packs importieren",
+        "category": "Picky"
+      }
+    ],
+    "configuration": {
+      "title": "Picky",
+      "properties": {
+        "picky.compiler": {
+          "type": "string",
+          "enum": [
+            "sdcc",
+            "xc8",
+            "xc16",
+            "xc32"
+          ],
+          "enumDescriptions": [
+            "SDCC (frei) — PIC10/12/16 (-mpic14) und PIC18 (-mpic16)",
+            "Microchip XC8 — PIC10/12/16/18",
+            "Microchip XC16 — PIC24 und dsPIC33/dsPIC30",
+            "Microchip XC32 — PIC32 (MIPS)"
+          ],
+          "default": "sdcc",
+          "markdownDescription": "Verwendeter C-Compiler. Wähle `xc16` für PIC24/dsPIC, `xc32` für PIC32."
+        },
+        "picky.device": {
+          "type": "string",
+          "default": "pic16f877a",
+          "markdownDescription": "Ziel-MCU, z. B. `pic16f877a`, `pic18f4550`, `pic24fj128ga010`, `dspic33fj128mc802`."
+        },
+        "picky.sdccArch": {
+          "type": "string",
+          "enum": [
+            "pic14",
+            "pic16"
+          ],
+          "enumDescriptions": [
+            "PIC10/12/16 (Baseline/Midrange, 14-Bit-Core)",
+            "PIC18 (16-Bit-Instruktions-Core)"
+          ],
+          "default": "pic14",
+          "markdownDescription": "Nur für SDCC: Port `pic14` (PIC10/12/16) oder `pic16` (PIC18)."
+        },
+        "picky.clockHz": {
+          "type": "number",
+          "default": 4000000,
+          "description": "Taktfrequenz in Hz (für Delay-Makros und Simulator)."
+        },
+        "picky.sdccPath": {
+          "type": "string",
+          "default": "sdcc",
+          "description": "Pfad/Name der SDCC-Executable."
+        },
+        "picky.gputilsBinDir": {
+          "type": "string",
+          "default": "",
+          "description": "Verzeichnis mit gpasm/gplink (gputils). Leer = über PATH suchen."
+        },
+        "picky.xc8Path": {
+          "type": "string",
+          "default": "xc8-cc",
+          "description": "Pfad/Name des XC8-Compilers (xc8-cc)."
+        },
+        "picky.xc16Path": {
+          "type": "string",
+          "default": "xc16-gcc",
+          "description": "Pfad/Name des XC16-Compilers (xc16-gcc)."
+        },
+        "picky.xc16BinDir": {
+          "type": "string",
+          "default": "",
+          "description": "Verzeichnis der XC16-Tools (xc16-gcc, xc16-bin2hex, xc16-gdb). Leer = über PATH."
+        },
+        "picky.xc32Path": {
+          "type": "string",
+          "default": "xc32-gcc",
+          "description": "Pfad/Name des XC32-Compilers (xc32-gcc)."
+        },
+        "picky.xc32BinDir": {
+          "type": "string",
+          "default": "",
+          "description": "Verzeichnis der XC32-Tools (xc32-gcc, xc32-bin2hex, xc32-gdb). Leer = über PATH."
+        },
+        "picky.xc32Dfp": {
+          "type": "string",
+          "default": "",
+          "description": "Pfad zum PIC32 Device Family Pack (DFP), von XC32 v5+ benötigt. Leer = automatisch unter ~/.mchp_packs suchen."
+        },
+        "picky.gpsimPath": {
+          "type": "string",
+          "default": "gpsim",
+          "description": "Pfad/Name des gpsim-Simulators (8-Bit-Debugging)."
+        },
+        "picky.flashTool": {
+          "type": "string",
+          "enum": [
+            "pk2cmd",
+            "ipecmd"
+          ],
+          "default": "pk2cmd",
+          "description": "Programmer-Werkzeug: pk2cmd (PICkit 2, nur 8-Bit) oder ipecmd (MPLAB IPE, alle Familien)."
+        },
+        "picky.flashToolPath": {
+          "type": "string",
+          "default": "pk2cmd",
+          "description": "Pfad/Name des Programmer-Werkzeugs."
+        },
+        "picky.programmer": {
+          "type": "string",
+          "default": "PK4",
+          "description": "Nur ipecmd: Programmer-Kürzel (z. B. PK4, PK3, ICD4, SNAP)."
+        },
+        "picky.outputDir": {
+          "type": "string",
+          "default": "build",
+          "description": "Ausgabeverzeichnis für Build-Artefakte (relativ zum Workspace)."
+        },
+        "picky.extraCFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Zusätzliche Flags, die an den Compiler übergeben werden."
+        },
+        "picky.cppcheckPath": {
+          "type": "string",
+          "default": "cppcheck",
+          "description": "Pfad/Name von cppcheck (statischer Code-Checker)."
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "picky",
+        "required": [
+          "task"
+        ],
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "Auszuführende Picky-Aktion.",
+            "enum": [
+              "build",
+              "clean",
+              "flash"
+            ]
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "sdcc",
+        "owner": "c",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": [
+          {
+            "regexp": "^(.+?):(\\d+):\\s*(warning|error|syntax error)[^:]*:\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "name": "gputils",
+        "owner": "c",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(?:Error|Warning|Message)\\s*\\[\\d+\\]\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "message": 3
+          }
+        ]
+      },
+      {
+        "name": "xc",
+        "owner": "c",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+):\\s*(warning|error|fatal error):\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "name": "cppcheck",
+        "owner": "picky-cppcheck",
+        "severity": "warning",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": [
+          {
+            "regexp": "^(.+?):(\\d+):(\\d+):\\s*(error|warning|style|performance|portability|information):\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 5
+          }
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "c"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "picky-gpsim",
+        "label": "Picky: PIC 8-Bit (gpsim-Simulator)",
+        "program": "./out/debug/debugAdapter.js",
+        "runtime": "node",
+        "languages": [
+          "c"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Pfad zur .cod-Datei (mit Debug-Infos) oder .hex-Datei.",
+                "default": "${workspaceFolder}/build/${workspaceFolderBasename}.cod"
+              },
+              "device": {
+                "type": "string",
+                "description": "gpsim-Prozessorname. Standard: picky.device.",
+                "default": ""
+              },
+              "clockHz": {
+                "type": "number",
+                "description": "Taktfrequenz in Hz. Standard: picky.clockHz."
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Beim Start am ersten Befehl anhalten.",
+                "default": true
+              },
+              "gpsimPath": {
+                "type": "string",
+                "description": "Pfad zu gpsim. Standard: picky.gpsimPath."
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Arbeitsverzeichnis.",
+                "default": "${workspaceFolder}"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "picky-gpsim",
+            "request": "launch",
+            "name": "PIC 8-Bit: gpsim-Simulator",
+            "program": "${workspaceFolder}/build/${workspaceFolderBasename}.cod",
+            "stopOnEntry": true
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Picky: PIC 8-Bit gpsim-Debug",
+            "description": "Debuggt die gebaute .cod-Datei im gpsim-Simulator (PIC10/12/16/18).",
+            "body": {
+              "type": "picky-gpsim",
+              "request": "launch",
+              "name": "PIC 8-Bit: gpsim-Simulator",
+              "program": "^\"\\${workspaceFolder}/build/\\${workspaceFolderBasename}.cod\"",
+              "stopOnEntry": true
+            }
+          }
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "c",
+        "path": "./snippets/pic.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@vscode/debugadapter": "^1.65.0",
+    "@vscode/debugprotocol": "^1.65.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}

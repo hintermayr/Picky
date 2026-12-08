@@ -1,0 +1,30 @@
+---
+title: "C-Programmierung für die PIC-Microcontroller mit Mammut"
+subtitle: "Ein Kompendium — von den Wurzeln der Sprache C bis zur modernen Firmware auf PIC10 bis PIC32"
+author: "Mammut"
+date: "2026"
+lang: de-DE
+documentclass: scrbook
+classoption:
+  - 11pt
+  - twoside
+  - openright
+  - DIV=11
+  - BCOR=8mm
+  - numbers=noenddot
+mainfont: "TeX Gyre Pagella"
+sansfont: "TeX Gyre Heros"
+monofont: "Latin Modern Mono"
+monofontoptions:
+  - "Scale=0.86"
+geometry:
+  - a4paper
+toc: true
+toc-depth: 2
+numbersections: true
+secnumdepth: 2
+linkcolor: pickyAccentD
+urlcolor: pickyAccentD
+toccolor: pickyInk
+colorlinks: true
+...

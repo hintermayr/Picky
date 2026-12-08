@@ -1,0 +1,17 @@
+.vscode/**
+.vscode-test/**
+src/**
+**/tsconfig.json
+**/.gitignore
+**/*.map
+node_modules/**
+!node_modules/@vscode/debugadapter/**
+!node_modules/@vscode/debugprotocol/**
+book/**
+examples/**/build/**
+examples/**/*.hex
+examples/**/*.elf
+examples/**/*.o
+examples/**/*.lst
+examples/**/*.map
+examples/**/*.cof

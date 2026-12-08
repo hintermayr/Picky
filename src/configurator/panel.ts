@@ -1,0 +1,336 @@
+import * as vscode from 'vscode';
+import * as fs from 'fs';
+import * as path from 'path';
+import { getConfig } from '../config';
+import { Device, loadDevices } from '../devices';
+import { generate } from './codegen';
+import { GenConfig, defaultGenConfig } from './model';
+import { Compiler } from '../config';
+
+/**
+ * Give a freshly selected MCU its baseline hardware configuration: write
+ * .picky/mcc.json with the device's fuse defaults and generate
+ * generated/mcc_config.{h,c}, so a build right after choosing the device already
+ * has correct, device-specific config bits. Existing config for the SAME device
+ * is left untouched (we never clobber the user's edits); a config left over from
+ * a DIFFERENT device is replaced, because its fuses/pins would not fit.
+ */
+export async function seedDeviceConfig(
+  folder: vscode.WorkspaceFolder,
+  device: Device,
+  compiler: Compiler,
+  clockHz: number
+): Promise<'kept' | 'seeded'> {
+  const dir = path.join(folder.uri.fsPath, '.picky');
+  const file = path.join(dir, 'mcc.json');
+  try {
+    const saved = JSON.parse(fs.readFileSync(file, 'utf8')) as GenConfig;
+    if (saved.device?.toLowerCase() === device.id.toLowerCase()) {
+      return 'kept';
+    }
+  } catch {
+    /* no (valid) config yet — seed one */
+  }
+  const config = defaultGenConfig(device, compiler, clockHz);
+  await fs.promises.mkdir(dir, { recursive: true });
+  await fs.promises.writeFile(file, JSON.stringify(config, null, 2), 'utf8');
+  const { header, source } = generate(device, config);
+  const genDir = path.join(folder.uri.fsPath, 'generated');
+  await fs.promises.mkdir(genDir, { recursive: true });
+  await fs.promises.writeFile(path.join(genDir, 'mcc_config.h'), header, 'utf8');
+  await fs.promises.writeFile(path.join(genDir, 'mcc_config.c'), source, 'utf8');
+  return 'seeded';
+}
+
+export class ConfiguratorPanel {
+  public static current: ConfiguratorPanel | undefined;
+  private readonly panel: vscode.WebviewPanel;
+  private disposables: vscode.Disposable[] = [];
+
+  static show(ctx: vscode.ExtensionContext, folder: vscode.WorkspaceFolder): void {
+    if (ConfiguratorPanel.current) {
+      ConfiguratorPanel.current.panel.reveal(vscode.ViewColumn.One);
+      return;
+    }
+    const panel = vscode.window.createWebviewPanel(
+      'pickyConfigurator',
+      'Picky Konfigurator',
+      vscode.ViewColumn.One,
+      { enableScripts: true, retainContextWhenHidden: true }
+    );
+    ConfiguratorPanel.current = new ConfiguratorPanel(ctx, folder, panel);
+  }
+
+  private constructor(
+    private readonly ctx: vscode.ExtensionContext,
+    private readonly folder: vscode.WorkspaceFolder,
+    panel: vscode.WebviewPanel
+  ) {
+    this.panel = panel;
+    this.panel.webview.html = this.html();
+    this.panel.onDidDispose(() => this.dispose(), null, this.disposables);
+    this.panel.webview.onDidReceiveMessage((m) => this.onMessage(m), null, this.disposables);
+  }
+
+  private configPath(): string {
+    return path.join(this.folder.uri.fsPath, '.picky', 'mcc.json');
+  }
+
+  private loadSaved(): GenConfig | undefined {
+    try {
+      return JSON.parse(fs.readFileSync(this.configPath(), 'utf8')) as GenConfig;
+    } catch {
+      return undefined;
+    }
+  }
+
+  private devicePayload() {
+    const cfg = getConfig(this.folder.uri);
+    const devices = loadDevices(this.ctx).map((d) => ({ id: d.id, name: d.name, family: d.family }));
+    const saved = this.loadSaved();
+    const current = loadDevices(this.ctx).find((d) => d.id === (saved?.device ?? cfg.device));
+    return {
+      devices,
+      settings: { compiler: cfg.compiler, clockHz: cfg.clockHz, device: cfg.device },
+      saved,
+      device: current,
+    };
+  }
+
+  private async onMessage(m: { type: string; [k: string]: unknown }): Promise<void> {
+    switch (m.type) {
+      case 'ready':
+        this.post({ type: 'init', ...this.devicePayload() });
+        return;
+      case 'selectDevice': {
+        const dev = loadDevices(this.ctx).find((d) => d.id === m.device);
+        this.post({ type: 'device', device: dev });
+        return;
+      }
+      case 'generate':
+        await this.doGenerate(m.config as GenConfig, true);
+        return;
+      case 'save':
+        await this.saveConfig(m.config as GenConfig);
+        vscode.window.showInformationMessage('Picky: Konfiguration gespeichert.');
+        return;
+    }
+  }
+
+  private async saveConfig(config: GenConfig): Promise<void> {
+    const dir = path.join(this.folder.uri.fsPath, '.picky');
+    await fs.promises.mkdir(dir, { recursive: true });
+    await fs.promises.writeFile(this.configPath(), JSON.stringify(config, null, 2), 'utf8');
+    // keep picky.device/compiler/clock in sync
+    const c = vscode.workspace.getConfiguration('picky', this.folder.uri);
+    await c.update('device', config.device, vscode.ConfigurationTarget.WorkspaceFolder);
+    await c.update('compiler', config.compiler, vscode.ConfigurationTarget.WorkspaceFolder);
+    await c.update('clockHz', config.clockHz, vscode.ConfigurationTarget.WorkspaceFolder);
+  }
+
+  private async doGenerate(config: GenConfig, alsoSave: boolean): Promise<void> {
+    const device = loadDevices(this.ctx).find((d) => d.id === config.device);
+    if (!device) {
+      vscode.window.showErrorMessage(`Picky: Gerät ${config.device} unbekannt.`);
+      return;
+    }
+    const { header, source } = generate(device, config);
+    const genDir = path.join(this.folder.uri.fsPath, 'generated');
+    await fs.promises.mkdir(genDir, { recursive: true });
+    await fs.promises.writeFile(path.join(genDir, 'mcc_config.h'), header, 'utf8');
+    await fs.promises.writeFile(path.join(genDir, 'mcc_config.c'), source, 'utf8');
+    if (alsoSave) {
+      await this.saveConfig(config);
+    }
+    const doc = await vscode.workspace.openTextDocument(path.join(genDir, 'mcc_config.c'));
+    await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+    vscode.window.showInformationMessage('Picky: generated/mcc_config.{h,c} erzeugt.');
+  }
+
+  private post(msg: unknown): void {
+    void this.panel.webview.postMessage(msg);
+  }
+
+  dispose(): void {
+    ConfiguratorPanel.current = undefined;
+    this.panel.dispose();
+    while (this.disposables.length) {
+      this.disposables.pop()?.dispose();
+    }
+  }
+
+  private html(): string {
+    const nonce = String(Math.random()).slice(2);
+    const csp = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';`;
+    return `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="${csp}">
+<style>
+  body { font-family: var(--vscode-font-family); color: var(--vscode-foreground); padding: 12px 18px; }
+  h1 { font-size: 1.3em; } h2 { font-size: 1.05em; margin-top: 1.4em; border-bottom: 1px solid var(--vscode-panel-border); padding-bottom: 4px; }
+  .row { display: flex; gap: 10px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+  label { min-width: 150px; }
+  select, input { background: var(--vscode-input-background); color: var(--vscode-input-foreground);
+    border: 1px solid var(--vscode-input-border, transparent); padding: 3px 6px; border-radius: 3px; }
+  input[type=number] { width: 110px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+  th, td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--vscode-panel-border); font-size: 0.92em; }
+  button { background: var(--vscode-button-background); color: var(--vscode-button-foreground);
+    border: none; padding: 6px 14px; border-radius: 3px; cursor: pointer; margin-right: 8px; }
+  button.secondary { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+  .peri { border: 1px solid var(--vscode-panel-border); border-radius: 4px; padding: 8px 12px; margin: 6px 0; }
+  .muted { opacity: 0.7; font-size: 0.9em; }
+  .sticky { position: sticky; top: 0; background: var(--vscode-editor-background); padding: 10px 0; z-index: 2; }
+</style>
+</head>
+<body>
+  <div class="sticky">
+    <h1>⚙️ Picky Hardware-Konfigurator</h1>
+    <button id="gen">Code generieren</button>
+    <button id="save" class="secondary">Nur speichern</button>
+    <span id="status" class="muted"></span>
+  </div>
+
+  <h2>System</h2>
+  <div class="row"><label>Gerät</label><select id="device"></select><span id="devinfo" class="muted"></span></div>
+  <div class="row"><label>Compiler</label>
+    <select id="compiler"><option value="sdcc">SDCC</option><option value="xc8">XC8</option><option value="xc16">XC16</option></select>
+  </div>
+  <div class="row"><label>Taktfrequenz F_CPU (Hz)</label><input type="number" id="clock" value="4000000"></div>
+
+  <h2>Konfigurationsbits (Fuses)</h2>
+  <div id="fuses"></div>
+
+  <h2>Pin-Manager</h2>
+  <table id="pins"><thead><tr><th>Pin</th><th>Richtung</th><th>Init</th><th>Pull-up</th><th>Label</th></tr></thead><tbody></tbody></table>
+
+  <h2>Peripherie</h2>
+  <div id="peripherals"></div>
+
+<script nonce="${nonce}">
+const vscode = acquireVsCodeApi();
+let DEVICE = null;
+let SAVED = null;
+
+function el(tag, attrs={}, ...kids){ const e=document.createElement(tag); for(const k in attrs){ if(k==='value')e.value=attrs[k]; else e.setAttribute(k,attrs[k]); } kids.forEach(c=>e.append(c)); return e; }
+
+window.addEventListener('message', ev => {
+  const m = ev.data;
+  if (m.type === 'init') {
+    const sel = document.getElementById('device');
+    sel.innerHTML = '';
+    m.devices.forEach(d => sel.append(el('option',{value:d.id}, d.name + ' ('+d.family+')')));
+    SAVED = m.saved || null;
+    const initialDev = (SAVED && SAVED.device) || m.settings.device;
+    sel.value = initialDev;
+    document.getElementById('compiler').value = (SAVED && SAVED.compiler) || m.settings.compiler;
+    document.getElementById('clock').value = (SAVED && SAVED.clockHz) || m.settings.clockHz;
+    DEVICE = m.device;
+    renderDevice();
+  } else if (m.type === 'device') {
+    DEVICE = m.device; SAVED = null; renderDevice();
+  }
+});
+
+document.getElementById('device').addEventListener('change', e => {
+  vscode.postMessage({type:'selectDevice', device: e.target.value});
+});
+
+function renderDevice(){
+  if(!DEVICE){ return; }
+  document.getElementById('devinfo').textContent =
+    (DEVICE.pins||'?')+'-Pin · '+(DEVICE.flashWords||'?')+' Flash-Words · '+(DEVICE.ramBytes||'?')+' B RAM';
+  renderFuses(); renderPins(); renderPeripherals();
+}
+
+function renderFuses(){
+  const host = document.getElementById('fuses'); host.innerHTML='';
+  (DEVICE.fuses||[]).forEach(f => {
+    const sel = el('select',{id:'fuse_'+f.setting});
+    f.options.forEach(o => sel.append(el('option',{value:o.label}, o.label)));
+    sel.value = (SAVED && SAVED.fuses && SAVED.fuses[f.setting]) || f.default;
+    host.append(el('div',{class:'row'}, el('label',{}, f.label+' ('+f.setting+')'), sel));
+  });
+}
+
+function renderPins(){
+  const tb = document.querySelector('#pins tbody'); tb.innerHTML='';
+  const savedPins = {}; if(SAVED && SAVED.pins){ SAVED.pins.forEach(p=>savedPins[p.port+p.bit]=p); }
+  (DEVICE.ports||[]).forEach(port => {
+    for(let b=0;b<port.bits;b++){
+      const key = port.name+b; const sp = savedPins[key] || {};
+      const dir = el('select',{'data-port':port.name,'data-bit':b,class:'pdir'});
+      ['unused','in','out','analog'].forEach(d=>dir.append(el('option',{value:d}, d)));
+      dir.value = sp.dir || 'unused';
+      const ini = el('select',{class:'pini'}); ['0','1'].forEach(v=>ini.append(el('option',{value:v},v))); ini.value = String(sp.initial||0);
+      const pu = el('input',{type:'checkbox',class:'ppu'}); if(sp.pullup) pu.setAttribute('checked','');
+      const lbl = el('input',{type:'text',class:'plbl',value: sp.label||''});
+      tb.append(el('tr',{}, el('td',{},'R'+key), el('td',{},dir), el('td',{},ini), el('td',{},pu), el('td',{},lbl)));
+    }
+  });
+}
+
+function peri(id,title,bodyNodes){
+  const box = el('div',{class:'peri'});
+  const cb = el('input',{type:'checkbox',id:'p_'+id});
+  const s = SAVED && SAVED.peripherals && SAVED.peripherals[id];
+  if(s && s.enabled) cb.setAttribute('checked','');
+  box.append(el('div',{class:'row'}, cb, el('label',{style:'min-width:auto;font-weight:bold'}, title)));
+  bodyNodes.forEach(n=>box.append(n)); return box;
+}
+
+function renderPeripherals(){
+  const host = document.getElementById('peripherals'); host.innerHTML='';
+  const per = (DEVICE.peripherals||[]); const S = (SAVED&&SAVED.peripherals)||{};
+  if(per.includes('uart')) host.append(peri('uart','UART / EUSART',[
+    el('div',{class:'row'}, el('label',{},'Baudrate'), el('input',{type:'number',id:'uart_baud',value:(S.uart&&S.uart.baud)||9600}))]));
+  if(per.includes('adc')) host.append(peri('adc','ADC',[
+    el('div',{class:'row muted'}, 'Referenz = Vdd')]));
+  if(per.includes('timer0')) host.append(peri('timer0','Timer0',[
+    el('div',{class:'row'}, el('label',{},'Periode (ms)'), el('input',{type:'number',id:'timer0_ms',value:(S.timer0&&S.timer0.periodMs)||10}))]));
+  if(per.includes('timer1')) host.append(peri('timer1','Timer1',[
+    el('div',{class:'row'}, el('label',{},'Periode (ms)'), el('input',{type:'number',id:'timer1_ms',value:(S.timer1&&S.timer1.periodMs)||100}))]));
+  if(per.includes('pwm')||per.includes('ccp')) host.append(peri('pwm','PWM',[
+    el('div',{class:'row'}, el('label',{},'Frequenz (Hz)'), el('input',{type:'number',id:'pwm_freq',value:(S.pwm&&S.pwm.freqHz)||1000})),
+    el('div',{class:'row'}, el('label',{},'Duty (%)'), el('input',{type:'number',id:'pwm_duty',value:(S.pwm&&S.pwm.dutyPct)||50}))]));
+  if(per.includes('spi')) host.append(peri('spi','SPI',[
+    el('div',{class:'row'}, el('label',{},'Modus'), (()=>{const s=el('select',{id:'spi_master'});s.append(el('option',{value:'1'},'Master'));s.append(el('option',{value:'0'},'Slave'));s.value=(S.spi&&!S.spi.master)?'0':'1';return s;})())]));
+  if(per.includes('i2c')) host.append(peri('i2c','I²C',[
+    el('div',{class:'row'}, el('label',{},'Takt (Hz)'), el('input',{type:'number',id:'i2c_freq',value:(S.i2c&&S.i2c.freqHz)||100000}))]));
+  if(!host.children.length) host.append(el('div',{class:'muted'},'Keine konfigurierbaren Peripherien für dieses Gerät hinterlegt.'));
+}
+
+function num(id,def){ const e=document.getElementById(id); return e?Number(e.value):def; }
+function on(id){ const e=document.getElementById(id); return e?e.checked:false; }
+
+function collect(){
+  const fuses={}; (DEVICE.fuses||[]).forEach(f=>{ fuses[f.setting]=document.getElementById('fuse_'+f.setting).value; });
+  const pins=[];
+  document.querySelectorAll('#pins tbody tr').forEach(tr=>{
+    const dir=tr.querySelector('.pdir'); if(dir.value==='unused')return;
+    pins.push({ port:dir.getAttribute('data-port'), bit:Number(dir.getAttribute('data-bit')), dir:dir.value,
+      initial:Number(tr.querySelector('.pini').value), pullup:tr.querySelector('.ppu').checked, label:tr.querySelector('.plbl').value });
+  });
+  const peripherals={};
+  if(document.getElementById('p_uart')) peripherals.uart={enabled:on('p_uart'),baud:num('uart_baud',9600)};
+  if(document.getElementById('p_adc')) peripherals.adc={enabled:on('p_adc'),refVdd:true};
+  if(document.getElementById('p_timer0')) peripherals.timer0={enabled:on('p_timer0'),periodMs:num('timer0_ms',10)};
+  if(document.getElementById('p_timer1')) peripherals.timer1={enabled:on('p_timer1'),periodMs:num('timer1_ms',100)};
+  if(document.getElementById('p_pwm')) peripherals.pwm={enabled:on('p_pwm'),freqHz:num('pwm_freq',1000),dutyPct:num('pwm_duty',50)};
+  if(document.getElementById('p_spi')) peripherals.spi={enabled:on('p_spi'),master:document.getElementById('spi_master').value==='1'};
+  if(document.getElementById('p_i2c')) peripherals.i2c={enabled:on('p_i2c'),freqHz:num('i2c_freq',100000)};
+  return { device: DEVICE.id, compiler: document.getElementById('compiler').value,
+    clockHz: num('clock',4000000), fuses, pins, peripherals };
+}
+
+document.getElementById('gen').addEventListener('click',()=>{ vscode.postMessage({type:'generate',config:collect()}); });
+document.getElementById('save').addEventListener('click',()=>{ vscode.postMessage({type:'save',config:collect()}); });
+
+vscode.postMessage({type:'ready'});
+</script>
+</body>
+</html>`;
+  }
+}

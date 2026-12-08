@@ -1,0 +1,28 @@
+# Node / build
+node_modules/
+out/
+*.vsix
+.vscode-test/
+
+# Embedded build artifacts
+build/
+*.o
+*.obj
+*.hex
+*.elf
+*.cof
+*.lst
+*.map
+*.d
+
+# Book build output (sources are kept; PDF + rendered diagrams are generated)
+book/picky-buch.pdf
+book/diagrams/out/
+
+# Editor / OS
+.DS_Store
+*.local.json
+.vscode/*.local.json
+
+# Project-local device/config caches
+**/.picky/devices/imported.json

@@ -1,0 +1,3458 @@
+[
+  {
+    "id": "dspic33ak256mps205",
+    "name": "dsPIC33AK256MPS205",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS205"
+  },
+  {
+    "id": "dspic33ak256mps206",
+    "name": "dsPIC33AK256MPS206",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS206"
+  },
+  {
+    "id": "dspic33ak256mps208",
+    "name": "dsPIC33AK256MPS208",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS208"
+  },
+  {
+    "id": "dspic33ak256mps210",
+    "name": "dsPIC33AK256MPS210",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS210"
+  },
+  {
+    "id": "dspic33ak256mps212",
+    "name": "dsPIC33AK256MPS212",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS212"
+  },
+  {
+    "id": "dspic33ak256mps505",
+    "name": "dsPIC33AK256MPS505",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS505"
+  },
+  {
+    "id": "dspic33ak256mps506",
+    "name": "dsPIC33AK256MPS506",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS506"
+  },
+  {
+    "id": "dspic33ak256mps508",
+    "name": "dsPIC33AK256MPS508",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS508"
+  },
+  {
+    "id": "dspic33ak256mps510",
+    "name": "dsPIC33AK256MPS510",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS510"
+  },
+  {
+    "id": "dspic33ak256mps512",
+    "name": "dsPIC33AK256MPS512",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK256MPS512"
+  },
+  {
+    "id": "dspic33ak512mps205",
+    "name": "dsPIC33AK512MPS205",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS205"
+  },
+  {
+    "id": "dspic33ak512mps206",
+    "name": "dsPIC33AK512MPS206",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS206"
+  },
+  {
+    "id": "dspic33ak512mps208",
+    "name": "dsPIC33AK512MPS208",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS208"
+  },
+  {
+    "id": "dspic33ak512mps210",
+    "name": "dsPIC33AK512MPS210",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS210"
+  },
+  {
+    "id": "dspic33ak512mps212",
+    "name": "dsPIC33AK512MPS212",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS212"
+  },
+  {
+    "id": "dspic33ak512mps505",
+    "name": "dsPIC33AK512MPS505",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS505"
+  },
+  {
+    "id": "dspic33ak512mps506",
+    "name": "dsPIC33AK512MPS506",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS506"
+  },
+  {
+    "id": "dspic33ak512mps508",
+    "name": "dsPIC33AK512MPS508",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS508"
+  },
+  {
+    "id": "dspic33ak512mps510",
+    "name": "dsPIC33AK512MPS510",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS510"
+  },
+  {
+    "id": "dspic33ak512mps512",
+    "name": "dsPIC33AK512MPS512",
+    "family": "dspic",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "pwm",
+      "i2c",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc16Mcpu": "PIC33AK512MPS512"
+  },
+  {
+    "id": "pic32cm1216jh01032",
+    "name": "PIC32CM1216JH01032",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM1216JH01032",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32cm1216jh01048",
+    "name": "PIC32CM1216JH01048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM1216JH01048",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32cm2532jh00032",
+    "name": "PIC32CM2532JH00032",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM2532JH00032",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32cm2532jh00048",
+    "name": "PIC32CM2532JH00048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM2532JH00048",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32cm2532jh00064",
+    "name": "PIC32CM2532JH00064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM2532JH00064",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32cm2532jh00100",
+    "name": "PIC32CM2532JH00100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM2532JH00100",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32cm2532jh01032",
+    "name": "PIC32CM2532JH01032",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM2532JH01032",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32cm2532jh01048",
+    "name": "PIC32CM2532JH01048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM2532JH01048",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32cm2532jh01064",
+    "name": "PIC32CM2532JH01064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM2532JH01064",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32cm2532jh01100",
+    "name": "PIC32CM2532JH01100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM2532JH01100",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32cm3204jh00032",
+    "name": "PIC32CM3204JH00032",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM3204JH00032",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 4096,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32cm3204jh00048",
+    "name": "PIC32CM3204JH00048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM3204JH00048",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 4096,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32cm3204jh00064",
+    "name": "PIC32CM3204JH00064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM3204JH00064",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 4096,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32cm5112sg00048",
+    "name": "PIC32CM5112SG00048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5112SG00048",
+    "xc32DfpName": "PIC32CM-SG00_DFP",
+    "ramBytes": 131072
+  },
+  {
+    "id": "pic32cm5112sg00064",
+    "name": "PIC32CM5112SG00064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5112SG00064",
+    "xc32DfpName": "PIC32CM-SG00_DFP",
+    "ramBytes": 131072
+  },
+  {
+    "id": "pic32cm5112sg00100",
+    "name": "PIC32CM5112SG00100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5112SG00100",
+    "xc32DfpName": "PIC32CM-SG00_DFP",
+    "ramBytes": 131072
+  },
+  {
+    "id": "pic32cm5164jh00032",
+    "name": "PIC32CM5164JH00032",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5164JH00032",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32cm5164jh00048",
+    "name": "PIC32CM5164JH00048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5164JH00048",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32cm5164jh00064",
+    "name": "PIC32CM5164JH00064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5164JH00064",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32cm5164jh00100",
+    "name": "PIC32CM5164JH00100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5164JH00100",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32cm5164jh01032",
+    "name": "PIC32CM5164JH01032",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5164JH01032",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32cm5164jh01048",
+    "name": "PIC32CM5164JH01048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5164JH01048",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32cm5164jh01064",
+    "name": "PIC32CM5164JH01064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5164JH01064",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32cm5164jh01100",
+    "name": "PIC32CM5164JH01100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM5164JH01100",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32cm6408jh00032",
+    "name": "PIC32CM6408JH00032",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM6408JH00032",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 8192,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32cm6408jh00048",
+    "name": "PIC32CM6408JH00048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM6408JH00048",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 8192,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32cm6408jh00064",
+    "name": "PIC32CM6408JH00064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM6408JH00064",
+    "xc32DfpName": "PIC32CM-JH_DFP",
+    "ramBytes": 8192,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32cm6408pl10028",
+    "name": "PIC32CM6408PL10028",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM6408PL10028",
+    "xc32DfpName": "PIC32CM-PL_DFP",
+    "ramBytes": 8192,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32cm6408pl10032",
+    "name": "PIC32CM6408PL10032",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM6408PL10032",
+    "xc32DfpName": "PIC32CM-PL_DFP",
+    "ramBytes": 8192,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32cm6408pl10048",
+    "name": "PIC32CM6408PL10048",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM6408PL10048",
+    "xc32DfpName": "PIC32CM-PL_DFP",
+    "ramBytes": 8192,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32cm6408pl10064",
+    "name": "PIC32CM6408PL10064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CM6408PL10064",
+    "xc32DfpName": "PIC32CM-PL_DFP",
+    "ramBytes": 8192,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32cx1025sg41064",
+    "name": "PIC32CX1025SG41064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CX1025SG41064",
+    "xc32DfpName": "PIC32CX-SG41_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32cx1025sg41080",
+    "name": "PIC32CX1025SG41080",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CX1025SG41080",
+    "xc32DfpName": "PIC32CX-SG41_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32cx1025sg41100",
+    "name": "PIC32CX1025SG41100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CX1025SG41100",
+    "xc32DfpName": "PIC32CX-SG41_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32cx1025sg41128",
+    "name": "PIC32CX1025SG41128",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CX1025SG41128",
+    "xc32DfpName": "PIC32CX-SG41_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32cx1025sg61100",
+    "name": "PIC32CX1025SG61100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CX1025SG61100",
+    "xc32DfpName": "PIC32CX-SG61_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32cx1025sg61128",
+    "name": "PIC32CX1025SG61128",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "spi",
+      "uart",
+      "i2c",
+      "timer1",
+      "pwm"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CX1025SG61128",
+    "xc32DfpName": "PIC32CX-SG61_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32cz1038mc70064",
+    "name": "PIC32CZ1038MC70064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "timer1",
+      "i2c",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CZ1038MC70064",
+    "xc32DfpName": "PIC32CZ-MC70_DFP",
+    "ramBytes": 393216,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32cz1038mc70100",
+    "name": "PIC32CZ1038MC70100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "spi",
+      "timer1",
+      "i2c",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CZ1038MC70100",
+    "xc32DfpName": "PIC32CZ-MC70_DFP",
+    "ramBytes": 393216,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32cz2051mc70064",
+    "name": "PIC32CZ2051MC70064",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "timer1",
+      "i2c",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CZ2051MC70064",
+    "xc32DfpName": "PIC32CZ-MC70_DFP",
+    "ramBytes": 524288,
+    "flashWords": 2097152
+  },
+  {
+    "id": "pic32cz2051mc70100",
+    "name": "PIC32CZ2051MC70100",
+    "family": "pic32c",
+    "ports": [],
+    "peripherals": [
+      "spi",
+      "timer1",
+      "i2c",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32CZ2051MC70100",
+    "xc32DfpName": "PIC32CZ-MC70_DFP",
+    "ramBytes": 524288,
+    "flashWords": 2097152
+  },
+  {
+    "id": "pic32mx110f016b",
+    "name": "PIC32MX110F016B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX110F016B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 4096,
+    "flashWords": 16384
+  },
+  {
+    "id": "pic32mx110f016c",
+    "name": "PIC32MX110F016C",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX110F016C",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 4096,
+    "flashWords": 16384
+  },
+  {
+    "id": "pic32mx110f016d",
+    "name": "PIC32MX110F016D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX110F016D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 4096,
+    "flashWords": 16384
+  },
+  {
+    "id": "pic32mx120f032b",
+    "name": "PIC32MX120F032B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX120F032B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32mx120f032c",
+    "name": "PIC32MX120F032C",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX120F032C",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32mx120f032d",
+    "name": "PIC32MX120F032D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX120F032D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32mx120f064h",
+    "name": "PIC32MX120F064H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX120F064H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx130f064b",
+    "name": "PIC32MX130F064B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX130F064B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx130f064c",
+    "name": "PIC32MX130F064C",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX130F064C",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx130f064d",
+    "name": "PIC32MX130F064D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX130F064D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx130f128h",
+    "name": "PIC32MX130F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX130F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx130f128l",
+    "name": "PIC32MX130F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX130F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx130f256b",
+    "name": "PIC32MX130F256B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX130F256B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx130f256d",
+    "name": "PIC32MX130F256D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX130F256D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx150f128b",
+    "name": "PIC32MX150F128B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX150F128B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx150f128c",
+    "name": "PIC32MX150F128C",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX150F128C",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx150f128d",
+    "name": "PIC32MX150F128D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX150F128D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx150f256h",
+    "name": "PIC32MX150F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX150F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx150f256l",
+    "name": "PIC32MX150F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX150F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx154f128b",
+    "name": "PIC32MX154F128B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX154F128B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx154f128d",
+    "name": "PIC32MX154F128D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX154F128D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx170f256b",
+    "name": "PIC32MX170F256B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX170F256B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx170f256d",
+    "name": "PIC32MX170F256D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX170F256D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx170f512h",
+    "name": "PIC32MX170F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX170F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx170f512l",
+    "name": "PIC32MX170F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX170F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx174f256b",
+    "name": "PIC32MX174F256B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX174F256B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx174f256d",
+    "name": "PIC32MX174F256D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX174F256D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx210f016b",
+    "name": "PIC32MX210F016B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX210F016B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 4096,
+    "flashWords": 16384
+  },
+  {
+    "id": "pic32mx210f016c",
+    "name": "PIC32MX210F016C",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX210F016C",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 4096,
+    "flashWords": 16384
+  },
+  {
+    "id": "pic32mx210f016d",
+    "name": "PIC32MX210F016D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX210F016D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 4096,
+    "flashWords": 16384
+  },
+  {
+    "id": "pic32mx220f032b",
+    "name": "PIC32MX220F032B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX220F032B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32mx220f032c",
+    "name": "PIC32MX220F032C",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX220F032C",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32mx220f032d",
+    "name": "PIC32MX220F032D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX220F032D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32mx230f064b",
+    "name": "PIC32MX230F064B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX230F064B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx230f064c",
+    "name": "PIC32MX230F064C",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX230F064C",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx230f064d",
+    "name": "PIC32MX230F064D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX230F064D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx230f128h",
+    "name": "PIC32MX230F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX230F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx230f128l",
+    "name": "PIC32MX230F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX230F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx230f256b",
+    "name": "PIC32MX230F256B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX230F256B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx230f256d",
+    "name": "PIC32MX230F256D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX230F256D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx250f128b",
+    "name": "PIC32MX250F128B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX250F128B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx250f128c",
+    "name": "PIC32MX250F128C",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX250F128C",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx250f128d",
+    "name": "PIC32MX250F128D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX250F128D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx250f256h",
+    "name": "PIC32MX250F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX250F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx250f256l",
+    "name": "PIC32MX250F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX250F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx254f128b",
+    "name": "PIC32MX254F128B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX254F128B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx254f128d",
+    "name": "PIC32MX254F128D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX254F128D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx270f256b",
+    "name": "PIC32MX270F256B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX270F256B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx270f256d",
+    "name": "PIC32MX270F256D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX270F256D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx270f512h",
+    "name": "PIC32MX270F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX270F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx270f512l",
+    "name": "PIC32MX270F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX270F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx274f256b",
+    "name": "PIC32MX274F256B",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX274F256B",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx274f256d",
+    "name": "PIC32MX274F256D",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX274F256D",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx320f032h",
+    "name": "PIC32MX320F032H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX320F032H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32mx320f064h",
+    "name": "PIC32MX320F064H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX320F064H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx320f128h",
+    "name": "PIC32MX320F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX320F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx320f128l",
+    "name": "PIC32MX320F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX320F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx330f064h",
+    "name": "PIC32MX330F064H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX330F064H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx330f064l",
+    "name": "PIC32MX330F064L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX330F064L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx340f128h",
+    "name": "PIC32MX340F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX340F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx340f128l",
+    "name": "PIC32MX340F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX340F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx340f256h",
+    "name": "PIC32MX340F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX340F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx340f512h",
+    "name": "PIC32MX340F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX340F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx350f128h",
+    "name": "PIC32MX350F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX350F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx350f128l",
+    "name": "PIC32MX350F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX350F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx350f256h",
+    "name": "PIC32MX350F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX350F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx350f256l",
+    "name": "PIC32MX350F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX350F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx360f256l",
+    "name": "PIC32MX360F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX360F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx360f512l",
+    "name": "PIC32MX360F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX360F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx370f512h",
+    "name": "PIC32MX370F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX370F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 131072,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx370f512l",
+    "name": "PIC32MX370F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX370F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 131072,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx420f032h",
+    "name": "PIC32MX420F032H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX420F032H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 8192,
+    "flashWords": 32768
+  },
+  {
+    "id": "pic32mx430f064h",
+    "name": "PIC32MX430F064H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX430F064H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx430f064l",
+    "name": "PIC32MX430F064L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX430F064L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx440f128h",
+    "name": "PIC32MX440F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX440F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx440f128l",
+    "name": "PIC32MX440F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX440F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx440f256h",
+    "name": "PIC32MX440F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX440F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx440f512h",
+    "name": "PIC32MX440F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX440F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx450f128h",
+    "name": "PIC32MX450F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX450F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx450f128l",
+    "name": "PIC32MX450F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX450F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx450f256h",
+    "name": "PIC32MX450F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX450F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx450f256l",
+    "name": "PIC32MX450F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX450F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx460f256l",
+    "name": "PIC32MX460F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX460F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx460f512l",
+    "name": "PIC32MX460F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX460F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx470f512h",
+    "name": "PIC32MX470F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX470F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 131072,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx470f512l",
+    "name": "PIC32MX470F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX470F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 131072,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx530f128h",
+    "name": "PIC32MX530F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX530F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx530f128l",
+    "name": "PIC32MX530F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX530F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx534f064h",
+    "name": "PIC32MX534F064H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX534F064H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx534f064l",
+    "name": "PIC32MX534F064L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX534F064L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 16384,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx550f256h",
+    "name": "PIC32MX550F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX550F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx550f256l",
+    "name": "PIC32MX550F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX550F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx564f064h",
+    "name": "PIC32MX564F064H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX564F064H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx564f064l",
+    "name": "PIC32MX564F064L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX564F064L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx564f128h",
+    "name": "PIC32MX564F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX564F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx564f128l",
+    "name": "PIC32MX564F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX564F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx570f512h",
+    "name": "PIC32MX570F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX570F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx570f512l",
+    "name": "PIC32MX570F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX570F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx575f256h",
+    "name": "PIC32MX575F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX575F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx575f256l",
+    "name": "PIC32MX575F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX575F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx575f512h",
+    "name": "PIC32MX575F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX575F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx575f512l",
+    "name": "PIC32MX575F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX575F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx664f064h",
+    "name": "PIC32MX664F064H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX664F064H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx664f064l",
+    "name": "PIC32MX664F064L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX664F064L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 65536
+  },
+  {
+    "id": "pic32mx664f128h",
+    "name": "PIC32MX664F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX664F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx664f128l",
+    "name": "PIC32MX664F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX664F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx675f256h",
+    "name": "PIC32MX675F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX675F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx675f256l",
+    "name": "PIC32MX675F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX675F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx675f512h",
+    "name": "PIC32MX675F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX675F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx675f512l",
+    "name": "PIC32MX675F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX675F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx695f512h",
+    "name": "PIC32MX695F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX695F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 131072,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx695f512l",
+    "name": "PIC32MX695F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX695F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 131072,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx764f128h",
+    "name": "PIC32MX764F128H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX764F128H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx764f128l",
+    "name": "PIC32MX764F128L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX764F128L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 32768,
+    "flashWords": 131072
+  },
+  {
+    "id": "pic32mx775f256h",
+    "name": "PIC32MX775F256H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX775F256H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx775f256l",
+    "name": "PIC32MX775F256L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX775F256L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 262144
+  },
+  {
+    "id": "pic32mx775f512h",
+    "name": "PIC32MX775F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX775F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx775f512l",
+    "name": "PIC32MX775F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX775F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 65536,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx795f512h",
+    "name": "PIC32MX795F512H",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX795F512H",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 131072,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mx795f512l",
+    "name": "PIC32MX795F512L",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MX795F512L",
+    "xc32DfpName": "PIC32MX_DFP",
+    "ramBytes": 131072,
+    "flashWords": 524288
+  },
+  {
+    "id": "pic32mz1025w104132",
+    "name": "PIC32MZ1025W104132",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MZ1025W104132",
+    "xc32DfpName": "PIC32MZ-W_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "pic32mz2051w104132",
+    "name": "PIC32MZ2051W104132",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "32MZ2051W104132",
+    "xc32DfpName": "PIC32MZ-W_DFP",
+    "ramBytes": 524288,
+    "flashWords": 2097152
+  },
+  {
+    "id": "wfi32e01",
+    "name": "WFI32E01",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "WFI32E01",
+    "xc32DfpName": "PIC32MZ-W_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "wfi32e02",
+    "name": "WFI32E02",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "WFI32E02",
+    "xc32DfpName": "PIC32MZ-W_DFP",
+    "ramBytes": 262144,
+    "flashWords": 1048576
+  },
+  {
+    "id": "wfi32e03",
+    "name": "WFI32E03",
+    "family": "pic32",
+    "ports": [],
+    "peripherals": [
+      "adc",
+      "i2c",
+      "pwm",
+      "spi",
+      "timer1",
+      "uart"
+    ],
+    "fuses": [],
+    "xc32Mcpu": "WFI32E03",
+    "xc32DfpName": "PIC32MZ-W_DFP",
+    "ramBytes": 524288,
+    "flashWords": 2097152
+  }
+]

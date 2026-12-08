@@ -1,0 +1,101 @@
+% ===========================================================================
+%  Picky-Buch — LaTeX-Preamble (xelatex, scrbook/KOMA)
+%  Wird von pandoc über -H eingebunden. Satz: TeX Gyre Pagella / Heros / LM Mono.
+% ===========================================================================
+
+% ---- Schrift & Mikrotypografie ----
+\usepackage{microtype}
+\usepackage{ragged2e}
+
+% ---- Farben ----
+\usepackage{xcolor}
+\definecolor{pickyInk}{HTML}{1A1A1A}       % Fließtext fast-schwarz
+\definecolor{pickyAccent}{HTML}{0B6E4F}    % Akzent (Grün)
+\definecolor{pickyAccentD}{HTML}{084A35}
+\definecolor{pickyGray}{HTML}{6B7280}
+\definecolor{codeBg}{HTML}{F6F8FA}
+\definecolor{codeKw}{HTML}{0B6E4F}
+\definecolor{codeCmt}{HTML}{6B7280}
+\definecolor{codeStr}{HTML}{9A3412}
+\definecolor{codeNum}{HTML}{1D4ED8}
+\definecolor{ruleGray}{HTML}{D1D5DB}
+
+% ---- Grafik / TikZ ----
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,calc,fit,backgrounds,decorations.pathreplacing,chains,matrix}
+\usepackage{float}
+
+% ---- Code-Listings (pandoc --listings erzeugt lstlisting) ----
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  backgroundcolor=\color{codeBg},
+  frame=leftline,
+  framerule=1.4pt,
+  rulecolor=\color{pickyAccent},
+  xleftmargin=1.2em,
+  framexleftmargin=1.2em,
+  aboveskip=1.1em,
+  belowskip=1.1em,
+  keywordstyle=\color{codeKw}\bfseries,
+  commentstyle=\color{codeCmt}\itshape,
+  stringstyle=\color{codeStr},
+  numberstyle=\color{pickyGray}\ttfamily\footnotesize,
+  numbers=left,
+  numbersep=10pt,
+  tabsize=4,
+  captionpos=b,
+}
+% Zusätzliche Schlüsselwörter (PIC/Register/Compiler-Spezifika)
+\lstset{morekeywords={uint8_t,uint16_t,uint32_t,int8_t,int16_t,int32_t,__sfr,__code,__at,__interrupt,__builtin_disable_interrupts,__builtin_enable_interrupts,TRISA,TRISB,TRISC,TRISD,LATA,LATB,LATC,LATD,PORTA,PORTB,PORTC,PORTD}}
+
+% ---- Kapitel-Epigraphe (Roman-Charakter) ----
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.62\textwidth}
+\renewcommand{\epigraphflush}{flushright}
+\renewcommand{\textflush}{flushepinormal}
+\renewcommand{\epigraphrule}{0pt}
+\renewcommand{\sourceflush}{flushright}
+
+% ---- Kopf-/Fußzeile ----
+\usepackage[automark,headsepline]{scrlayer-scrpage}
+\clearpairofpagestyles
+\automark[section]{chapter}
+\ihead{}
+\ohead{\small\textsc{\headmark}}
+\cfoot[\pagemark]{\pagemark}
+\setkomafont{pagehead}{\normalfont\sffamily\color{pickyGray}}
+\setkomafont{pagenumber}{\normalfont\sffamily\color{pickyGray}}
+
+% ---- Überschriften in Serifenlos ----
+\addtokomafont{disposition}{\sffamily}
+\addtokomafont{chapter}{\color{pickyAccentD}}
+\addtokomafont{section}{\color{pickyAccentD}}
+
+% ---- Merk-/Hinweiskästen ----
+\usepackage[most]{tcolorbox}
+\newtcolorbox{hinweis}[1][Hinweis]{
+  enhanced, breakable, colback=codeBg, colframe=pickyAccent,
+  boxrule=0.6pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries\color{white},
+  coltitle=white, title={#1}, attach title to upper=\quad }
+\newtcolorbox{werkstatt}[1][Werkstatt]{
+  enhanced, breakable, colback=white, colframe=pickyAccentD,
+  boxrule=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries\color{white},
+  coltitle=white, title={#1} }
+
+% ---- Diverses ----
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\usepackage{booktabs}
+\raggedbottom
+
+% ---- Kapitelanfang nicht einrücken, sonst klassischer Erstzeileneinzug ----
+\usepackage{indentfirst}
