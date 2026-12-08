@@ -90,6 +90,12 @@
   boxrule=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
   fonttitle=\sffamily\bfseries\color{white},
   coltitle=white, title={#1} }
+% Lösungskasten: dezent abgesetzt, für ausgearbeitete Lösungen zu den Aufgaben.
+\newtcolorbox{loesung}[1][Lösung]{
+  enhanced, breakable, colback=pickyAccent!6, colframe=pickyAccent!55,
+  boxrule=0.5pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  sharp corners=downhill, fonttitle=\sffamily\bfseries\color{pickyAccentD},
+  coltitle=pickyAccentD, title={#1}, attach title to upper=\quad }
 
 % ---- Diverses ----
 \usepackage{enumitem}
