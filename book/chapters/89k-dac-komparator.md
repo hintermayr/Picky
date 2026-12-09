@@ -85,5 +85,6 @@ Entscheidung oder eine Ausgabe --- und wie eilig?`` führt direkt zur richtigen.
 Damit ist der Werkzeugkasten gefüllt: vom Kommando-Interpreter über Tabellen und Zufall bis zur
 analogen Ausgabe. Mehr noch als einzelne Techniken zählt die Haltung, die sie verbindet --- die
 einfachste Lösung wählen, die die Aufgabe erfüllt, jeder Eingabe misstrauen, und messen statt
-glauben. Mit dieser Haltung und den Referenzen der folgenden Anhänge in der Hand sind Sie gerüstet,
-eigene Firmware zu schreiben. Genau dahin wollte dieses Buch Sie bringen.
+glauben. Ein letzter Teil wendet diese Haltung auf vier Dinge an, die in keiner Firmware-Praxis
+fehlen: das Datenblatt zu lesen, Daten über den Draht zu verpacken, ein echtes Feldbus-Protokoll zu
+sprechen und Geräte sicher aus der Ferne zu aktualisieren.
