@@ -1,5 +1,22 @@
 # Änderungen
 
+## 0.4.5
+
+**PIC32C (ARM Cortex-M) ist peripherieseitig komplett: ADC, Timer, PWM echt.**
+
+- `hal_adc` auf PIC32C: echter ADC0 (12 Bit, single-ended gegen Masse), Takt
+  APB+GCLK0, Prescaler /16, Referenz INTVCC1. `channel` = AINx (MUXPOS); der
+  Analog-Pin ist per Pin-Mux (Funktion B) zu legen.
+- `hal_timer1` auf PIC32C: periodischer Poll-Timer über TC0 (16-Bit-MFRQ,
+  Prescaler 1:1024, Poll über MC0-Flag).
+- `hal_pwm` auf PIC32C: PWM über einen TC im MPWM-Modus (CC0=Periode,
+  CC1=Tastverhältnis, Ausgang WO[1]). Instanz/Pin über `PICKY_PWM_TC` und
+  `PICKY_PWM_WO_{GROUP,PIN,FUNC}`.
+- Verifiziert: PIC32CM1216JH01032 kompiliert die komplette HAL (GPIO, Delay,
+  IRQ, UART, SPI, I²C, ADC, Timer, PWM) sauber (-Wall -Wextra) bis `.hex`.
+
+Damit sind auf PIC32C alle HAL-Peripherien echt umgesetzt.
+
 ## 0.4.4
 
 **SERCOM SPI- und I²C-Master für PIC32C (ARM Cortex-M) — register-genau.**

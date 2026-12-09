@@ -61,11 +61,52 @@ uint8_t hal_timer1_expired(void)
     return 0;
 }
 #elif defined(PICKY_ARM)
-/* PIC32C (ARM Cortex-M): Zeitbasis über TC/TCC mit GCLK — Startpunkt-Arbeit,
- * hier noch nicht umgesetzt. Für einfache Wartezeiten hal_delay_ms nutzen
- * (SysTick, in hal_core). Kompiliert als Default. */
-void hal_timer1_init_ms(uint16_t ms) { (void)ms; }
-uint8_t hal_timer1_expired(void) { return 0; }
+/*
+ * PIC32C (ARM Cortex-M): periodischer Poll-Timer über TC0 im 16-Bit-MFRQ-Modus
+ * (CC0 = Periode). Takt GCLK0 (= F_CPU), Prescaler 1:1024. Poll über das
+ * MC0-Flag. Max. Periode bei F_CPU=48 MHz ~ 1398 ms (16-Bit-Zähler).
+ */
+void hal_timer1_init_ms(uint16_t ms)
+{
+    uint32_t ticks;
+
+    MCLK_REGS->MCLK_APBCMASK |= MCLK_APBCMASK_TC0_Msk;
+    GCLK_REGS->GCLK_PCHCTRL[TC0_GCLK_ID] = GCLK_PCHCTRL_GEN_GCLK0 | GCLK_PCHCTRL_CHEN_Msk;
+    while ((GCLK_REGS->GCLK_PCHCTRL[TC0_GCLK_ID] & GCLK_PCHCTRL_CHEN_Msk) == 0u) {
+    }
+
+    TC0_REGS->COUNT16.TC_CTRLA = TC_CTRLA_SWRST_Msk;
+    while ((TC0_REGS->COUNT16.TC_SYNCBUSY & TC_SYNCBUSY_SWRST_Msk) != 0u) {
+    }
+
+    TC0_REGS->COUNT16.TC_CTRLA = TC_CTRLA_MODE_COUNT16 | TC_CTRLA_PRESCALER_DIV1024;
+    TC0_REGS->COUNT16.TC_WAVE = TC_WAVE_WAVEGEN_MFRQ; /* CC0 ist TOP */
+
+    ticks = ((uint32_t)F_CPU / 1024UL) * (uint32_t)ms / 1000UL;
+    if (ticks == 0u) {
+        ticks = 1u;
+    }
+    if (ticks > 0xFFFFu) {
+        ticks = 0xFFFFu;
+    }
+    TC0_REGS->COUNT16.TC_CC[0] = (uint16_t)ticks;
+    while ((TC0_REGS->COUNT16.TC_SYNCBUSY & TC_SYNCBUSY_CC0_Msk) != 0u) {
+    }
+
+    TC0_REGS->COUNT16.TC_INTFLAG = (uint8_t)(TC_INTFLAG_MC0_Msk | TC_INTFLAG_OVF_Msk);
+    TC0_REGS->COUNT16.TC_CTRLA |= TC_CTRLA_ENABLE_Msk;
+    while ((TC0_REGS->COUNT16.TC_SYNCBUSY & TC_SYNCBUSY_ENABLE_Msk) != 0u) {
+    }
+}
+
+uint8_t hal_timer1_expired(void)
+{
+    if ((TC0_REGS->COUNT16.TC_INTFLAG & TC_INTFLAG_MC0_Msk) != 0u) {
+        TC0_REGS->COUNT16.TC_INTFLAG = TC_INTFLAG_MC0_Msk;
+        return 1;
+    }
+    return 0;
+}
 #elif defined(PICKY_32BIT)
 /* PIC32MX Timer1: PBCLK-getaktet, Prescaler 1:8, Poll über IFS0.T1IF. */
 void hal_timer1_init_ms(uint16_t ms)
