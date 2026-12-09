@@ -69,17 +69,41 @@ const TASKS_JSON = `{
 }
 `;
 
-export async function initProject(ctx: vscode.ExtensionContext, folder: vscode.WorkspaceFolder): Promise<void> {
+/**
+ * Legt die Projektdateien an, die für JEDEN Controller gebraucht werden: die
+ * portable HAL-Bibliothek (lib/picky-hal) und ein Start-main.c samt VS-Code-
+ * Tasks/Launch. Alles wird nur geschrieben, wenn es noch nicht existiert — ein
+ * vorhandenes main.c oder eine angepasste HAL bleiben also unangetastet.
+ *
+ * Die HAL ist familienübergreifend; welche Familie (PIC10/12/16, PIC18, PIC24,
+ * dsPIC, PIC32, PIC32C) gilt, wählt der Build automatisch über -DPICKY_FAMILY_*
+ * aus dem Gerät. Darum genügt es, die HAL einmal zu kopieren.
+ *
+ * @returns was neu angelegt wurde (für eine aussagekräftige Meldung).
+ */
+export async function scaffoldProject(
+  ctx: vscode.ExtensionContext,
+  folder: vscode.WorkspaceFolder
+): Promise<{ hal: boolean; main: boolean }> {
   const root = folder.uri.fsPath;
-  // HAL in den Workspace kopieren, damit der Compiler sie findet und mitbaut.
-  await copyDir(path.join(ctx.extensionPath, 'hal'), path.join(root, 'lib', 'picky-hal'));
-  await writeIfAbsent(path.join(root, 'main.c'), MAIN_C);
+  const halDir = path.join(root, 'lib', 'picky-hal');
+  const createdHal = !fs.existsSync(halDir);
+  if (createdHal) {
+    // HAL in den Workspace kopieren, damit der Compiler sie findet und mitbaut.
+    await copyDir(path.join(ctx.extensionPath, 'hal'), halDir);
+  }
+  const mainFile = path.join(root, 'main.c');
+  const createdMain = !fs.existsSync(mainFile);
+  await writeIfAbsent(mainFile, MAIN_C);
   await writeIfAbsent(path.join(root, '.vscode', 'launch.json'), LAUNCH_JSON);
   await writeIfAbsent(path.join(root, '.vscode', 'tasks.json'), TASKS_JSON);
-  await writeIfAbsent(
-    path.join(root, '.gitignore'),
-    'build/\n'
-  );
+  await writeIfAbsent(path.join(root, '.gitignore'), 'build/\n');
+  return { hal: createdHal, main: createdMain };
+}
+
+export async function initProject(ctx: vscode.ExtensionContext, folder: vscode.WorkspaceFolder): Promise<void> {
+  const root = folder.uri.fsPath;
+  await scaffoldProject(ctx, folder);
   const doc = await vscode.workspace.openTextDocument(path.join(root, 'main.c'));
   await vscode.window.showTextDocument(doc);
   vscode.window.showInformationMessage(

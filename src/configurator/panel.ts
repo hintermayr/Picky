@@ -61,6 +61,11 @@ export class ConfiguratorPanel {
     ConfiguratorPanel.current = new ConfiguratorPanel(ctx, folder, panel);
   }
 
+  /** Re-sync an already open configurator with the project's current device. */
+  static refreshIfOpen(): void {
+    ConfiguratorPanel.current?.refresh();
+  }
+
   private constructor(
     private readonly ctx: vscode.ExtensionContext,
     private readonly folder: vscode.WorkspaceFolder,
@@ -70,6 +75,31 @@ export class ConfiguratorPanel {
     this.panel.webview.html = this.html();
     this.panel.onDidDispose(() => this.dispose(), null, this.disposables);
     this.panel.webview.onDidReceiveMessage((m) => this.onMessage(m), null, this.disposables);
+    // Wird das Gerät anderswo gewählt (Quick-Pick) oder das Panel wieder
+    // sichtbar, soll der Konfigurator das aktuelle Projekt-Gerät zeigen.
+    this.panel.onDidChangeViewState(
+      (e) => {
+        if (e.webviewPanel.visible) {
+          this.refresh();
+        }
+      },
+      null,
+      this.disposables
+    );
+    vscode.workspace.onDidChangeConfiguration(
+      (e) => {
+        if (e.affectsConfiguration('picky.device', this.folder.uri)) {
+          this.refresh();
+        }
+      },
+      null,
+      this.disposables
+    );
+  }
+
+  /** Push the current project device/config into the webview. */
+  private refresh(): void {
+    this.post({ type: 'init', ...this.devicePayload() });
   }
 
   private configPath(): string {
@@ -86,14 +116,19 @@ export class ConfiguratorPanel {
 
   private devicePayload() {
     const cfg = getConfig(this.folder.uri);
-    const devices = loadDevices(this.ctx).map((d) => ({ id: d.id, name: d.name, family: d.family }));
+    const all = loadDevices(this.ctx);
+    const devices = all.map((d) => ({ id: d.id, name: d.name, family: d.family }));
+    // Das im Projekt gewählte Gerät (picky.device) hat Vorrang. Eine gespeicherte
+    // .picky/mcc.json zählt nur, wenn sie zum selben Gerät gehört — so folgt der
+    // Konfigurator einer Neuwahl im Quick-Pick, statt an altem Config zu kleben.
     const saved = this.loadSaved();
-    const current = loadDevices(this.ctx).find((d) => d.id === (saved?.device ?? cfg.device));
+    const effective = all.find((d) => d.id.toLowerCase() === cfg.device.toLowerCase()) ?? all[0];
+    const savedMatches = saved?.device?.toLowerCase() === effective?.id.toLowerCase();
     return {
       devices,
-      settings: { compiler: cfg.compiler, clockHz: cfg.clockHz, device: cfg.device },
-      saved,
-      device: current,
+      settings: { compiler: cfg.compiler, clockHz: cfg.clockHz, device: effective?.id ?? cfg.device },
+      saved: savedMatches ? saved : null,
+      device: effective,
     };
   }
 

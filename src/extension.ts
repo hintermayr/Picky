@@ -13,7 +13,7 @@ import {
   buildCommandLine,
 } from './tasks';
 import { ConfiguratorPanel, seedDeviceConfig } from './configurator/panel';
-import { initProject } from './init';
+import { initProject, scaffoldProject } from './init';
 import { generateCppProperties, generateExtensionsJson, cppcheckCommand } from './check';
 import { createStatusBar } from './statusbar';
 import { runCaptured, publishDiagnostics } from './runner';
@@ -109,7 +109,28 @@ async function selectDevice(ctx: vscode.ExtensionContext): Promise<void> {
   } catch (e) {
     seedNote = ` (Konfig-Vorbelegung übersprungen: ${(e as Error).message})`;
   }
-  vscode.window.showInformationMessage(`Picky: ${pick.device.name} mit ${comp} gewählt.${seedNote}`);
+  // main.c und die HAL-Bibliothek für diesen Controller anlegen (falls noch nicht da).
+  let scaffoldNote = '';
+  try {
+    const made = await scaffoldProject(ctx, folder);
+    const parts: string[] = [];
+    if (made.main) {
+      parts.push('main.c');
+    }
+    if (made.hal) {
+      parts.push('HAL (lib/picky-hal)');
+    }
+    if (parts.length) {
+      scaffoldNote = ` Angelegt: ${parts.join(' + ')}.`;
+    }
+  } catch (e) {
+    scaffoldNote = ` (Projektdateien übersprungen: ${(e as Error).message})`;
+  }
+  // Einen bereits offenen Konfigurator auf das neue Gerät umstellen.
+  ConfiguratorPanel.refreshIfOpen();
+  vscode.window.showInformationMessage(
+    `Picky: ${pick.device.name} mit ${comp} gewählt.${seedNote}${scaffoldNote}`
+  );
 }
 
 async function showToolchain(): Promise<void> {

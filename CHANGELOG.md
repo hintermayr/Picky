@@ -1,5 +1,27 @@
 # Änderungen
 
+## 0.4.1
+
+**Geräteauswahl greift jetzt durch bis in den Konfigurator und das Projekt.**
+
+- **Konfigurator übernimmt das Projekt-Gerät.** Der Hardware-Konfigurator
+  wählt im „Gerät"-Dropdown jetzt den Controller vor, der zuvor über „Compiler
+  & Ziel-MCU wählen" gesetzt wurde (`picky.device`). Eine gespeicherte
+  `.picky/mcc.json` zählt nur noch, wenn sie zum selben Gerät gehört — so klebt
+  der Konfigurator nicht mehr am alten Default (PIC16F877A).
+- **Automatische Aktualisierung.** Wird das Gerät im Quick-Pick gewechselt oder
+  das Panel wieder sichtbar, stellt sich ein offener Konfigurator von selbst auf
+  das neue Gerät um (`onDidChangeConfiguration` / `onDidChangeViewState`).
+- **main.c + HAL beim Geräteauswählen.** „Compiler & Ziel-MCU wählen" legt für
+  den gewählten Controller gleich `main.c` und die HAL-Bibliothek
+  (`lib/picky-hal`) an, falls noch nicht vorhanden — vorhandene Dateien bleiben
+  unangetastet. Die Familie (PIC10/12/16, PIC18, PIC24, dsPIC, PIC32, PIC32C)
+  ergibt sich automatisch aus dem Gerät (`-DPICKY_FAMILY_*`).
+
+Alle PIC32-Cortex-M-Controller (PIC32CM/CK/CX/CZ/WM, inkl. der 70 PIC32CM-Typen)
+sind bereits seit 0.4.0 Teil der Datenbank und erscheinen unter dem Compiler
+XC32.
+
 ## 0.4.0
 
 **Die ganze Microchip-PIC-Linie ist jetzt programmierbar.** Der Geräte-Importer
