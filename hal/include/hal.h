@@ -13,8 +13,8 @@
  * Status der Treiber: GPIO-Makros und Delay sind für alle Familien implementiert
  * (auf PIC32C über das SAM-artige PORT-Modell bzw. SysTick). Auf PIC32C sind
  * zusätzlich UART/SPI/I2C echte SERCOM-Treiber, ADC der echte ADC0, Timer/PWM
- * über TC (Instanz/Pins über PICKY_UART_*/PICKY_SPI_*/PICKY_I2C_*/PICKY_PWM_*
- * einstellbar, siehe die jeweiligen hal_*.c). Auf 8-/16-/MIPS sind GPIO/Delay/
+ * über TC (Instanz/Pins über die Makros PICKY_UART_, PICKY_SPI_, PICKY_I2C_ und
+ * PICKY_PWM_ einstellbar, siehe die jeweiligen hal_*.c). Auf 8-/16-/MIPS GPIO/Delay/
  * UART/ADC umgesetzt; Timer/PWM/SPI/I2C dort funktionale Startpunkte, die gegen
  * das Datenblatt des Zielchips zu prüfen sind (Register/Peripherie-Instanzen
  * unterscheiden sich zwischen Chips).
@@ -23,6 +23,15 @@
 #define PICKY_HAL_H
 
 #include <stdint.h>
+
+/* Vom Picky-Konfigurator erzeugte Board-Konfiguration (Peripherie-Instanzen und
+ * Pins, F_CPU …). Wird automatisch eingezogen, wenn vorhanden, und noch vor allen
+ * Defaults, damit die dort gesetzten PICKY_*-Werte Vorrang haben. */
+#if defined(__has_include)
+#if __has_include("picky_board.h")
+#include "picky_board.h"
+#endif
+#endif
 
 #ifndef F_CPU
 #define F_CPU 4000000UL

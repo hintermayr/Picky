@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { getConfig } from '../config';
 import { Device, loadDevices } from '../devices';
-import { generate } from './codegen';
+import { generate, emitBoardHeader } from './codegen';
 import { GenConfig, defaultGenConfig } from './model';
 import { Compiler } from '../config';
 
@@ -174,6 +174,11 @@ export class ConfiguratorPanel {
     await fs.promises.mkdir(genDir, { recursive: true });
     await fs.promises.writeFile(path.join(genDir, 'mcc_config.h'), header, 'utf8');
     await fs.promises.writeFile(path.join(genDir, 'mcc_config.c'), source, 'utf8');
+    // PIC32C: Peripherie-Instanzen/Pins als Board-Header, den hal.h automatisch einzieht.
+    const board = emitBoardHeader(device, config);
+    if (board) {
+      await fs.promises.writeFile(path.join(genDir, 'picky_board.h'), board, 'utf8');
+    }
     if (alsoSave) {
       await this.saveConfig(config);
     }
@@ -231,7 +236,7 @@ export class ConfiguratorPanel {
   <h2>System</h2>
   <div class="row"><label>Gerät</label><select id="device"></select><span id="devinfo" class="muted"></span></div>
   <div class="row"><label>Compiler</label>
-    <select id="compiler"><option value="sdcc">SDCC</option><option value="xc8">XC8</option><option value="xc16">XC16</option></select>
+    <select id="compiler"><option value="sdcc">SDCC</option><option value="xc8">XC8</option><option value="xc16">XC16</option><option value="xc32">XC32</option></select>
   </div>
   <div class="row"><label>Taktfrequenz F_CPU (Hz)</label><input type="number" id="clock" value="4000000"></div>
 
@@ -316,29 +321,55 @@ function peri(id,title,bodyNodes){
   bodyNodes.forEach(n=>box.append(n)); return box;
 }
 
+function isArm(){ return !!(DEVICE && DEVICE.family === 'pic32c'); }
+/* ArmPin {group,pin,func} -> "PA04/D" für die Vorbelegung. */
+function pinStr(p){ if(!p) return ''; const g=String.fromCharCode(65+(p.group||0)); const n=('0'+(p.pin||0)).slice(-2); const f=String.fromCharCode(65+(p.func||0)); return 'P'+g+n+'/'+f; }
+/* Eine Zeile Text-Eingabe für eine PIC32C-Pin-Zuordnung (Notation PAxx/F). */
+function armPinRow(id,label,def){ return el('div',{class:'row'}, el('label',{}, label), el('input',{type:'text',id:id,value:def||'',placeholder:'PA04/D'})); }
+function armNumRow(id,label,def){ return el('div',{class:'row'}, el('label',{}, label), el('input',{type:'number',id:id,value:(def===undefined?0:def),style:'width:70px'})); }
+
 function renderPeripherals(){
   const host = document.getElementById('peripherals'); host.innerHTML='';
   const per = (DEVICE.peripherals||[]); const S = (SAVED&&SAVED.peripherals)||{};
-  if(per.includes('uart')) host.append(peri('uart','UART / EUSART',[
-    el('div',{class:'row'}, el('label',{},'Baudrate'), el('input',{type:'number',id:'uart_baud',value:(S.uart&&S.uart.baud)||9600}))]));
+  const arm = isArm();
+  if(arm){ host.append(el('div',{class:'muted',style:'margin-bottom:6px'},'PIC32C: Instanz (SERCOM/TC) und Pins je Peripherie zuweisen — Pin-Notation PAxx/F (Port+Nr./Mux-Funktion A–H). Erzeugt picky_board.h.')); }
+  if(per.includes('uart')){ const b=[el('div',{class:'row'}, el('label',{},'Baudrate'), el('input',{type:'number',id:'uart_baud',value:(S.uart&&S.uart.baud)||9600}))];
+    if(arm){ b.push(armNumRow('uart_sercom','SERCOM-Instanz',(S.uart&&S.uart.sercom!==undefined)?S.uart.sercom:0));
+      b.push(armPinRow('uart_tx','TxD-Pin', pinStr(S.uart&&S.uart.tx)||'PA04/D'));
+      b.push(armPinRow('uart_rx','RxD-Pin', pinStr(S.uart&&S.uart.rx)||'PA05/D')); }
+    host.append(peri('uart','UART / EUSART',b)); }
   if(per.includes('adc')) host.append(peri('adc','ADC',[
     el('div',{class:'row muted'}, 'Referenz = Vdd')]));
   if(per.includes('timer0')) host.append(peri('timer0','Timer0',[
     el('div',{class:'row'}, el('label',{},'Periode (ms)'), el('input',{type:'number',id:'timer0_ms',value:(S.timer0&&S.timer0.periodMs)||10}))]));
   if(per.includes('timer1')) host.append(peri('timer1','Timer1',[
     el('div',{class:'row'}, el('label',{},'Periode (ms)'), el('input',{type:'number',id:'timer1_ms',value:(S.timer1&&S.timer1.periodMs)||100}))]));
-  if(per.includes('pwm')||per.includes('ccp')) host.append(peri('pwm','PWM',[
+  if(per.includes('pwm')||per.includes('ccp')){ const b=[
     el('div',{class:'row'}, el('label',{},'Frequenz (Hz)'), el('input',{type:'number',id:'pwm_freq',value:(S.pwm&&S.pwm.freqHz)||1000})),
-    el('div',{class:'row'}, el('label',{},'Duty (%)'), el('input',{type:'number',id:'pwm_duty',value:(S.pwm&&S.pwm.dutyPct)||50}))]));
-  if(per.includes('spi')) host.append(peri('spi','SPI',[
-    el('div',{class:'row'}, el('label',{},'Modus'), (()=>{const s=el('select',{id:'spi_master'});s.append(el('option',{value:'1'},'Master'));s.append(el('option',{value:'0'},'Slave'));s.value=(S.spi&&!S.spi.master)?'0':'1';return s;})())]));
-  if(per.includes('i2c')) host.append(peri('i2c','I²C',[
-    el('div',{class:'row'}, el('label',{},'Takt (Hz)'), el('input',{type:'number',id:'i2c_freq',value:(S.i2c&&S.i2c.freqHz)||100000}))]));
+    el('div',{class:'row'}, el('label',{},'Duty (%)'), el('input',{type:'number',id:'pwm_duty',value:(S.pwm&&S.pwm.dutyPct)||50}))];
+    if(arm){ b.push(armNumRow('pwm_tc','TC-Instanz',(S.pwm&&S.pwm.tc!==undefined)?S.pwm.tc:2));
+      b.push(armPinRow('pwm_wo','WO[1]-Pin', pinStr(S.pwm&&S.pwm.wo)||'PA11/E')); }
+    host.append(peri('pwm','PWM',b)); }
+  if(per.includes('spi')){ const b=[
+    el('div',{class:'row'}, el('label',{},'Modus'), (()=>{const s=el('select',{id:'spi_master'});s.append(el('option',{value:'1'},'Master'));s.append(el('option',{value:'0'},'Slave'));s.value=(S.spi&&!S.spi.master)?'0':'1';return s;})())];
+    if(arm){ b.push(armNumRow('spi_sercom','SERCOM-Instanz',(S.spi&&S.spi.sercom!==undefined)?S.spi.sercom:1));
+      b.push(armPinRow('spi_sck','SCK-Pin', pinStr(S.spi&&S.spi.sck)||'PA17/C'));
+      b.push(armPinRow('spi_mosi','MOSI-Pin', pinStr(S.spi&&S.spi.mosi)||'PA16/C'));
+      b.push(armPinRow('spi_miso','MISO-Pin', pinStr(S.spi&&S.spi.miso)||'PA19/C')); }
+    host.append(peri('spi','SPI',b)); }
+  if(per.includes('i2c')){ const b=[
+    el('div',{class:'row'}, el('label',{},'Takt (Hz)'), el('input',{type:'number',id:'i2c_freq',value:(S.i2c&&S.i2c.freqHz)||100000}))];
+    if(arm){ b.push(armNumRow('i2c_sercom','SERCOM-Instanz',(S.i2c&&S.i2c.sercom!==undefined)?S.i2c.sercom:2));
+      b.push(armPinRow('i2c_sda','SDA-Pin', pinStr(S.i2c&&S.i2c.sda)||'PA22/C'));
+      b.push(armPinRow('i2c_scl','SCL-Pin', pinStr(S.i2c&&S.i2c.scl)||'PA23/C')); }
+    host.append(peri('i2c','I²C',b)); }
   if(!host.children.length) host.append(el('div',{class:'muted'},'Keine konfigurierbaren Peripherien für dieses Gerät hinterlegt.'));
 }
 
 function num(id,def){ const e=document.getElementById(id); return e?Number(e.value):def; }
 function on(id){ const e=document.getElementById(id); return e?e.checked:false; }
+/* "PA04/D" -> {group,pin,func}; undefined wenn leer/ungültig. */
+function parsePin(id){ const e=document.getElementById(id); if(!e) return undefined; const m=/^\\s*P([A-Da-d])\\s*(\\d{1,2})\\s*\\/\\s*([A-Ha-h])\\s*$/.exec(e.value||''); if(!m) return undefined; return { group:m[1].toUpperCase().charCodeAt(0)-65, pin:Number(m[2]), func:m[3].toUpperCase().charCodeAt(0)-65 }; }
 
 function collect(){
   const fuses={}; (DEVICE.fuses||[]).forEach(f=>{ fuses[f.setting]=document.getElementById('fuse_'+f.setting).value; });
@@ -348,14 +379,19 @@ function collect(){
     pins.push({ port:dir.getAttribute('data-port'), bit:Number(dir.getAttribute('data-bit')), dir:dir.value,
       initial:Number(tr.querySelector('.pini').value), pullup:tr.querySelector('.ppu').checked, label:tr.querySelector('.plbl').value });
   });
+  const arm=isArm();
   const peripherals={};
-  if(document.getElementById('p_uart')) peripherals.uart={enabled:on('p_uart'),baud:num('uart_baud',9600)};
+  if(document.getElementById('p_uart')){ peripherals.uart={enabled:on('p_uart'),baud:num('uart_baud',9600)};
+    if(arm){ peripherals.uart.sercom=num('uart_sercom',0); peripherals.uart.tx=parsePin('uart_tx'); peripherals.uart.rx=parsePin('uart_rx'); } }
   if(document.getElementById('p_adc')) peripherals.adc={enabled:on('p_adc'),refVdd:true};
   if(document.getElementById('p_timer0')) peripherals.timer0={enabled:on('p_timer0'),periodMs:num('timer0_ms',10)};
   if(document.getElementById('p_timer1')) peripherals.timer1={enabled:on('p_timer1'),periodMs:num('timer1_ms',100)};
-  if(document.getElementById('p_pwm')) peripherals.pwm={enabled:on('p_pwm'),freqHz:num('pwm_freq',1000),dutyPct:num('pwm_duty',50)};
-  if(document.getElementById('p_spi')) peripherals.spi={enabled:on('p_spi'),master:document.getElementById('spi_master').value==='1'};
-  if(document.getElementById('p_i2c')) peripherals.i2c={enabled:on('p_i2c'),freqHz:num('i2c_freq',100000)};
+  if(document.getElementById('p_pwm')){ peripherals.pwm={enabled:on('p_pwm'),freqHz:num('pwm_freq',1000),dutyPct:num('pwm_duty',50)};
+    if(arm){ peripherals.pwm.tc=num('pwm_tc',2); peripherals.pwm.wo=parsePin('pwm_wo'); } }
+  if(document.getElementById('p_spi')){ peripherals.spi={enabled:on('p_spi'),master:document.getElementById('spi_master').value==='1'};
+    if(arm){ peripherals.spi.sercom=num('spi_sercom',1); peripherals.spi.sck=parsePin('spi_sck'); peripherals.spi.mosi=parsePin('spi_mosi'); peripherals.spi.miso=parsePin('spi_miso'); } }
+  if(document.getElementById('p_i2c')){ peripherals.i2c={enabled:on('p_i2c'),freqHz:num('i2c_freq',100000)};
+    if(arm){ peripherals.i2c.sercom=num('i2c_sercom',2); peripherals.i2c.sda=parsePin('i2c_sda'); peripherals.i2c.scl=parsePin('i2c_scl'); } }
   return { device: DEVICE.id, compiler: document.getElementById('compiler').value,
     clockHz: num('clock',4000000), fuses, pins, peripherals };
 }

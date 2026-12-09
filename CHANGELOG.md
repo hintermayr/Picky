@@ -1,5 +1,24 @@
 # Änderungen
 
+## 0.4.6
+
+**Konfigurator wie MCC: grafische Pin-/Peripherie-Zuordnung mit Code-Gen.**
+
+- **XC32 im Konfigurator** — das Compiler-Dropdown kannte bisher nur
+  SDCC/XC8/XC16; jetzt auch XC32, damit PIC32/PIC32C überhaupt konfigurierbar
+  sind. Config-Bits laufen für XC32 korrekt über `#pragma config`.
+- **PIC32C-Peripherie grafisch zuweisen** — je aktivierter SERCOM-/TC-Peripherie
+  lassen sich Instanz (SERCOM/TC-Nummer) und Pins (Notation `PAxx/F` =
+  Port+Nummer/Mux-Funktion) im Konfigurator einstellen (UART TxD/RxD, SPI
+  SCK/MOSI/MISO, I²C SDA/SCL, PWM WO[1]).
+- **Erzeugt `picky_board.h`** mit den passenden `PICKY_*`-Defines. `hal.h` zieht
+  diese Datei automatisch ein (`__has_include`), sodass die SERCOM-/TC-Treiber
+  die gewählte Instanz und Pins übernehmen — ohne Handarbeit.
+- **`generated/` ist jetzt im Include-Pfad** des Builds, damit `mcc_config.h`
+  und `picky_board.h` auch gefunden werden.
+- Verifiziert: Konfigurator-Ausgabe (SERCOM3 + eigene Pins) wird gebaut und der
+  UART nutzt nachweislich SERCOM3 (Disassembly) — PIC32CM1216JH01032 bis `.hex`.
+
 ## 0.4.5
 
 **PIC32C (ARM Cortex-M) ist peripherieseitig komplett: ADC, Timer, PWM echt.**

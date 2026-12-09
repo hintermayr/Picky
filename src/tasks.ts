@@ -56,7 +56,12 @@ export function collectHalSources(folder: vscode.WorkspaceFolder, device: Device
 
 export function collectIncludes(folder: vscode.WorkspaceFolder): string[] {
   const root = folder.uri.fsPath;
-  const candidates = [root, path.join(root, 'include'), path.join(root, 'lib', 'picky-hal', 'include')];
+  const candidates = [
+    root,
+    path.join(root, 'include'),
+    path.join(root, 'generated'), // vom Konfigurator erzeugte mcc_config.h / picky_board.h
+    path.join(root, 'lib', 'picky-hal', 'include'),
+  ];
   return candidates.filter((c) => fs.existsSync(c));
 }
 

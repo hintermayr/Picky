@@ -1,6 +1,6 @@
 import { Device, FuseSetting } from '../devices';
 import { Compiler } from '../config';
-import { GenConfig, PinConfig } from './model';
+import { GenConfig, PinConfig, ArmPin } from './model';
 
 const HEADER = `/*
  * mcc_config — von Picky generiert. Nicht direkt von Hand editieren:
@@ -14,7 +14,7 @@ function fuseLine(compiler: Compiler, family: string, setting: FuseSetting, chos
   if (!opt) {
     return undefined;
   }
-  if (compiler === 'xc8' || compiler === 'xc16') {
+  if (compiler === 'xc8' || compiler === 'xc16' || compiler === 'xc32') {
     if (!opt.xc) {
       return `// ${setting.setting}: kein XC-Wert hinterlegt — bitte im Datenblatt ergänzen`;
     }
@@ -29,7 +29,7 @@ function fuseLine(compiler: Compiler, family: string, setting: FuseSetting, chos
 
 function emitConfigBits(device: Device, cfg: GenConfig): string {
   const lines: string[] = ['/* ---- Konfigurationsbits / Fuses ---- */'];
-  if (cfg.compiler === 'xc8' || cfg.compiler === 'xc16') {
+  if (cfg.compiler === 'xc8' || cfg.compiler === 'xc16' || cfg.compiler === 'xc32') {
     for (const f of device.fuses) {
       const chosen = cfg.fuses[f.setting] ?? f.default;
       const l = fuseLine(cfg.compiler, device.family, f, chosen);
@@ -121,6 +121,72 @@ function peripheralInit(cfg: GenConfig): string {
     out.push(`    hal_i2c_init(${p.i2c.freqHz}UL);`);
   }
   return out.length ? out.join('\n') : '    /* keine Peripherie aktiviert */';
+}
+
+/**
+ * For PIC32C (ARM) devices, turn the configurator's peripheral instance/pin
+ * choices into a picky_board.h full of PICKY_* defines. hal.h auto-includes this
+ * file (via __has_include), so the SERCOM/TC HAL drivers pick up the chosen
+ * instance and pins. Returns undefined when nothing ARM-specific was set.
+ */
+export function emitBoardHeader(device: Device, cfg: GenConfig): string | undefined {
+  if (device.family !== 'pic32c') {
+    return undefined;
+  }
+  const d: string[] = [];
+  const pin = (prefix: string, p?: ArmPin) => {
+    if (!p) {
+      return;
+    }
+    d.push(`#define ${prefix}_GROUP ${p.group}`);
+    d.push(`#define ${prefix}_PIN   ${p.pin}`);
+    d.push(`#define ${prefix}_FUNC  ${p.func}`);
+  };
+  const per = cfg.peripherals;
+  if (per.uart?.enabled) {
+    if (per.uart.sercom !== undefined) {
+      d.push(`#define PICKY_UART_SERCOM ${per.uart.sercom}`);
+    }
+    pin('PICKY_UART_TX', per.uart.tx);
+    pin('PICKY_UART_RX', per.uart.rx);
+  }
+  if (per.spi?.enabled) {
+    if (per.spi.sercom !== undefined) {
+      d.push(`#define PICKY_SPI_SERCOM ${per.spi.sercom}`);
+    }
+    pin('PICKY_SPI_SCK', per.spi.sck);
+    pin('PICKY_SPI_MOSI', per.spi.mosi);
+    pin('PICKY_SPI_MISO', per.spi.miso);
+  }
+  if (per.i2c?.enabled) {
+    if (per.i2c.sercom !== undefined) {
+      d.push(`#define PICKY_I2C_SERCOM ${per.i2c.sercom}`);
+    }
+    pin('PICKY_I2C_SDA', per.i2c.sda);
+    pin('PICKY_I2C_SCL', per.i2c.scl);
+  }
+  if (per.pwm?.enabled) {
+    if (per.pwm.tc !== undefined) {
+      d.push(`#define PICKY_PWM_TC ${per.pwm.tc}`);
+    }
+    pin('PICKY_PWM_WO', per.pwm.wo);
+  }
+  if (d.length === 0) {
+    return undefined;
+  }
+  return `/*
+ * picky_board.h — von Picky generiert (PIC32C Peripherie-Pins/Instanzen).
+ * hal.h zieht diese Datei automatisch ein (__has_include), damit die SERCOM-/TC-
+ * Treiber die hier gewählte Instanz und Pins nutzen. Nicht von Hand editieren.
+ * Gerät: ${device.name}
+ */
+#ifndef PICKY_BOARD_H
+#define PICKY_BOARD_H
+
+${d.join('\n')}
+
+#endif /* PICKY_BOARD_H */
+`;
 }
 
 export function generate(device: Device, cfg: GenConfig): { header: string; source: string } {
