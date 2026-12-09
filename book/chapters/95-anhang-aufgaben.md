@@ -535,7 +535,127 @@ auch billig als Interrupt --- ein ganzes RTOS rechtfertigt erst die \emph{Vielza
 konkurrierender harter Fristen.
 \end{loesung}
 
+## F.9 Die analoge Wirklichkeit und das Produkt
+
+\begin{aufgabe}[F.9.1 --- Auflösung gegen Rauschen]
+Ein 12-Bit-ADC misst an einer 3{,}3-V-Referenz. Wie groß ist ein einzelnes Digit (LSB) in
+Millivolt? Das Signal rauscht mit $\pm 3$\,mV. Wie viele der 12 Bit sind unter diesen
+Umständen überhaupt \emph{sinnvoll}, und was bringt es, mehrere Messungen zu mitteln
+(Kapitel 80)?
+\end{aufgabe}
+
+\begin{loesung}
+Ein LSB ist $3{,}3\,\text{V} / 2^{12} = 3300\,\text{mV} / 4096 \approx \mathbf{0{,}806\,mV}$.
+Das Rauschen von $\pm 3$\,mV ist also fast \emph{vier Digits} breit --- die untersten rund
+2\,Bit ,,zappeln`` nur noch mit dem Rauschen und tragen keine echte Information. \emph{Sinnvoll}
+sind damit etwa 10 der 12 Bit; die vollen 12 vorzutäuschen wäre Selbstbetrug (Kapitel 80).
+\textbf{Mitteln hilft:} Der Mittelwert aus $N$ unabhängigen Messungen senkt das Rauschen um
+$\sqrt{N}$ --- 16 Messungen gemittelt halbieren es zweimal (Faktor 4), man gewinnt grob 2\,Bit
+effektive Auflösung zurück (,,Oversampling``). Der Preis ist Zeit: 16-fach messen dauert
+16-mal so lang, und das Verfahren hilft nur gegen \emph{zufälliges} Rauschen, nicht gegen einen
+systematischen Offset. Die Lehre: Die nominelle Bitzahl ist eine Obergrenze; das echte Rauschen
+bestimmt, wie viele davon man glauben darf --- und Mitteln kauft Auflösung mit Zeit.
+\end{loesung}
+
+\begin{aufgabe}[F.9.2 --- Masseschleife aufspüren]
+Ein Gerät misst einen Temperatursensor sauber --- bis der kräftige Motor am selben Board
+anläuft, dann springt der Messwert. Welcher Effekt steckt dahinter, und wie entschärft man ihn
+durch \emph{Leitungsführung} statt durch Software (Kapitel 81, 82)?
+\end{aufgabe}
+
+\begin{loesung}
+Der Motorstrom fließt über die gemeinsame Masseleitung und erzeugt an deren Widerstand einen
+\emph{Spannungsabfall} --- der ,,Massepunkt`` des Sensors ist dann nicht mehr dasselbe Null wie
+der des ADC. Dieser schwankende Offset addiert sich zum Messsignal: eine klassische
+\textbf{Masseschleife} bzw. gemeinsame Impedanz (Kapitel 82). Software kann das kaum heilen, weil
+der Fehler \emph{vor} dem ADC entsteht. Die Abhilfe liegt im Layout: \textbf{sternförmige Masse}
+--- Sensor-Masse und Motor-Masse treffen sich an \emph{einem} Punkt (am Netzteil), sodass der
+Motorstrom nicht durch die Sensormasse fließt; \textbf{getrennte Leistungs- und Signalmasse};
+kurze, dicke Leistungsleitungen; den Abblockkondensator nah an den Motortreiber. Erst wenn die
+Leitungsführung stimmt, hilft zusätzlich eine Mittelung gegen Restrauschen. Die Lehre: Analoge
+Fehler bekämpft man dort, wo sie entstehen --- im Kupfer ---, nicht hinterher im Code (Kapitel 81).
+\end{loesung}
+
+\begin{aufgabe}[F.9.3 --- Zweipunktkalibrierung rechnen]
+Ein Sensor soll linear kalibriert werden. Bei 0\,°C liefert der ADC den Rohwert 512, bei
+100\,°C den Rohwert 3600. Stellen Sie die Umrechnung Rohwert\,→\,Temperatur auf, und geben Sie die
+Temperatur für den Rohwert 2000 an (Kapitel 83).
+\end{aufgabe}
+
+\begin{loesung}
+Zwei Punkte legen eine Gerade $T = m \cdot (\text{roh} - r_0) + T_0$ fest. Steigung:
+$m = (100 - 0)\,°C / (3600 - 512) = 100 / 3088 \approx 0{,}03239\,°\text{C/Digit}$. Mit dem
+Nullpunkt $r_0 = 512$, $T_0 = 0$\,°C wird daraus $T = 0{,}03239 \cdot (\text{roh} - 512)$. Für
+roh $= 2000$: $T = 0{,}03239 \cdot (2000 - 512) = 0{,}03239 \cdot 1488 \approx \mathbf{48{,}2\,°C}$.
+\textbf{Umsetzung auf dem PIC:} Auf einem Chip ohne FPU rechnet man das in Festkomma (Kapitel 53)
+oder speichert $m$ als Bruch (Zähler/Nenner: $100/3088$) und rechnet
+$T = (\text{roh} - 512) \cdot 100 / 3088$ ganzzahlig --- erst multiplizieren, dann teilen, mit
+breitem Zwischentyp gegen Überlauf. Die zwei Messpunkte und die Geradengleichung sind der ganze
+Kern der Zweipunktkalibrierung; die am Band ermittelten $r_0$ und $m$ legt man ins NVM
+(Kapitel 83, 87).
+\end{loesung}
+
+\begin{aufgabe}[F.9.4 --- Warum beide Sensoren?]
+Begründen Sie in eigenen Worten, warum ein Komplementärfilter aus Gyroskop \emph{und}
+Beschleunigungssensor eine bessere Lage liefert als jeder Sensor allein, und was die
+Mischkonstante (etwa 0{,}98) steuert (Kapitel 84).
+\end{aufgabe}
+
+\begin{loesung}
+Jeder Sensor ist dort stark, wo der andere schwach ist: Das \textbf{Gyroskop} ist kurzfristig
+ruhig und genau, \emph{driftet} aber langsam weg, weil sein kleiner Messfehler aufintegriert
+wird. Der \textbf{Beschleunigungssensor} ist langfristig richtig (er ,,fühlt`` die Schwerkraft),
+aber kurzfristig verrauscht und durch jede Bewegung gestört. Der Komplementärfilter nimmt vom
+Gyro die \emph{schnellen} Änderungen (Hochpass) und vom Accel die \emph{langsame} Korrektur
+(Tiefpass): $\text{winkel} = 0{,}98 \cdot (\text{winkel} + \text{gyro}\cdot dt) + 0{,}02 \cdot
+\text{accel}$. So bleibt das Ergebnis ruhig \emph{und} driftfrei --- die Stärken beider ohne ihre
+Schwächen. Die \textbf{Mischkonstante} steuert, \emph{wie schnell} die Accel-Korrektur die
+Gyro-Drift einholt: mehr Accel-Anteil (0{,}95) korrigiert schneller, lässt aber mehr Rauschen und
+Bewegungsstörung durch; mehr Gyro-Anteil (0{,}99) ist ruhiger, driftet aber länger. Man stellt sie
+nach der Anwendung ein --- das ist die ganze Kunst dieses einfachen, robusten Filters (Kapitel 84).
+\end{loesung}
+
+\begin{aufgabe}[F.9.5 --- Speicher für den Stundenzähler]
+Ein Betriebsstundenzähler soll jede Minute gesichert werden und das Gerät zehn Jahre überleben.
+Ein Kollege will dafür das interne EEPROM nehmen. Rechnen Sie nach, ob das gutgeht, und nennen
+Sie die zwei besseren Lösungen (Kapitel 85).
+\end{aufgabe}
+
+\begin{loesung}
+Zehn Jahre sind $10 \times 365 \times 24 \times 60 \approx 5{,}26$ Millionen Minuten --- also
+gut 5 Millionen Schreibvorgänge \emph{auf dieselbe Zelle}, wenn man stur an eine Adresse schreibt.
+EEPROM hält aber nur rund 100\,000 bis 1\,000\,000 Zyklen pro Zelle (Kapitel 85) --- die Zelle
+wäre nach etwa ein bis zehn Jahren \emph{verschlissen}, je nach Typ oft deutlich zu früh. So geht
+es \textbf{nicht} gut. Zwei bessere Lösungen: \textbf{(1) FRAM} --- es verträgt praktisch
+unbegrenzt viele Schreibzyklen ($\sim 10^{12}$) und löst das Problem direkt und sorgenfrei.
+\textbf{(2) Wear-Leveling im EEPROM/Flash} --- den Wert reihum über viele Adressen schreiben, den
+jüngsten per Sequenznummer finden; verteilt man über z.\,B.\ 100 Zellen, sinkt die Last pro Zelle
+auf ein Hundertstel und bleibt im sicheren Bereich. Ergänzend: nur schreiben, wenn sich der Wert
+\emph{geändert} hat. Die Lehre: Schreibhäufigkeit $\times$ Lebensdauer gegen die Zyklenzahl des
+Speichers rechnen, \emph{bevor} man den Baustein wählt --- genau die drei Fragen aus Kapitel 85.
+\end{loesung}
+
+\begin{aufgabe}[F.9.6 --- Der Prototyp lügt]
+Ihr einziger Prototyp zeigt eine perfekte Messung. Warum ist das noch \emph{kein} Beweis, dass
+die Serie funktioniert, und welche eine Maßnahme am Fertigungsband macht aus streuender Hardware
+ein einheitliches Produkt (Kapitel 87)?
+\end{aufgabe}
+
+\begin{loesung}
+Der eine Prototyp ist eine \emph{Stichprobe vom Umfang eins}: Er zeigt, dass das Konzept
+grundsätzlich geht, aber nichts über die \textbf{Exemplarstreuung} --- jeder Chip hat einen etwas
+anderen Oszillator, ADC-Offset, Referenzspannung, und die Umwelt (Temperatur) kommt hinzu. Der
+Prototyp war vielleicht zufällig gut getroffen oder von Hand feinjustiert; die Serie zeigt die
+volle Streuung (Kapitel 87). Die entscheidende Maßnahme am Band ist die \textbf{Kalibrierung jedes
+einzelnen Geräts} gegen eine bekannte Referenz, wobei die individuellen Korrekturwerte ins NVM
+geschrieben werden ( in einen \emph{eigenen}, vom Programm getrennten Bereich, damit ein
+Firmware-Update sie nicht zerstört). Die Firmware liest sie beim Start und rechnet die
+gerätindividuelle Abweichung heraus --- so wird aus 1000 streuenden Exemplaren eines, das überall
+gleich und richtig misst. Die Lehre: Was im Labor exakt war, ist erst durch die Bandkalibrierung
+in der ganzen Serie beherrschbar; ,,läuft beim Prototyp`` ist der Anfang, nicht das Ende.
+\end{loesung}
+
 Mit diesen Übungen haben Sie das ganze Spektrum des Buches noch einmal mit den eigenen
-Händen durchmessen --- von der Bitmaske bis zur Architektur ganzer Geräte. Wer sie alle
-gelöst hat, liest nicht mehr nur über Firmware; er schreibt sie. Und genau das war von der
-ersten LED in der Nacht an das Ziel.
+Händen durchmessen --- von der Bitmaske bis zur analogen Wirklichkeit und zum serienreifen
+Produkt. Wer sie alle gelöst hat, liest nicht mehr nur über Firmware; er schreibt sie. Und genau
+das war von der ersten LED in der Nacht an das Ziel.
