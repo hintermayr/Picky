@@ -655,10 +655,128 @@ gleich und richtig misst. Die Lehre: Was im Labor exakt war, ist erst durch die 
 in der ganzen Serie beherrschbar; ,,läuft beim Prototyp`` ist der Anfang, nicht das Ende.
 \end{loesung}
 
+## F.10 Werkzeug, Praxis und Protokolle
+
+\begin{aufgabe}[F.10.1 --- Die richtige USB-Klasse]
+Ein Gerät soll per USB mit einem PC Konfigurationsbefehle und Messwerte als Text austauschen ---
+ohne dass der Anwender einen Treiber installieren muss. Welche USB-Geräteklasse wählen Sie, und
+warum ist sie hier die bequemste (Kapitel 89)?
+\end{aufgabe}
+
+\begin{loesung}
+\textbf{CDC} (\emph{Communications Device Class}). Das Gerät meldet sich als virtueller serieller
+Port; am PC erscheint ein gewöhnlicher COM-Port, für den das Betriebssystem \emph{schon} einen
+Treiber mitbringt --- der Anwender muss nichts installieren. Die Firmware schreibt und liest dann fast
+wie bei der UART (Kapitel 23), nur über USB. Das ist genau das geforderte Profil: Textaustausch,
+kein Treiberzwang, einfache API. Andere Klassen passen schlechter: HID (Tastatur/Maus) wäre zum
+Befehle-Austauschen umständlich, MSC (Massenspeicher) ist für Dateien, nicht für einen Befehlsstrom.
+Den vollständigen USB-Stapel schreibt man dafür \emph{nicht} selbst, sondern nutzt den fertigen
+CDC-Stack und füllt nur die Deskriptoren --- die eigentliche Ingenieurleistung ist die \emph{Wahl}
+der Klasse, nicht ihre Implementierung (Kapitel 89).
+\end{loesung}
+
+\begin{aufgabe}[F.10.2 --- Endianness entwirren]
+Gerät A (little-endian) schickt den \texttt{uint16\_t}-Wert 1000 (\texttt{0x03E8}) mit rohem
+\texttt{memcpy} über die Leitung; Gerät B liest die zwei Bytes als big-endian. Welchen Wert liest
+B, und wie lautet die \emph{dauerhaft} richtige Lösung --- nicht der schnelle Flick (Kapitel 89m)?
+\end{aufgabe}
+
+\begin{loesung}
+A legt \texttt{0x03E8} little-endian als Bytes \texttt{0xE8}, \texttt{0x03} ab (niederwertiges Byte
+zuerst). B liest big-endian: \texttt{(0xE8 << 8) | 0x03 = 0xE803 = 59395}. Statt 1000 kommt
+\textbf{59395} an. \textbf{Der falsche Flick} wäre, auf B die Bytes zu tauschen --- das repariert nur
+dieses eine Feld und bricht beim nächsten. \textbf{Dauerhaft richtig:} Das \emph{Protokoll} legt eine
+feste Byte-Reihenfolge fest (z.\,B.\ big-endian), und \emph{beide} Seiten serialisieren
+\emph{explizit} mit Funktionen wie \texttt{put\_u16\_be}/\texttt{get\_u16\_be}, statt Strukturen roh
+zu kopieren. Dann ist der Code unabhängig von Endianness, Alignment und \texttt{int}-Breite der
+beteiligten Chips --- und funktioniert zwischen beliebigen Geräten. Rohes \texttt{memcpy} über den
+Draht ist der eigentliche Fehler, auch wenn es zwischen zwei gleichen Geräten zufällig klappt
+(Kapitel 89m).
+\end{loesung}
+
+\begin{aufgabe}[F.10.3 --- Warum die inaktive Bank?]
+Erklären Sie, warum ein sicheres Fern-Update die neue Firmware \emph{nicht} direkt über die laufende
+schreibt, sondern in eine zweite (inaktive) Bank --- und warum eine CRC allein nicht genügt, um
+Manipulation auszuschließen (Kapitel 89o).
+\end{aufgabe}
+
+\begin{loesung}
+\textbf{Zweite Bank:} Schriebe man die neue Firmware direkt über die einzige laufende, bliebe bei
+einem Abbruch (Strom weg, Verbindung reißt) eine \emph{halbe} Firmware zurück --- das Gerät wäre tot
+und unerreichbar (\emph{gebrickt}). Das A/B-Verfahren schreibt die neue Firmware in die \emph{inaktive}
+Bank, \emph{während} die alte weiterläuft, prüft sie vollständig und schaltet \emph{erst ganz zuletzt}
+atomar um. Jeder Abbruch davor lässt die alte Bank aktiv; das Gerät lebt und das Update wird
+wiederholt. \textbf{CRC genügt nicht gegen Manipulation:} Eine CRC erkennt nur \emph{zufällige}
+Übertragungsfehler. Ein Angreifer, der eigene Firmware einschleust, berechnet die passende CRC
+einfach dazu --- das Gerät akzeptierte die Fälschung als ,,gültig``. Gegen \emph{Absicht} hilft nur
+eine kryptographische \textbf{Signatur}: Der Hersteller signiert mit einem geheimen Schlüssel, das
+Gerät prüft mit dem öffentlichen. Ein sicheres Update braucht \emph{beides} --- CRC gegen Zufall,
+Signatur gegen Absicht --- und das A/B-Verfahren gegen den Abbruch (Kapitel 89o, 70, 71).
+\end{loesung}
+
+\begin{aufgabe}[F.10.4 --- Den Interpreter nicht abstürzen lassen]
+Ihr serieller Kommando-Interpreter liest Zeilen in einen Puffer fester Größe. Nennen Sie die
+\emph{eine} Codestelle, die verhindert, dass eine überlange Eingabezeile das Gerät zum Absturz
+bringt, und erklären Sie, was ohne sie geschähe (Kapitel 89h).
+\end{aufgabe}
+
+\begin{loesung}
+Die entscheidende Stelle ist die \textbf{Grenzprüfung beim Anhängen jedes Zeichens}:
+\texttt{else if (len < sizeof(zeile) - 1) \{ zeile[len++] = c; \}}. Sie schreibt ein neues Zeichen
+\emph{nur dann}, wenn im Puffer noch Platz ist (das reservierte letzte Byte bleibt für den
+abschließenden \texttt{'\textbackslash 0'}). Überzählige Zeichen einer zu langen Zeile werden
+\emph{verworfen}. \textbf{Ohne diese Prüfung} schriebe eine zu lange Eingabe über das Array-Ende
+hinaus --- ein Pufferüberlauf, der benachbarte Variablen überschreibt, den Stack verfälscht oder das
+Gerät zum Absturz bringt. Da ein Interpreter \emph{ausschließlich} Eingaben von außen verarbeitet
+(und die können beliebig lang, leer oder bösartig sein), ist diese Grenzprüfung nicht optional,
+sondern die Grundregel defensiver Firmware: nie ungeprüft in einen Puffer schreiben (Kapitel 43,
+72, 89h).
+\end{loesung}
+
+\begin{aufgabe}[F.10.5 --- Tabelle, Rechnung oder CORDIC?]
+Ein Chip ohne Fließkomma-Einheit soll für eine Tonsynthese fortlaufend Sinuswerte liefern und
+zusätzlich selten einmal einen Winkel aus zwei Katheten berechnen (Arkustangens). Welche Technik je
+Aufgabe, und warum (Kapitel 89i)?
+\end{aufgabe}
+
+\begin{loesung}
+\textbf{Sinus für die Tonsynthese → Nachschlagetabelle.} Die Tonausgabe braucht bei jedem
+Sample-Takt \emph{sofort} und in \emph{konstanter} Zeit einen Wert; eine Sinustabelle (etwa 256
+Stützstellen pro Periode) im Flash liefert das mit einem einzigen Lesebefehl, ohne jede
+Laufzeitberechnung --- ideal für den schnellen, gleichmäßigen Takt (Kapitel 89i). \textbf{Arkustangens
+für den Winkel → CORDIC} (oder zur Not eine kleine Tabelle mit Interpolation). Der Arkustangens aus
+zwei Katheten ist aufwendig und kommt nur \emph{selten} vor; CORDIC berechnet ihn allein mit
+Schieben und Addieren --- ohne Multiplizierer, ohne Fließkomma und ohne große Tabelle ---, was auf dem
+FPU-losen Chip genau passt. Eine volle Tabelle über alle Kathetenkombinationen wäre dagegen riesig.
+\textbf{Die Lehre:} Häufig und zeitkritisch bei kleinem, festem Wertebereich → Tabelle; selten und
+mit großem Eingaberaum bei knappem Flash → CORDIC. Erst Häufigkeit, Zeitbedarf und Wertebereich
+abschätzen, dann die Technik wählen (Kapitel 89i, 53).
+\end{loesung}
+
+\begin{aufgabe}[F.10.6 --- Zufall richtig dosieren]
+Zwei gleiche Funkknoten sollen nach einer Kollision je eine zufällige Wartezeit würfeln, um nicht
+erneut gleichzeitig zu senden. Nach dem Einschalten kollidieren sie aber \emph{immer wieder}, obwohl
+beide einen LFSR-Pseudozufallsgenerator nutzen. Was ist der Fehler, und wie behebt man ihn
+(Kapitel 89j)?
+\end{aufgabe}
+
+\begin{loesung}
+Der Fehler liegt im \textbf{Startwert} (\emph{seed}): Beide Knoten starten ihren LFSR mit
+\emph{demselben festen} Wert. Ein Pseudozufallsgenerator ist deterministisch --- bei gleichem
+Startwert erzeugt er dieselbe Folge. Also würfeln beide Knoten \emph{identische} ,,zufällige``
+Wartezeiten und kollidieren weiter. \textbf{Behebung:} Jeden Knoten mit etwas \emph{Verschiedenem}
+seeden --- seiner eindeutigen Seriennummer/ID, dem Stand eines frei laufenden Timers im Moment der
+ersten Aktivität, oder etwas ADC-Rauschen (Kapitel 89j, 80). Dann erzeugen die LFSRs verschiedene
+Folgen, die Wartezeiten unterscheiden sich, und die Kollision löst sich auf. \textbf{Wichtig:} Hier
+genügt ein PRNG völlig --- es geht nur um \emph{Verschiedenheit}, nicht um Unvorhersehbarkeit gegen
+einen Angreifer; echter Zufall wäre verschwendet. Der häufigste Zufalls-Fehler überhaupt ist nicht
+ein schlechter Generator, sondern ein \emph{fehlender oder gleicher Startwert} (Kapitel 89j).
+\end{loesung}
+
 Mit diesen Übungen haben Sie das ganze Spektrum des Buches noch einmal mit den eigenen
-Händen durchmessen --- von der Bitmaske bis zur analogen Wirklichkeit und zum serienreifen
-Produkt. Wer sie alle gelöst hat, liest nicht mehr nur über Firmware; er schreibt sie. Und genau
-das war von der ersten LED in der Nacht an das Ziel.
+Händen durchmessen --- von der Bitmaske über Schnittstellen, Werkzeuge und Produkt bis zu
+Protokollen und sicheren Updates. Wer sie alle gelöst hat, liest nicht mehr nur über Firmware; er
+schreibt sie. Und genau das war von der ersten LED in der Nacht an das Ziel.
 
 Die folgenden Anhänge sind zum Nachschlagen gedacht --- nicht zum Durchlesen, sondern zum
 Danebenlegen, während Sie arbeiten: eine Assembler-Kurzreferenz, ein Spickzettel der Busse und
