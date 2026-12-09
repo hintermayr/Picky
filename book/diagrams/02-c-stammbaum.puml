@@ -1,6 +1,7 @@
 @startuml
 ' Stammbaum: von CPL/BCPL über B zu C und weiter.
-' Rendert ohne Graphviz (Smetana-fähig: einfaches Objektdiagramm).
+' Rendert ohne Graphviz dank der reinen Java-Layout-Engine Smetana.
+!pragma layout smetana
 skinparam dpi 200
 skinparam backgroundColor transparent
 skinparam shadowing false

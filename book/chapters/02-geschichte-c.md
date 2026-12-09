@@ -59,7 +59,7 @@ geworden, und man brauchte einen Namen. Der nächste Buchstabe im Alphabet lag
 nahe --- manche sagen, der nächste nach BCPL. So oder so: Die Sprache hieß von nun
 an *C*.
 
-![Der Stammbaum: von CPL über BCPL und B zu C und seinen Normen.](diagrams/out/02-c-stammbaum.png){width=95%}
+![Der Stammbaum: von CPL über BCPL und B zu C und seinen Normen.](diagrams/out/02-c-stammbaum.png){height=18.5cm}
 
 Der eigentliche Triumph kam 1973. Thompson und Ritchie wagten etwas, das vorher
 als unmöglich galt: Sie schrieben den Kern von Unix selbst in C neu. Ein
