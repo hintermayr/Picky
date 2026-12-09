@@ -353,7 +353,189 @@ gerade durch das Verbot von Zuweisungen in Bedingungen ausmerzt. (Manche Compile
 auch; MISRA macht daraus eine Regel.)
 \end{loesung}
 
+## F.7 Firmware im Großen: Architektur
+
+\begin{aufgabe}[F.7.1 --- Eine blockierende Task retten]
+In einem kooperativen Scheduler (Kapitel 67) hält eine Task das ganze Gerät an:
+\texttt{void piepsen()\{ ton\_an(); hal\_delay\_ms(200); ton\_aus(); \}}. Schreiben Sie sie
+nichtblockierend um, sodass der Ton 200\,ms klingt, die Schleife aber derweil weiterläuft.
+Was ist der allgemeine Bauplan jeder solchen Umwandlung?
+\end{aufgabe}
+
+\begin{loesung}
+\begin{verbatim}
+void piepsen(void) {
+    static enum { AUS, KLINGT } z = AUS;
+    static uint16_t start;
+    switch (z) {
+    case AUS:    /* wird von außen durch ein Ereignis gestartet */ break;
+    case KLINGT: if ((uint16_t)(millis() - start) >= 200) { ton_aus(); z = AUS; } break;
+    }
+}
+void piepsen_starten(void) { ton_an(); start = millis(); z = KLINGT; }
+\end{verbatim}
+Der allgemeine Bauplan ist stets derselbe (Kapitel 67): \textbf{(1)} Den Ablauf in Zustände
+zerlegen, \textbf{(2)} jedes \texttt{delay} durch ,,Startzeit merken`` plus ,,bei jedem Aufruf
+prüfen, ob die Frist um ist`` ersetzen, \textbf{(3)} den Zustand in \texttt{static}-Variablen
+über die Aufrufe retten. So wird aus ,,warten`` ein ,,nachsehen und sofort zurückkehren``. Diese
+Umformung ist die Kernkompetenz kooperativer Firmware --- sie verwandelt jede blockierende
+Sequenz in einen höflichen Mitbewohner der Schleife.
+\end{loesung}
+
+\begin{aufgabe}[F.7.2 --- Lohnt sich DMA?]
+Ein SPI-Display bekommt 60-mal pro Sekunde ein Vollbild von 1024 Byte. Ohne DMA schiebt die
+CPU jedes Byte einzeln (angenommen 20 Takte pro Byte inklusive Warten auf SPI). Bei 48\,MHz:
+welchen Anteil der Rechenzeit frisst das Schieben --- und rechtfertigt das DMA (Kapitel 68)?
+\end{aufgabe}
+
+\begin{loesung}
+Pro Sekunde: $60 \times 1024 = 61\,440$ Byte, à 20 Takte $= 1\,228\,800$ Takte. Bei 48\,MHz
+sind das $1\,228\,800 / 48\,000\,000 \approx 2{,}6\,\%$ --- für sich genommen nicht viel, aber es
+\emph{blockiert} die CPU in Schüben: Während der 1024 Byte kann sie nichts anderes tun, und das
+60-mal pro Sekunde. Mit DMA richtet die CPU den Transfer einmal ein und ist dann frei; nur ein
+Interrupt je Vollbild fällt an. \textbf{Rechtfertigung:} Es sind nicht die 2{,}6\,\%
+Durchschnitt, die DMA lohnen, sondern die \emph{Reaktionsfähigkeit}: Ohne DMA hängt eine
+zeitkritische Aufgabe (ein Regelkreis, eine Taste) womöglich hinter dem Bildtransfer fest. DMA
+lohnt hier klar, weil es die CPU für das Dringende frei hält --- der Durchschnittswert verbirgt
+die Schübe.
+\end{loesung}
+
+\begin{aufgabe}[F.7.3 --- Der Bootloader-Sprung]
+Warum darf ein Bootloader den ,,Firmware-gültig``-Merker erst \emph{nach} erfolgreicher
+CRC-Prüfung setzen, und nicht schon beim Empfang des letzten Bytes? Was ginge sonst bei einem
+Stromausfall schief (Kapitel 70)?
+\end{aufgabe}
+
+\begin{loesung}
+Setzte der Bootloader den Merker schon beim Empfang des letzten Bytes, bedeutete ,,gültig``
+nur ,,ich habe etwas empfangen`` --- nicht ,,es ist vollständig und unverfälscht``. Fiele der
+Strom \emph{während} des Flash-Schreibens aus (das ja Byte für Byte dauert und erst nach dem
+Empfang passiert, oder parallel), stünde eine \emph{halbe} Firmware im Flash, aber der Merker
+sagte ,,gültig`` --- und beim Neustart spränge der Bootloader in das kaputte Abbild, das
+abstürzt. Setzt man den Merker dagegen erst, nachdem die CRC über den \emph{geschriebenen}
+Flash stimmt, heißt ,,gültig`` wirklich ,,vollständig und korrekt im Flash``. Jeder Abbruch
+davor lässt den Merker ungesetzt, der Bootloader bleibt im Update-Modus, und man wiederholt.
+Die Reihenfolge ,,schreiben $\to$ prüfen $\to$ ganz zuletzt für gültig erklären`` ist das
+ganze Geheimnis der Ausfallsicherheit (Kapitel 70).
+\end{loesung}
+
+\begin{aufgabe}[F.7.4 --- Den richtigen Filter benennen]
+Ein Sensor liefert meist saubere Werte, aber ab und zu einen völlig falschen Einzelwert, und
+zusätzlich ein leichtes Dauerrauschen. Welche \emph{Kombination} von Filtern (Kapitel 73)
+behandelt beide Probleme, und in welcher Reihenfolge wendet man sie an?
+\end{aufgabe}
+
+\begin{loesung}
+Beide Probleme verlangen \emph{verschiedene} Filter: der vereinzelte Ausreißer einen
+\textbf{Medianfilter} (er wirft Extremwerte heraus), das Dauerrauschen einen
+\textbf{Mittelwert- oder IIR-Filter} (er glättet). Die \emph{Reihenfolge} ist wichtig:
+\textbf{zuerst Median, dann Glättung}. Denn liefe die Glättung zuerst, verteilte sie den
+Ausreißer über mehrere Ausgaben, bevor der Median ihn fassen könnte --- der Fehler wäre schon
+,,verschmiert``. Der Median \emph{vorn} entfernt den Ausreißer \emph{ganz}, bevor er Schaden
+anrichtet; die nachfolgende Glättung sieht dann nur noch das saubere, leicht verrauschte Signal
+und mittelt das Rauschen weg. ,,Erst Ausreißer entfernen, dann glätten`` ist die
+Standard-Pipeline robuster Sensorverarbeitung.
+\end{loesung}
+
+## F.8 Aktoren, Anzeige, Zeit, Bedienung
+
+\begin{aufgabe}[F.8.1 --- PID-Anteile zuordnen]
+Ordnen Sie jedem Symptom den fehlenden oder übertriebenen PID-Anteil zu (Kapitel 76): (a) die
+Regelgröße bleibt knapp unter dem Sollwert stehen; (b) sie schwingt wild auf und ab; (c) sie
+überschießt das Ziel kräftig, bevor sie sich einpendelt.
+\end{aufgabe}
+
+\begin{loesung}
+\textbf{(a) Bleibt knapp unter dem Soll:} Es fehlt der \textbf{I-Anteil}. Reines P braucht einen
+Restfehler, um überhaupt eine Stellgröße zu erzeugen --- das Integral holt diesen Rest weg.
+\textbf{(b) Schwingt wild:} zu viel \textbf{P} (oder zu wenig D). Ein zu kräftiger
+P-Anteil überkorrigiert ständig und pendelt um das Ziel; etwas \textbf{D} dämpft das.
+\textbf{(c) Überschießt:} zu wenig \textbf{D}. Der D-Anteil bremst die Stellgröße, wenn sich das
+Ist dem Soll schnell nähert, und verhindert so das Hinausschießen. Merkhilfe: P ist die Kraft, I
+die Geduld (holt den Rest), D die Vorsicht (bremst vor dem Ziel). Jedes Symptom verrät, welcher
+der drei fehlt oder übertrieben ist --- und das systematische Einstellen (erst P, dann D gegen
+Schwingen, dann I gegen Restfehler) folgt genau dieser Zuordnung.
+\end{loesung}
+
+\begin{aufgabe}[F.8.2 --- Multiplexing-Mathematik]
+Eine 6-stellige Siebensegmentanzeige wird gemultiplext (Kapitel 75); jede Ziffer wird 1\,ms
+eingeblendet. Wie hoch ist die Auffrischrate je Ziffer, und wie hell leuchtet jede Ziffer
+im Vergleich zu einer dauerhaft bestromten --- und warum?
+\end{aufgabe}
+
+\begin{loesung}
+Ein Umlauf durch 6 Ziffern dauert $6 \times 1\,\text{ms} = 6\,\text{ms}$, also wird jede Ziffer
+$1/0{,}006 \approx 167$-mal pro Sekunde aufgefrischt --- weit über der Flimmergrenze, das Bild
+steht. Zur Helligkeit: Jede Ziffer leuchtet nur \emph{ein Sechstel} der Zeit (Tastverhältnis
+1:6), ist also im Mittel rund \textbf{sechsmal dunkler} als eine dauerhaft bestromte --- weil
+die mittlere Helligkeit einer LED proportional zur eingeschalteten Zeit ist. Will man die
+gleiche wahrgenommene Helligkeit, muss man während der Einblendung den \emph{Strom} entsprechend
+erhöhen (die LED verträgt kurzzeitig mehr), oder man nimmt die geringere Helligkeit in Kauf.
+Das ist der Grundkompromiss des Multiplexings: wenige Beine gegen geringere Helligkeit.
+\end{loesung}
+
+\begin{aufgabe}[F.8.3 --- Das Jahr-2038-Problem]
+Warum läuft ein 32-Bit-Sekundenzähler seit 1970 im Jahr 2038 über, und welche zwei Auswege gibt
+es für ein Gerät, das 30 Jahre lang laufen soll (Kapitel 77)?
+\end{aufgabe}
+
+\begin{loesung}
+Ein \texttt{uint32\_t} fasst $2^{32} - 1 \approx 4{,}29$ Milliarden. In Sekunden sind das rund
+136 Jahre --- gezählt ab 1970 ist der Vorrat um 2106 erschöpft; der \emph{vorzeichenbehaftete}
+32-Bit-Zähler (\texttt{int32\_t}), wie ihn klassische Unix-Systeme nutzen, überläuft schon bei
+$2^{31}$ Sekunden, also Anfang 2038 --- danach wird die Zeit negativ und springt in die
+Vergangenheit. Zwei Auswege: \textbf{(1)} einen \textbf{64-Bit-Zähler} (\texttt{uint64\_t})
+verwenden --- er reicht für Milliarden Jahre, kostet aber mehr Speicher und Rechenzeit auf dem
+8-Bit-PIC. \textbf{(2)} Einen \textbf{späteren Stichtag} wählen (etwa 2000 statt 1970) und/oder
+\texttt{uint32\_t} statt \texttt{int32\_t} nehmen --- das verschiebt den Überlauf weit über die
+Gerätelebensdauer hinaus. Für ein 30-Jahre-Gerät ist der 64-Bit-Zähler die sauberste Wahl; wo
+der Speicher knapp ist, genügt ein unsigned-Zähler ab einem modernen Stichtag. Die Lehre: Den
+Zeitbereich \emph{vor} dem Entwurf gegen die Gerätelebensdauer prüfen --- Überläufe, die
+Jahrzehnte entfernt scheinen, kommen bei langlebiger Firmware durchaus an.
+\end{loesung}
+
+\begin{aufgabe}[F.8.4 --- Drehgeber-Richtung lesen]
+Ein Drehgeber liefert die Quadratursignale A und B (Kapitel 78). Sie werten bei jeder
+\emph{steigenden Flanke von A} aus. Wie bestimmen Sie daraus die Drehrichtung, und warum genügt
+der Pegel von A allein nicht?
+\end{aufgabe}
+
+\begin{loesung}
+Bei jeder steigenden Flanke von A liest man den \emph{Pegel von B}: Ist B dann \texttt{low},
+dreht der Geber in die eine Richtung; ist B \texttt{high}, in die andere. Der Grund: In
+Quadratur eilen A und B einander um 90° voraus --- \emph{welches} vorauseilt, hängt von der
+Drehrichtung ab. Zum Zeitpunkt der A-Flanke ist B darum in der einen Richtung gerade schon
+umgeschaltet, in der anderen noch nicht --- sein Pegel verrät die Richtung. \textbf{A allein
+genügt nicht}, weil A in \emph{beiden} Drehrichtungen dieselben Flanken erzeugt; erst das
+\emph{Verhältnis} zu B (wer eilt wem voraus) trägt die Richtungsinformation. Ein einzelnes
+Signal kann nur ,,es bewegt sich`` melden, nie ,,wohin`` --- dafür braucht es die zwei versetzten
+Spuren der Quadratur. (In der Praxis entprellt man zusätzlich oder nutzt eine Zustandstabelle,
+damit das Prellen an den Rasten nicht als Fehlschritte zählt.)
+\end{loesung}
+
+\begin{aufgabe}[F.8.5 --- RTOS oder nicht?]
+Ein Gerät hat drei Aufgaben: eine LED-Animation (unkritisch), eine UART-Konsole (unkritisch)
+und einen Sicherheits-Abschalter, der auf ein Signal \emph{garantiert innerhalb 1\,ms} reagieren
+muss, egal was sonst läuft. Braucht es ein RTOS (Kapitel 79) --- und wenn ja/nein, wie setzen Sie
+die harte Frist um?
+\end{aufgabe}
+
+\begin{loesung}
+Man braucht \emph{nicht zwingend} ein ganzes RTOS, aber man braucht \textbf{Präemption} für die
+eine harte Aufgabe. Zwei saubere Lösungen: \textbf{(1) Ohne RTOS:} Den Sicherheits-Abschalter in
+einen \emph{hochprioren Interrupt} legen (Kapitel 22) --- er unterbricht alles andere und reagiert
+in Mikrosekunden, unabhängig davon, was die kooperative Schleife gerade tut. LED und Konsole
+laufen kooperativ in der Hauptschleife (Kapitel 67). Das ist die schlankere, meist bessere
+Wahl, wenn es nur \emph{eine} harte Aufgabe gibt. \textbf{(2) Mit RTOS:} Den Abschalter als
+Task mit \emph{höchster Priorität}, die das RTOS jederzeit vor die anderen zieht. Lohnt, wenn es
+\emph{mehrere} konkurrierende harte Aufgaben gäbe. Hier aber ist es nur eine --- also ist der
+hochpriore Interrupt die angemessene Antwort, ohne den RAM- und Komplexitätspreis eines RTOS
+(Kapitel 79). Die Lehre: ,,Harte Frist`` heißt ,,Präemption nötig``, aber Präemption gibt es
+auch billig als Interrupt --- ein ganzes RTOS rechtfertigt erst die \emph{Vielzahl}
+konkurrierender harter Fristen.
+\end{loesung}
+
 Mit diesen Übungen haben Sie das ganze Spektrum des Buches noch einmal mit den eigenen
-Händen durchmessen --- von der Bitmaske bis zur sicherheitskritischen Härtung. Wer sie alle
+Händen durchmessen --- von der Bitmaske bis zur Architektur ganzer Geräte. Wer sie alle
 gelöst hat, liest nicht mehr nur über Firmware; er schreibt sie. Und genau das war von der
 ersten LED in der Nacht an das Ziel.
