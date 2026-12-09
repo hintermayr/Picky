@@ -2,7 +2,7 @@
   "name": "picky",
   "displayName": "Picky — PIC / dsPIC C & Debugger",
   "description": "C-Entwicklung für die ganze Microchip-PIC-Linie — PIC10/12/16/18, PIC24, dsPIC30/33, PIC32 (MIPS) und PIC32C/CX/CZ/CM (ARM Cortex-M): über 2400 Controller automatisch aus der installierten Gerätedatenbank (MPLAB X / ~/.mchp_packs). Build (SDCC, XC8, XC16, XC32), Flash (pk2cmd/MPLAB IPE), Source-Level-Debugging (gpsim/GDB), Toolchain-Installation und Build-Log-Diagnose.",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "publisher": "picky",
   "license": "MIT",
   "repository": {

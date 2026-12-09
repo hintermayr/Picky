@@ -30,8 +30,37 @@ uint8_t hal_timer0_expired(void)
     }
     return 0;
 }
+#elif defined(PICKY_FAMILY_PIC18)
+/* PIC18 Timer0 im 16-Bit-Modus, Prescaler 1:256, Poll über INTCON.TMR0IF. */
+static uint16_t s_t0_reload18;
+void hal_timer0_init_ms(uint16_t ms)
+{
+    uint32_t ticks = ((F_CPU / 4UL) / 256UL) * (uint32_t)ms / 1000UL; /* Fosc/4, PS 1:256 */
+    if (ticks == 0u) {
+        ticks = 1u;
+    }
+    if (ticks > 0xFFFFUL) {
+        ticks = 0xFFFFUL;
+    }
+    s_t0_reload18 = (uint16_t)(0x10000UL - ticks);
+    T0CON = 0x87; /* TMR0ON, 16-Bit (T08BIT=0), Fosc/4 (T0CS=0), PSA=0, PS=1:256 */
+    TMR0H = (uint8_t)(s_t0_reload18 >> 8); /* High zuerst (gepuffert), dann Low */
+    TMR0L = (uint8_t)(s_t0_reload18 & 0xFFu);
+    INTCON &= (uint8_t)~M_T0IF;
+}
+uint8_t hal_timer0_expired(void)
+{
+    if (INTCON & M_T0IF) {
+        INTCON &= (uint8_t)~M_T0IF;
+        TMR0H = (uint8_t)(s_t0_reload18 >> 8);
+        TMR0L = (uint8_t)(s_t0_reload18 & 0xFFu);
+        return 1;
+    }
+    return 0;
+}
 #else
-void hal_timer0_init_ms(uint16_t ms) { (void)ms; /* TODO: T0CON (PIC18) */ }
+/* 16-/32-Bit: Timer0 ist ein 8-Bit-PIC-Konzept — hier hal_timer1 nutzen. */
+void hal_timer0_init_ms(uint16_t ms) { (void)ms; }
 uint8_t hal_timer0_expired(void) { return 0; }
 #endif
 

@@ -2,9 +2,15 @@
 #include "hal_private.h"
 
 #if defined(PICKY_8BIT)
+/* MSSP-Steuerregister: SSPCON1 auf klassischen PIC18, SSPCON auf Mid-Range-PIC16. */
+#if defined(PICKY_FAMILY_PIC18)
+#define PICKY_SSPCON SSPCON1
+#else
+#define PICKY_SSPCON SSPCON
+#endif
 void hal_spi_init(hal_spi_mode_t mode)
 {
-    SSPCON = (mode == HAL_SPI_MASTER) ? 0x20 : 0x25; /* SSPEN + Master(Fosc/4)/Slave */
+    PICKY_SSPCON = (mode == HAL_SPI_MASTER) ? 0x20 : 0x25; /* SSPEN + Master(Fosc/4)/Slave */
 }
 uint8_t hal_spi_transfer(uint8_t data)
 {

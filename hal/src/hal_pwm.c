@@ -145,7 +145,31 @@ void hal_pwm_duty_pct(uint8_t pct)
     duty = ((uint32_t)(PR2 + 1u) * pct) / 100UL;
     OC1RS = duty; /* zum Periodenende übernommen */
 }
-#else
-void hal_pwm_init(uint32_t freq) { (void)freq; /* TODO: Output-Compare OCx (PIC24/dsPIC) */ }
-void hal_pwm_duty_pct(uint8_t pct) { (void)pct; }
+#else /* PICKY_16BIT: PIC24/dsPIC PWM über OC1 mit Timer2 als Zeitbasis */
+void hal_pwm_init(uint32_t freq)
+{
+    uint32_t period = (FCY / freq); /* Prescaler 1:1 */
+    if (period > 0xFFFFUL) {
+        period = 0xFFFFUL;
+    }
+    if (period > 0UL) {
+        period -= 1UL;
+    }
+    T2CON = 0x0000;         /* Prescaler 1:1, Timer2 aus */
+    PR2 = (uint16_t)period; /* Timer2-Periode = PWM-Periode */
+    TMR2 = 0;
+    OC1R = 0;
+    OC1RS = 0;
+    OC1CON = 0x0006; /* OCM = 110: PWM ohne Fault, OCTSEL = 0 -> Timer2 */
+    T2CONbits.TON = 1;
+}
+void hal_pwm_duty_pct(uint8_t pct)
+{
+    uint32_t duty;
+    if (pct > 100u) {
+        pct = 100u;
+    }
+    duty = ((uint32_t)(PR2 + 1u) * pct) / 100UL;
+    OC1RS = (uint16_t)duty; /* zum Periodenende übernommen */
+}
 #endif

@@ -1,5 +1,25 @@
 # Änderungen
 
+## 0.4.7
+
+**8-/16-Bit-HAL gehärtet: bisherige Stubs durch echten Code ersetzt.**
+
+- **PIC18 Timer0** (`hal_timer0`): echter 16-Bit-Modus, Prescaler 1:256, Poll
+  über INTCON.TMR0IF — vorher Stub.
+- **PIC24/dsPIC I²C-Master** (`hal_i2c`, 16-Bit): echtes I2C1 (SEN/PEN/RCEN/
+  ACKEN, BRG inkl. grober Rise-Time) — vorher Stub.
+- **PIC24/dsPIC PWM** (`hal_pwm`, 16-Bit): echter Output-Compare OC1 mit Timer2
+  als Zeitbasis — vorher Stub.
+- **PIC18 I²C/SPI-Fix**: das MSSP-Steuerregister heißt auf klassischen PIC18
+  `SSPCON1` (nicht `SSPCON` wie auf PIC16); per Alias behoben, damit PIC18
+  I²C/SPI überhaupt baut.
+- Verifiziert: PIC18F4550 (XC8) und PIC24FJ64GA002 (XC16) kompilieren die
+  betroffenen Module sauber.
+
+Hinweis: ADC auf einigen PIC24 (z. B. FJ64GA002: `AD1CHS`/`AD1PCFGL` statt
+`AD1CHS0`/`AD1PCFG`) ist weiterhin chip-abhängig und für den konkreten Chip zu
+prüfen.
+
 ## 0.4.6
 
 **Konfigurator wie MCC: grafische Pin-/Peripherie-Zuordnung mit Code-Gen.**
