@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
-import { activeWorkspaceFolder, getConfig, Compiler, resolveBin } from './config';
+import { activeWorkspaceFolder, getConfig, Compiler, resolveBin, outputDirAbs } from './config';
 import { loadDevices, clearDeviceCache, Device } from './devices';
 import { checkToolchain, formatToolchain } from './toolchain';
 import {
@@ -87,6 +87,9 @@ async function selectDevice(ctx: vscode.ExtensionContext): Promise<void> {
   }
   const cfg = vscode.workspace.getConfiguration('picky', folder.uri);
   const target = vscode.ConfigurationTarget.WorkspaceFolder;
+  const prevDevice = cfg.get<string>('device') ?? '';
+  const prevCompiler = cfg.get<string>('compiler') ?? '';
+  const deviceChanged = prevDevice !== '' && prevDevice !== pick.device.id;
   await cfg.update('compiler', comp, target);
   await cfg.update('device', pick.device.id, target);
   if (comp === 'sdcc') {
@@ -126,10 +129,26 @@ async function selectDevice(ctx: vscode.ExtensionContext): Promise<void> {
   } catch (e) {
     scaffoldNote = ` (Projektdateien übersprungen: ${(e as Error).message})`;
   }
+  // Prozessorwechsel: alte Build-Artefakte entfernen, damit nichts von der
+  // vorherigen Familie zurückbleibt. Die portable HAL baut über -DPICKY_FAMILY_*
+  // automatisch für das neue Ziel neu.
+  let migrateNote = '';
+  if (deviceChanged) {
+    try {
+      const buildDir = outputDirAbs(folder, getConfig(folder.uri));
+      if (fs.existsSync(buildDir)) {
+        fs.rmSync(buildDir, { recursive: true, force: true });
+      }
+      const from = prevCompiler ? `${prevDevice} (${prevCompiler})` : prevDevice;
+      migrateNote = ` Prozessor gewechselt von ${from}: Build-Ordner geleert, neu bauen.`;
+    } catch (e) {
+      migrateNote = ` (Build-Ordner konnte nicht geleert werden: ${(e as Error).message})`;
+    }
+  }
   // Einen bereits offenen Konfigurator auf das neue Gerät umstellen.
   ConfiguratorPanel.refreshIfOpen();
   vscode.window.showInformationMessage(
-    `Picky: ${pick.device.name} mit ${comp} gewählt.${seedNote}${scaffoldNote}`
+    `Picky: ${pick.device.name} mit ${comp} gewählt.${seedNote}${scaffoldNote}${migrateNote}`
   );
 }
 
@@ -146,6 +165,60 @@ async function showToolchain(): Promise<void> {
   } else {
     output.appendLine('');
     output.appendLine('Alle benötigten Werkzeuge sind vorhanden. ✓');
+  }
+}
+
+/**
+ * Baut das Projekt und startet den eingebauten gpsim-Simulator samt
+ * Quelltext-Debugger (Haltepunkte, Einzelschritt, Register). Für 8-Bit-PICs
+ * läuft alles im Simulator ohne Hardware; für 16-/32-Bit verweist der Befehl
+ * auf den GDB-Weg, da gpsim diese Kerne nicht simuliert.
+ */
+async function startSimulation(ctx: vscode.ExtensionContext): Promise<void> {
+  const folder = requireFolder();
+  if (!folder) {
+    return;
+  }
+  const cfg = getConfig(folder.uri);
+  const device = loadDevices(ctx).find((d) => d.id === cfg.device);
+  // gpsim kann nur 8-Bit-PICs: ohne gpsim-Prozessornamen kein Simulatorlauf.
+  if (!device?.gpsim) {
+    const famHint =
+      device && (device.family === 'pic24' || device.family === 'dspic')
+        ? 'Für PIC24/dsPIC debuggt man über XC16 + GDB.'
+        : device && (device.family === 'pic32' || device.family === 'pic32c')
+          ? 'Für PIC32 (MIPS/ARM) debuggt man über XC32 + GDB.'
+          : 'Der eingebaute Simulator (gpsim) deckt 8-Bit-PICs (PIC10/12/16/18) ab.';
+    vscode.window.showInformationMessage(
+      `Picky: ${cfg.device} wird vom gpsim-Simulator nicht unterstützt. ${famHint}`
+    );
+    return;
+  }
+  // Erst bauen — der Debugger braucht die frische .cod/.hex.
+  try {
+    const { commandLine, cfg: bcfg, device: bdev } = await buildCommandLine(ctx, folder);
+    output.show(true);
+    const code = await runAndDiagnose(folder, commandLine, 'Build (für Simulation)', bcfg, bdev);
+    if (code !== 0) {
+      vscode.window.showErrorMessage('Picky: Build fehlgeschlagen — Simulation nicht gestartet.');
+      return;
+    }
+  } catch (e) {
+    vscode.window.showErrorMessage(`Picky: ${(e as Error).message}`);
+    return;
+  }
+  // gpsim-Debug-Session starten. Der DebugConfigurationProvider füllt
+  // gpsimPath, device und program aus den picky.*-Einstellungen nach.
+  const started = await vscode.debug.startDebugging(folder, {
+    type: 'picky-gpsim',
+    request: 'launch',
+    name: 'Picky: Simulieren & Debuggen',
+    stopOnEntry: true,
+  });
+  if (!started) {
+    vscode.window.showErrorMessage(
+      'Picky: Simulator ließ sich nicht starten. Ist gpsim installiert? (Toolchain-Status prüfen.)'
+    );
   }
 }
 
@@ -279,6 +352,7 @@ export function activate(ctx: vscode.ExtensionContext): void {
         vscode.window.showErrorMessage(`Picky: ${(e as Error).message}`);
       }
     }),
+    vscode.commands.registerCommand('picky.simulate', () => startSimulation(ctx)),
     vscode.commands.registerCommand('picky.flash', async () => {
       const f = requireFolder();
       if (f) {

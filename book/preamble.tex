@@ -90,6 +90,12 @@
   boxrule=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
   fonttitle=\sffamily\bfseries\color{white},
   coltitle=white, title={#1} }
+% Aufgabenkasten: klar abgesetzt, für Übungen am Kapitelende.
+\newtcolorbox{aufgabe}[1][Aufgabe]{
+  enhanced, breakable, colback=pickyGray!8, colframe=pickyGray!70,
+  boxrule=0.6pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\sffamily\bfseries\color{white},
+  coltitle=white, title={#1}, attach title to upper=\quad }
 % Lösungskasten: dezent abgesetzt, für ausgearbeitete Lösungen zu den Aufgaben.
 \newtcolorbox{loesung}[1][Lösung]{
   enhanced, breakable, colback=pickyAccent!6, colframe=pickyAccent!55,
@@ -105,3 +111,30 @@
 
 % ---- Kapitelanfang nicht einrücken, sonst klassischer Erstzeileneinzug ----
 \usepackage{indentfirst}
+
+% ---- Überstrich für aktiv-low-Signale (z.B. \textoverline{CS}) ----
+\newcommand{\textoverline}[1]{\ensuremath{\overline{\mbox{#1}}}}
+
+% ---- Eigene Titelseite mit Cover-Bild (Mammut) ----
+% Ersetzt pandocs Standard-\maketitle durch eine gestaltete Titelseite.
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+    \centering
+    \thispagestyle{empty}
+    \vspace*{\fill}
+    {\sffamily\bfseries\color{pickyAccentD}\fontsize{26}{30}\selectfont \@title\par}
+    \vspace{0.8em}
+    {\color{ruleGray}\rule{0.72\textwidth}{1.1pt}\par}
+    \vspace{0.9em}
+    {\sffamily\color{pickyGray}\large \@subtitle\par}
+    \vspace{2.2em}
+    \includegraphics[width=0.82\textwidth]{images/cover-mammut.png}\par
+    \vspace{2.0em}
+    {\sffamily\Large\color{pickyInk} \@author\par}
+    \vspace{0.4em}
+    {\sffamily\color{pickyGray} \@date\par}
+    \vspace*{\fill}
+  \end{titlepage}%
+}
+\makeatother

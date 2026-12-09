@@ -1,3 +1,5 @@
+\part{Peripherie beherrschen}
+
 # GPIO: die Hände und Ohren des Chips
 
 \epigraph{„Alles beginnt mit einem Bein, das man hoch- und runterschalten kann.“}{--- Mammut}

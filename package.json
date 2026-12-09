@@ -62,7 +62,7 @@
     "viewsWelcome": [
       {
         "view": "pickyActions",
-        "contents": "C-Entwicklung für PIC / dsPIC / PIC32 (MIPS & ARM).\n\n[Neues Projekt anlegen](command:picky.initProject)\n[Compiler & Ziel-MCU wählen](command:picky.selectDevice)\n[Hardware-Konfigurator](command:picky.configure)\n\n[Build](command:picky.build)\n[Flash auf Gerät](command:picky.flash)\n[Code prüfen](command:picky.check)\n\n[Toolchain-Status](command:picky.showToolchain)\n[IntelliSense einrichten](command:picky.configureIntelliSense)\n[Geräte aus Packs importieren](command:picky.importPacks)"
+        "contents": "C-Entwicklung für PIC / dsPIC / PIC32 (MIPS & ARM).\n\n[Neues Projekt anlegen](command:picky.initProject)\n[Compiler & Ziel-MCU wählen](command:picky.selectDevice)\n[Hardware-Konfigurator](command:picky.configure)\n\n[Build](command:picky.build)\n[Simulieren & Debuggen](command:picky.simulate)\n[Flash auf Gerät](command:picky.flash)\n[Code prüfen](command:picky.check)\n\n[Toolchain-Status](command:picky.showToolchain)\n[IntelliSense einrichten](command:picky.configureIntelliSense)\n[Geräte aus Packs importieren](command:picky.importPacks)"
       }
     ],
     "commands": [
@@ -79,6 +79,11 @@
       {
         "command": "picky.clean",
         "title": "Picky: Clean (Build-Artefakte löschen)",
+        "category": "Picky"
+      },
+      {
+        "command": "picky.simulate",
+        "title": "Picky: Simulieren & Debuggen (gpsim)",
         "category": "Picky"
       },
       {

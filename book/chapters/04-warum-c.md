@@ -156,6 +156,86 @@ Eigenschaft, die eine HAL braucht. In einer Hochsprache wäre die Fassade leicht
 aber die Register unerreichbar; in Assembler wären die Register erreichbar, aber
 die Fassade unmöglich. C steht genau in der Mitte.
 
+## Warum C --- und nicht C++ oder C#?
+
+Hier hakt der neugierige Leser ein: *Es gibt doch modernere Sprachen aus derselben
+Familie --- C++ und C\#. Warum nicht die?* Die Frage ist berechtigt, denn beide tragen
+das C im Namen. Doch der Schein trügt, und die Antwort erzählt viel über das Wesen der
+kleinen Maschine.
+
+**C\# scheidet schnell aus.** Es wurde für eine völlig andere Welt entworfen: für die
+.NET-Laufzeit, die mit einem *Garbage Collector*, einem Just-in-Time-Compiler und einer
+üppigen Klassenbibliothek daherkommt. C\#-Code läuft nicht direkt auf der CPU, sondern
+auf einer virtuellen Maschine, die erst einmal selbst Megabytes an Speicher und einen
+ausgewachsenen Prozessor verlangt. Auf einem Chip mit 256 Byte RAM ist das so
+undenkbar wie ein Konzertflügel in einer Streichholzschachtel. C\# ist eine
+hervorragende Sprache --- für Server, Desktop-Programme und Telefone, nicht für den
+PIC.
+
+**C++ liegt viel näher.** Es übersetzt wie C direkt in Maschinencode, braucht keine
+Laufzeit-VM und folgt demselben Grundsatz „Was du nicht benutzt, kostet dich nichts“.
+Tatsächlich wird C++ auf den größeren Mikrocontrollern durchaus verwendet, und man kann
+sehr sparsame Firmware darin schreiben. Warum dann nicht gleich C++?
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize, node distance=4mm,
+  lvl/.style={draw, line width=0.8pt, rounded corners=2pt, minimum width=30mm,
+              minimum height=9mm, align=center},
+  cs/.style={lvl, draw=pickyGray, fill=pickyGray!12},
+  cpp/.style={lvl, draw=pickyAccent, fill=codeBg},
+  cc/.style={lvl, draw=pickyAccentD, fill=pickyAccent!14},
+  lbl/.style={pickyGray, font=\sffamily\scriptsize}]
+  \node[cs]  (cs)  {C\#\\{\scriptsize + .NET-Laufzeit, GC, JIT}};
+  \node[cpp] (cpp) [below=of cs] {C++\\{\scriptsize Klassen, Templates, RAII}};
+  \node[cc]  (cc)  [below=of cpp] {C\\{\scriptsize nackt, durchsichtig, klein}};
+  \node[lbl, right=6mm of cs]  {am weitesten von der Maschine};
+  \node[lbl, right=6mm of cc]  {am nächsten an der Maschine};
+  \draw[-{Stealth[length=2mm]}, pickyGray] (cs.east) ++(0,-16mm) -- ++(0,-14mm)
+        node[midway, right, lbl]{weniger Verborgenes};
+\end{tikzpicture}
+\caption{Drei Verwandte, drei Abstände zur Hardware: Je tiefer, desto durchsichtiger wird, was die Maschine wirklich tut.}
+\end{figure}
+
+Der Grund ist kein technischer Bann, sondern eine Abwägung, und sie hat drei Teile.
+
+- **Durchsichtigkeit.** C++ bringt mächtige Bequemlichkeiten mit --- Konstruktoren und
+  Destruktoren, Operatorüberladung, Templates, Ausnahmen, virtuelle Methoden. Jede
+  davon kann im Verborgenen Code erzeugen: Ein harmlos aussehendes `obj = other;` ruft
+  vielleicht einen Kopierkonstruktor auf, eine Zeile verbirgt einen Aufruf über eine
+  *vtable*. Genau diese Durchsichtigkeit, die C so wertvoll macht --- „was dasteht,
+  geschieht, und nur das“ --- weicht in C++ auf. Auf einer Maschine, wo jedes Byte und
+  jeder Takt zählt, ist das ein echter Verlust.
+- **Gewicht und Werkzeuge.** Manche C++-Merkmale ziehen Laufzeit-Unterstützung nach
+  sich: Ausnahmen (`try`/`catch`) und Laufzeit-Typinformation (RTTI) kosten
+  Programmspeicher und werden auf kleinen Zielen darum meist ganz abgeschaltet. Dann
+  aber schreibt man ein beschnittenes C++, dem gerade die Teile fehlen, für die man es
+  gewählt hätte. Zudem ist der C-Compiler für jede noch so winzige PIC-Variante
+  verfügbar und ausgereift; ein vollwertiger C++-Compiler nicht überall.
+- **Einfachheit als Tugend.** Firmware lebt Jahrzehnte und wird von vielen Händen
+  gepflegt. C ist klein genug, dass ein Mensch die *ganze* Sprache im Kopf behalten
+  kann. C++ ist um ein Vielfaches größer; sein Sprachumfang allein ist ein eigenes
+  Studium. Wo Zuverlässigkeit über Jahre zählt, ist eine Sprache, die wenig verbirgt
+  und wenig überrascht, oft die klügere Wahl --- nicht trotz, sondern *wegen* ihrer
+  Schlichtheit.
+
+\begin{hinweis}[Nicht „schlechter“, sondern „woanders zu Hause“]
+Das ist kein Urteil über den Wert von C++ oder C\#. Beide sind großartige Sprachen in
+ihrem Revier --- C\# auf Servern und Desktops, C++ überall dort, wo große, komplexe
+Programme von Abstraktion \emph{profitieren}, von Spiele-Engines bis zu Browsern, und
+durchaus auf dickeren Mikrocontrollern. Der Punkt ist ein anderer: Auf der
+\emph{kleinsten} Maschine zählt Durchsichtigkeit mehr als Komfort, und dort gewinnt das
+schlichteste Werkzeug. Wer die kleine Maschine beherrscht, versteht hinterher auch die
+großen Sprachen besser --- denn er weiß nun, was sie ihm abnehmen.
+\end{hinweis}
+
+Es gibt, der Vollständigkeit halber, jüngere Herausforderer --- Rust etwa, das
+Hardware-Nähe mit strengen Sicherheitsgarantien verbindet und im Embedded-Bereich
+wächst. Doch für die PIC-Welt, mit ihren tausend Varianten und ihren über Jahrzehnte
+gereiften C-Compilern, bleibt C bis heute die Lingua franca. Darum ist es die Sprache
+dieses Buches --- nicht aus Nostalgie, sondern weil sie für diese Maschine die richtige
+ist.
+
 ## Der Preis der Macht
 
 Es wäre unredlich, dieses Kapitel zu schließen, ohne den Preis zu nennen. Cs

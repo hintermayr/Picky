@@ -1,4 +1,4 @@
-# Bauplan & Fortschritt — „C-Programmierung für die PIC-Microcontroller mit Mammut"
+# Bauplan & Fortschritt — „Embedded C Programmierung mit PIC Microcontrollern — von Mammut"
 
 Ziel: ein zusammenhängendes Kompendium von ~800 Seiten, lesbar **wie ein
 spannender Roman** — von den Wurzeln der Sprache C bis zur modernen Firmware auf

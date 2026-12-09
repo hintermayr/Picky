@@ -1,4 +1,4 @@
-# Das Buch — „C-Programmierung für die PIC-Microcontroller mit Mammut"
+# Das Buch — „Embedded C Programmierung mit PIC Microcontrollern — von Mammut"
 
 Ein Kompendium (~800 Seiten im Ziel) über C auf PIC10/12/16/18, PIC24/dsPIC und
 PIC32 — lesbar wie ein Roman, mit Beispielen, Werkstätten und Diagrammen. Gebaut
