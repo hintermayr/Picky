@@ -1,16 +1,21 @@
 /*
- * Picky HAL — portable Hardware-Abstraktion für PIC10/12/16/18 und PIC24/dsPIC.
+ * Picky HAL — portable Hardware-Abstraktion für die ganze PIC-Linie:
+ * PIC10/12/16/18, PIC24/dsPIC, PIC32 (MIPS) und PIC32C (ARM Cortex-M).
  *
  * Die Familie wird über ein Compiler-Define gewählt, das Picky beim Build setzt:
  *   PICKY_FAMILY_PIC14  (PIC10/12/16)
  *   PICKY_FAMILY_PIC18  (PIC18)
  *   PICKY_FAMILY_PIC24  (PIC24)
  *   PICKY_FAMILY_DSPIC  (dsPIC30/33)
+ *   PICKY_FAMILY_PIC32  (PIC32, MIPS)
+ *   PICKY_FAMILY_PIC32C (PIC32C/CK/CM/CX/CZ, ARM Cortex-M)
  *
- * Status der Treiber: GPIO-Makros, Delay, UART und ADC sind für alle Familien
- * implementiert. Timer/PWM/SPI/I2C sind funktionale Startpunkte und sollten für
- * das konkrete Zielgerät gegen das Datenblatt geprüft werden (Register-Namen und
- * Peripherie-Instanzen unterscheiden sich zwischen Chips).
+ * Status der Treiber: GPIO-Makros und Delay sind für alle Familien implementiert
+ * (auf PIC32C über das SAM-artige PORT-Modell bzw. SysTick). UART/ADC sind auf
+ * den 8-/16-/MIPS-Familien umgesetzt; Timer/PWM/SPI/I2C sind dort funktionale
+ * Startpunkte und gegen das Datenblatt zu prüfen. Auf PIC32C (ARM) sind die
+ * Peripherietreiber (SERCOM/TC/TCC/ADC) bewusst noch Stubs — sie kompilieren,
+ * damit ein frisch angelegtes Projekt baut; GPIO-Blink läuft bereits echt.
  */
 #ifndef PICKY_HAL_H
 #define PICKY_HAL_H
@@ -21,9 +26,17 @@
 #define F_CPU 4000000UL
 #endif
 
-/* ---- Familien-Gruppierung ---- */
-#if defined(PICKY_FAMILY_PIC32)
+/* ---- Familien-Gruppierung ---- *
+ * PICKY_32BIT gilt für beide 32-Bit-Welten: PIC32 (MIPS) und PIC32C (ARM
+ * Cortex-M). PICKY_ARM unterscheidet die ARM-Variante, deren Register- und
+ * Interrupt-Modell (SAM-artige PORT-Gruppen, CMSIS) sich grundlegend von den
+ * MIPS-PIC32 unterscheidet. Module prüfen darum PICKY_ARM vor dem MIPS-Zweig.
+ */
+#if defined(PICKY_FAMILY_PIC32) || defined(PICKY_FAMILY_PIC32C)
 #define PICKY_32BIT 1
+#if defined(PICKY_FAMILY_PIC32C)
+#define PICKY_ARM 1
+#endif
 #elif defined(PICKY_FAMILY_PIC24) || defined(PICKY_FAMILY_DSPIC)
 #define PICKY_16BIT 1
 #else
@@ -42,9 +55,32 @@
 #include <xc.h>
 #endif
 
-/* ---- GPIO ---- *
- * Klassische Mid-Range-PICs (PIC14) haben kein LAT-Register: Ausgaben gehen auf
- * PORTx. Alle anderen Familien nutzen LATx für sauberes Read-Modify-Write.
+/* ---- GPIO ---- */
+#if defined(PICKY_ARM)
+/*
+ * PIC32C (ARM Cortex-M) nutzt das SAM-artige PORT-Modell: eine Registergruppe
+ * je Port (GROUP[0]=PORTA, GROUP[1]=PORTB, …) mit set/clear/toggle-Registern.
+ * Der Port-Buchstabe p wählt die Gruppe über HAL_GRP_<p>.
+ */
+#define HAL_GRP_A 0
+#define HAL_GRP_B 1
+#define HAL_GRP_C 2
+#define HAL_GRP_D 3
+#define HAL_GRP(p) (PORT_REGS->GROUP[HAL_GRP_##p])
+
+#define HAL_PIN_OUTPUT(p, b) (HAL_GRP(p).PORT_DIRSET = (1u << (b)))
+#define HAL_PIN_INPUT(p, b) (HAL_GRP(p).PORT_DIRCLR = (1u << (b)))
+/* Eingangspuffer (INEN) für Lesen/Analog freigeben: PINCFG-Bit1. */
+#define HAL_PIN_ANALOG(p, b) (HAL_GRP(p).PORT_PINCFG[(b)] |= 0x02u)
+/* Pull aktivieren (PINCFG PULLEN, Bit2); Richtung Eingang vorausgesetzt. */
+#define HAL_PIN_PULLUP(p, b) (HAL_GRP(p).PORT_PINCFG[(b)] |= 0x04u)
+#define HAL_PIN_WRITE(p, b, v) ((v) ? (HAL_GRP(p).PORT_OUTSET = (1u << (b))) : (HAL_GRP(p).PORT_OUTCLR = (1u << (b))))
+#define HAL_PIN_READ(p, b) ((HAL_GRP(p).PORT_IN >> (b)) & 1u)
+#define HAL_PIN_TOGGLE(p, b) (HAL_GRP(p).PORT_OUTTGL = (1u << (b)))
+#else
+/*
+ * Klassische PICs. Mid-Range-PICs (PIC14) haben kein LAT-Register: Ausgaben
+ * gehen auf PORTx. Alle anderen nutzen LATx für sauberes Read-Modify-Write.
  */
 #if defined(PICKY_FAMILY_PIC14)
 #define HAL_WREG(p) PORT##p
@@ -61,6 +97,7 @@
 #define HAL_PIN_WRITE(p, b, v) ((v) ? (HAL_WREG(p) |= (1u << (b))) : (HAL_WREG(p) &= (unsigned)~(1u << (b))))
 #define HAL_PIN_READ(p, b) ((PORT##p >> (b)) & 1u)
 #define HAL_PIN_TOGGLE(p, b) (HAL_WREG(p) ^= (1u << (b)))
+#endif
 
 /* ---- Delay ---- */
 void hal_delay_ms(uint16_t ms);

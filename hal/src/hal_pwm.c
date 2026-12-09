@@ -38,6 +38,11 @@ void hal_pwm_duty_pct(uint8_t pct)
     reg = (uint8_t)(reg | 0x0Cu);
     CCP1CON = reg;
 }
+#elif defined(PICKY_ARM)
+/* PIC32C (ARM Cortex-M): PWM über TCC mit GCLK/Pin-Mux — Startpunkt-Arbeit,
+ * hier noch nicht umgesetzt. Kompiliert als Default. */
+void hal_pwm_init(uint32_t freq) { (void)freq; }
+void hal_pwm_duty_pct(uint8_t pct) { (void)pct; }
 #elif defined(PICKY_32BIT)
 /* PIC32MX PWM über Output-Compare OC1 im PWM-Modus mit Timer2 als Zeitbasis. */
 void hal_pwm_init(uint32_t freq)

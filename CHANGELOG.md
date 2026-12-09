@@ -1,5 +1,25 @@
 # Änderungen
 
+## 0.4.2
+
+**PIC32C (ARM Cortex-M) baut jetzt wirklich — und mehr Programmer.**
+
+- **HAL für PIC32C/ARM.** Bisher wurde `PICKY_FAMILY_PIC32C` in der HAL
+  fälschlich als 8-Bit eingestuft, sodass ein frisch angelegtes PIC32CM-Projekt
+  nicht kompilierte. Neu: `PICKY_ARM`-Zweig. **GPIO** (SAM-artiges
+  PORT-Gruppenmodell: `PORT_REGS->GROUP[]` mit DIRSET/OUTSET/OUTTGL) und
+  **Delay** (SysTick) sind echt umgesetzt — Blink läuft. **Interrupts** über
+  CMSIS `__enable_irq`/`__disable_irq`. UART/ADC/Timer/PWM/SPI/I2C sind auf ARM
+  bewusst kompilierende Stubs (SERCOM/TC/TCC/ADC sind register-genaue
+  Hardware-Arbeit) — ehrlich als TODO markiert, damit das Projekt baut.
+  End-to-End verifiziert: PIC32CM1216JH01032 kompiliert HAL+Blink bis `.hex`.
+- **Programmer PicKit 4/5 und ICD 3/4/5.** `picky.programmer` ist jetzt ein
+  Dropdown mit PK5/PK4/PK3, ICD5/ICD4/ICD3, ICE4, Snap, PKOB(4), Real ICE
+  (ipecmd `-TP`-Codes). Eigenes Kürzel bleibt eintragbar.
+- **ipecmd ist Standard.** `picky.flashTool`-Default von `pk2cmd` auf `ipecmd`
+  umgestellt — PicKit 4/5 und ICD laufen ausschließlich über die MPLAB-IPE-CLI;
+  `pk2cmd` bleibt als Legacy-Option (nur PICkit 2) erhalten.
+
 ## 0.4.1
 
 **Geräteauswahl greift jetzt durch bis in den Konfigurator und das Projekt.**

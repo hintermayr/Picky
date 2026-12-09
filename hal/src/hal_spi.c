@@ -13,6 +13,11 @@ uint8_t hal_spi_transfer(uint8_t data)
     }
     return SSPBUF;
 }
+#elif defined(PICKY_ARM)
+/* PIC32C (ARM Cortex-M): SPI über SERCOM — Startpunkt-Arbeit, hier noch nicht
+ * umgesetzt. Kompiliert als Default. */
+void hal_spi_init(hal_spi_mode_t mode) { (void)mode; }
+uint8_t hal_spi_transfer(uint8_t data) { (void)data; return 0; }
 #elif defined(PICKY_32BIT)
 /* PIC32MX SPI1. Master-Takt ~1 MHz (SPI1BRG aus PBCLK), 8-Bit. */
 void hal_spi_init(hal_spi_mode_t mode)

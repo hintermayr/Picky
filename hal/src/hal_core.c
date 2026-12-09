@@ -5,8 +5,8 @@
 #include <libpic30.h>
 #endif
 
-#if defined(PICKY_CC_XC32)
-/* PIC32 hat kein __delay_us. Der MIPS-Core-Timer (CP0 Count) zählt mit
+#if defined(PICKY_CC_XC32) && !defined(PICKY_ARM)
+/* PIC32 (MIPS) hat kein __delay_us. Der Core-Timer (CP0 Count) zählt mit
  * SYSCLK/2, also F_CPU/2 Ticks pro Sekunde. Damit lässt sich präzise warten. */
 static void pic32_delay_ticks(uint32_t ticks)
 {
@@ -17,12 +17,33 @@ static void pic32_delay_ticks(uint32_t ticks)
 }
 #endif
 
+#if defined(PICKY_ARM)
+/* PIC32C (ARM Cortex-M): blockierend über SysTick (24-Bit-Reload, Prozessortakt
+ * = F_CPU). Lange Wartezeiten werden in Blöcke zerlegt. CMSIS liefert SysTick. */
+static void arm_systick_wait(uint32_t ticks)
+{
+    while (ticks != 0u) {
+        uint32_t chunk = (ticks > 0xFFFFFFUL) ? 0xFFFFFFUL : ticks;
+        SysTick->LOAD = chunk - 1u;
+        SysTick->VAL = 0u;
+        SysTick->CTRL = 0x5u; /* ENABLE | CLKSOURCE = Prozessortakt */
+        while ((SysTick->CTRL & 0x10000u) == 0u) {
+            /* auf COUNTFLAG warten */
+        }
+        SysTick->CTRL = 0u;
+        ticks -= chunk;
+    }
+}
+#endif
+
 void hal_delay_us(uint16_t us)
 {
 #if defined(PICKY_CC_XC8) || defined(PICKY_CC_XC16)
     while (us--) {
         __delay_us(1);
     }
+#elif defined(PICKY_ARM)
+    arm_systick_wait((uint32_t)us * (F_CPU / 1000000UL));
 #elif defined(PICKY_CC_XC32)
     uint32_t per_us = (uint32_t)(F_CPU / 2000000UL); /* Core-Timer-Ticks pro µs */
     if (per_us == 0u) {
@@ -49,6 +70,8 @@ void hal_delay_ms(uint16_t ms)
     while (ms--) {
         __delay_ms(1);
     }
+#elif defined(PICKY_ARM)
+    arm_systick_wait((uint32_t)ms * (F_CPU / 1000UL));
 #elif defined(PICKY_CC_XC32)
     uint32_t per_ms = (uint32_t)(F_CPU / 2000UL); /* Core-Timer-Ticks pro ms */
     if (per_ms == 0u) {
@@ -68,6 +91,8 @@ void hal_interrupt_global_enable(void)
 {
 #if defined(PICKY_8BIT)
     INTCON |= (M_PEIE | M_GIE);
+#elif defined(PICKY_ARM)
+    __enable_irq(); /* CMSIS: PRIMASK löschen */
 #elif defined(PICKY_CC_XC32)
     __builtin_enable_interrupts();
 #else
@@ -79,6 +104,8 @@ void hal_interrupt_global_disable(void)
 {
 #if defined(PICKY_8BIT)
     INTCON &= (uint8_t)~M_GIE;
+#elif defined(PICKY_ARM)
+    __disable_irq(); /* CMSIS: PRIMASK setzen */
 #elif defined(PICKY_CC_XC16)
     __builtin_disi(0x3FFF);
 #elif defined(PICKY_CC_XC32)

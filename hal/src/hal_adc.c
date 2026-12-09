@@ -18,6 +18,11 @@ uint16_t hal_adc_read(uint8_t channel)
     }
     return (uint16_t)(((uint16_t)ADRESH << 8) | ADRESL);
 }
+#elif defined(PICKY_ARM)
+/* PIC32C (ARM Cortex-M): der ADC sitzt hinter GCLK und Referenz-Setup —
+ * Startpunkt-Arbeit, hier noch nicht umgesetzt. Kompiliert als Default. */
+void hal_adc_init(void) {}
+uint16_t hal_adc_read(uint8_t channel) { (void)channel; return 0; }
 #elif defined(PICKY_32BIT)
 /* PIC32MX 10-Bit-ADC (ADC1). Auto-Convert, manuelles Sampling. */
 void hal_adc_init(void)

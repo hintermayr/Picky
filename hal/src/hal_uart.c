@@ -30,6 +30,15 @@ uint8_t hal_uart_read(void)
     }
     return RCREG;
 }
+#elif defined(PICKY_ARM)
+/* PIC32C (ARM Cortex-M): UART läuft über SERCOM-USART mit Pin-Mux und
+ * Taktgenerator (GCLK) — register-genaue Startpunkt-Arbeit, hier noch nicht
+ * umgesetzt. Die Funktionen kompilieren als No-op/Default, damit ein frisch
+ * angelegtes Projekt baut; Implementierung gegen das Datenblatt ergänzen. */
+void hal_uart_init(uint32_t baud) { (void)baud; }
+void hal_uart_write(uint8_t c) { (void)c; }
+uint8_t hal_uart_available(void) { return 0; }
+uint8_t hal_uart_read(void) { return 0; }
 #elif defined(PICKY_32BIT)
 /* PIC32MX UART1: Enable-Bit heißt ON; Baudrate aus PBCLK (BRGH = 0). */
 void hal_uart_init(uint32_t baud)

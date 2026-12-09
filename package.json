@@ -2,7 +2,7 @@
   "name": "picky",
   "displayName": "Picky — PIC / dsPIC C & Debugger",
   "description": "C-Entwicklung für die ganze Microchip-PIC-Linie — PIC10/12/16/18, PIC24, dsPIC30/33, PIC32 (MIPS) und PIC32C/CX/CZ/CM (ARM Cortex-M): über 2400 Controller automatisch aus der installierten Gerätedatenbank (MPLAB X / ~/.mchp_packs). Build (SDCC, XC8, XC16, XC32), Flash (pk2cmd/MPLAB IPE), Source-Level-Debugging (gpsim/GDB), Toolchain-Installation und Build-Log-Diagnose.",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "publisher": "picky",
   "license": "MIT",
   "repository": {
@@ -213,21 +213,51 @@
         "picky.flashTool": {
           "type": "string",
           "enum": [
-            "pk2cmd",
-            "ipecmd"
+            "ipecmd",
+            "pk2cmd"
           ],
-          "default": "pk2cmd",
-          "description": "Programmer-Werkzeug: pk2cmd (PICkit 2, nur 8-Bit) oder ipecmd (MPLAB IPE, alle Familien)."
+          "enumDescriptions": [
+            "MPLAB IPE CLI — PicKit 4/5, ICD 3/4/5, Snap, Real ICE; alle Familien",
+            "pk2cmd — nur PICkit 2 (Legacy, 8-Bit)"
+          ],
+          "default": "ipecmd",
+          "description": "Programmer-Werkzeug: ipecmd (MPLAB IPE — PicKit 4/5, ICD 3/4/5, Snap; alle Familien) oder pk2cmd (nur PICkit 2, Legacy)."
         },
         "picky.flashToolPath": {
           "type": "string",
-          "default": "pk2cmd",
-          "description": "Pfad/Name des Programmer-Werkzeugs."
+          "default": "ipecmd",
+          "description": "Pfad/Name des Programmer-Werkzeugs (z. B. ipecmd oder ein absoluter Pfad zur MPLAB-IPE-CLI)."
         },
         "picky.programmer": {
           "type": "string",
           "default": "PK4",
-          "description": "Nur ipecmd: Programmer-Kürzel (z. B. PK4, PK3, ICD4, SNAP)."
+          "enum": [
+            "PK5",
+            "PK4",
+            "PK3",
+            "ICD5",
+            "ICD4",
+            "ICD3",
+            "ICE4",
+            "SNAP",
+            "PKOB4",
+            "PKOB",
+            "RICE"
+          ],
+          "enumDescriptions": [
+            "MPLAB PICkit 5",
+            "MPLAB PICkit 4",
+            "PICkit 3",
+            "MPLAB ICD 5",
+            "MPLAB ICD 4",
+            "MPLAB ICD 3",
+            "MPLAB ICE 4",
+            "MPLAB Snap",
+            "PKOB nano (On-Board, Curiosity)",
+            "PICkit On Board",
+            "MPLAB Real ICE"
+          ],
+          "description": "Nur ipecmd: Programmer/Debugger für -TP (PicKit 4/5, ICD 3/4/5, Snap, Real ICE …). Eigenes Kürzel ist weiterhin eintragbar."
         },
         "picky.outputDir": {
           "type": "string",

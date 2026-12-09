@@ -60,6 +60,12 @@ uint8_t hal_timer1_expired(void)
     }
     return 0;
 }
+#elif defined(PICKY_ARM)
+/* PIC32C (ARM Cortex-M): Zeitbasis über TC/TCC mit GCLK — Startpunkt-Arbeit,
+ * hier noch nicht umgesetzt. Für einfache Wartezeiten hal_delay_ms nutzen
+ * (SysTick, in hal_core). Kompiliert als Default. */
+void hal_timer1_init_ms(uint16_t ms) { (void)ms; }
+uint8_t hal_timer1_expired(void) { return 0; }
 #elif defined(PICKY_32BIT)
 /* PIC32MX Timer1: PBCLK-getaktet, Prescaler 1:8, Poll über IFS0.T1IF. */
 void hal_timer1_init_ms(uint16_t ms)

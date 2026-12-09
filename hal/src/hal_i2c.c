@@ -47,6 +47,14 @@ void hal_i2c_stop(void)
     while (SSPCON2 & M_PEN) {
     }
 }
+#elif defined(PICKY_ARM)
+/* PIC32C (ARM Cortex-M): I2C über SERCOM — Startpunkt-Arbeit, hier noch nicht
+ * umgesetzt. Kompiliert als Default. */
+void hal_i2c_init(uint32_t freq) { (void)freq; }
+uint8_t hal_i2c_start(uint8_t addr_rw) { (void)addr_rw; return 0; }
+void hal_i2c_write(uint8_t data) { (void)data; }
+uint8_t hal_i2c_read(uint8_t ack) { (void)ack; return 0; }
+void hal_i2c_stop(void) {}
 #elif defined(PICKY_32BIT)
 /* PIC32MX I2C1-Master. BRG aus PBCLK; Näherung ohne exakte Rise-Time-Korrektur. */
 void hal_i2c_init(uint32_t freq)
