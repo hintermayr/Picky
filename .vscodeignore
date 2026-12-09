@@ -8,6 +8,7 @@ node_modules/**
 !node_modules/@vscode/debugadapter/**
 !node_modules/@vscode/debugprotocol/**
 book/**
+share.png
 examples/**/build/**
 examples/**/*.hex
 examples/**/*.elf
