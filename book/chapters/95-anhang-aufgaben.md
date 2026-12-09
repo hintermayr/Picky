@@ -659,3 +659,7 @@ Mit diesen Übungen haben Sie das ganze Spektrum des Buches noch einmal mit den 
 Händen durchmessen --- von der Bitmaske bis zur analogen Wirklichkeit und zum serienreifen
 Produkt. Wer sie alle gelöst hat, liest nicht mehr nur über Firmware; er schreibt sie. Und genau
 das war von der ersten LED in der Nacht an das Ziel.
+
+Die folgenden Anhänge sind zum Nachschlagen gedacht --- nicht zum Durchlesen, sondern zum
+Danebenlegen, während Sie arbeiten: eine Assembler-Kurzreferenz, ein Spickzettel der Busse und
+ein Katalog der häufigsten Firmware-Fehler mit ihren Symptomen.
