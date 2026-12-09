@@ -23,6 +23,39 @@ Jahreszahlen folgen der allgemein anerkannten Entstehungsgeschichte.
 \end{tabular}
 \end{center}
 
+## Die PIC-Seite --- Hardware parallel zur Sprache
+
+Während C reifte, entwickelte sich die PIC-Familie. Die folgende Tafel stellt die wichtigsten
+Stationen daneben; einige Jahreszahlen sind Näherungen für die breite Markteinführung (Kapitel 5).
+
+\begin{center}\small
+\begin{tabular}{@{}llp{8.0cm}@{}}
+\hline
+\textbf{Jahr} & \textbf{Station} & \textbf{Bedeutung} \\
+\hline
+1976 & PIC-Ursprung & Bei General Instrument entsteht der erste PIC-Kern als schlichter
+Peripherie-Controller (\emph{Peripheral Interface Controller}). \\
+1989 & Microchip & Microchip Technology wird eigenständig und macht den PIC zum Produkt. \\
+um 1993 & EEPROM an Bord & Der PIC16C84 bringt seriell programmierbaren Speicher --- man kann den
+Chip ohne UV-Löschung immer wieder neu beschreiben. \\
+um 1998 & Flash-Durchbruch & Der PIC16F84 mit Flash wird zum Liebling einer ganzen
+Bastler-Generation. \\
+2000er & PIC18 & Die 8-Bit-Welt wird größer und C-freundlicher (mehr Speicher, besserer
+Befehlssatz). \\
+um 2004 & dsPIC & 16-Bit-\emph{Digital Signal Controller} --- PIC trifft Signalverarbeitung. \\
+um 2007 & PIC24 \& PIC32 & 16-Bit (PIC24) und 32-Bit auf MIPS-Basis (PIC32) --- deutlich mehr
+Rechenkraft. \\
+ab ca.\ 2017 & PIC32C (ARM) & Nach der Atmel-Übernahme kommen PIC32-Varianten mit ARM-Cortex-M-Kern
+hinzu. \\
+\hline
+\end{tabular}
+\end{center}
+
+Nebeneinander gelesen zeigen die beiden Tafeln dasselbe Wunder aus zwei Richtungen: Eine 1972
+geborene Sprache programmiert heute Chips, deren jüngste Kerne ein halbes Jahrhundert später
+entstanden --- und dieselben Grundgriffe aus den frühen Kapiteln tragen vom winzigen PIC10 bis zum
+32-Bit-ARM.
+
 \begin{hinweis}[Warum das für die PIC-Welt zählt]
 Die eingebettete Welt ist konservativ: Viele PIC-Compiler ruhen auf C89/C90, einige
 bieten C99 oder mehr. Die Werkzeuge dieses Buches --- SDCC und die XC-Reihe --- verstehen
