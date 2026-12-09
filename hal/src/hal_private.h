@@ -29,6 +29,13 @@
 #endif
 #endif
 
+#if defined(PICKY_ARM)
+/* Gemeinsamer Helfer (in hal_core definiert, immer mitkompiliert): einen Pin auf
+ * seine Peripheriefunktion legen — PMUXEN setzen und das PMUX-Nibble schreiben.
+ * group 0=PORTA,1=PORTB,…; func A=0..H=7. Genutzt von UART/SPI/I2C auf PIC32C. */
+void pic32c_pinmux(uint8_t group, uint8_t pin, uint8_t func);
+#endif
+
 #if defined(PICKY_32BIT)
 /* Peripheriebus-Takt der PIC32: PBCLK = SYSCLK / FPBDIV. Die HAL nimmt FPBDIV=1
  * an (PBCLK = F_CPU). Bei abweichendem Teiler PICKY_PBCLK vor <hal.h> definieren. */

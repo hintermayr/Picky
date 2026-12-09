@@ -1,5 +1,25 @@
 # Änderungen
 
+## 0.4.4
+
+**SERCOM SPI- und I²C-Master für PIC32C (ARM Cortex-M) — register-genau.**
+
+- `hal_spi` auf PIC32C: echter SERCOM-SPI-Master, Modus 0, MSB zuerst, 8 Bit.
+  Takt (MCLK+GCLK), Pin-Mux (SCK/MOSI/MISO), CTRLA/CTRLB/BAUD mit
+  SYNCBUSY-Handshakes. Einstellbar über `PICKY_SPI_SERCOM`, `PICKY_SPI_DOPO/DIPO`,
+  `PICKY_SPI_{SCK,MOSI,MISO}_{GROUP,PIN,FUNC}`, `PICKY_SPI_HZ`.
+- `hal_i2c` auf PIC32C: echter SERCOM-I²C-Master (ACK pro Byte selbst gesteuert,
+  Buszustand nach Enable auf IDLE gezwungen, START/READ/WRITE/STOP passend zum
+  HAL-Modell). Einstellbar über `PICKY_I2C_SERCOM`,
+  `PICKY_I2C_{SDA,SCL}_{GROUP,PIN,FUNC}`.
+- Gemeinsamer Pin-Mux-Helfer `pic32c_pinmux` nach `hal_core` ausgelagert (wird
+  immer mitgebaut), von UART/SPI/I²C genutzt.
+- Verifiziert: PIC32CM1216JH01032 kompiliert HAL mit UART+SPI+I²C sauber (-Wall
+  -Wextra) bis `.hex` (XC32 v5.00).
+
+Damit sind auf PIC32C GPIO, Delay, Interrupts, UART, SPI und I²C echt; ADC/Timer/
+PWM bleiben vorerst kompilierende Stubs.
+
 ## 0.4.3
 
 **Echter SERCOM-USART-Treiber für PIC32C (ARM Cortex-M).**

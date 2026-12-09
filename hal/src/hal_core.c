@@ -18,6 +18,20 @@ static void pic32_delay_ticks(uint32_t ticks)
 #endif
 
 #if defined(PICKY_ARM)
+/* Gemeinsamer Pin-Mux-Helfer für die SERCOM-Treiber (UART/SPI/I2C). Extern,
+ * damit ihn die anderen Module nutzen können; hal_core wird immer mitgebaut. */
+void pic32c_pinmux(uint8_t group, uint8_t pin, uint8_t func)
+{
+    PORT_REGS->GROUP[group].PORT_PINCFG[pin] |= 0x01u; /* PMUXEN */
+    if ((pin & 1u) == 0u) {
+        PORT_REGS->GROUP[group].PORT_PMUX[pin >> 1] =
+            (uint8_t)((PORT_REGS->GROUP[group].PORT_PMUX[pin >> 1] & 0xF0u) | (func & 0x0Fu));
+    } else {
+        PORT_REGS->GROUP[group].PORT_PMUX[pin >> 1] =
+            (uint8_t)((PORT_REGS->GROUP[group].PORT_PMUX[pin >> 1] & 0x0Fu) | (uint8_t)((func & 0x0Fu) << 4));
+    }
+}
+
 /* PIC32C (ARM Cortex-M): blockierend über SysTick (24-Bit-Reload, Prozessortakt
  * = F_CPU). Lange Wartezeiten werden in Blöcke zerlegt. CMSIS liefert SysTick. */
 static void arm_systick_wait(uint32_t ticks)

@@ -85,19 +85,6 @@ uint8_t hal_uart_read(void)
 #define PK_UART_APBMASK PK_CAT(PK_CAT(MCLK_APBCMASK_SERCOM, PICKY_UART_SERCOM), _Msk)
 #define PK_UART_GCLKID PK_CAT(PK_CAT(SERCOM, PICKY_UART_SERCOM), _GCLK_ID_CORE)
 
-/* Ein Pin auf seine Peripheriefunktion legen (PMUXEN + PMUX-Nibble). */
-static void pic32c_pinmux(uint8_t group, uint8_t pin, uint8_t func)
-{
-    PORT_REGS->GROUP[group].PORT_PINCFG[pin] |= 0x01u; /* PMUXEN */
-    if ((pin & 1u) == 0u) {
-        PORT_REGS->GROUP[group].PORT_PMUX[pin >> 1] =
-            (uint8_t)((PORT_REGS->GROUP[group].PORT_PMUX[pin >> 1] & 0xF0u) | (func & 0x0Fu));
-    } else {
-        PORT_REGS->GROUP[group].PORT_PMUX[pin >> 1] =
-            (uint8_t)((PORT_REGS->GROUP[group].PORT_PMUX[pin >> 1] & 0x0Fu) | (uint8_t)((func & 0x0Fu) << 4));
-    }
-}
-
 void hal_uart_init(uint32_t baud)
 {
     uint64_t ratio;

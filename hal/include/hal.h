@@ -11,13 +11,12 @@
  *   PICKY_FAMILY_PIC32C (PIC32C/CK/CM/CX/CZ, ARM Cortex-M)
  *
  * Status der Treiber: GPIO-Makros und Delay sind für alle Familien implementiert
- * (auf PIC32C über das SAM-artige PORT-Modell bzw. SysTick). UART ist auf allen
- * Familien umgesetzt — auf PIC32C als echter SERCOM-USART-Treiber (Instanz/Pins
- * über PICKY_UART_* einstellbar, siehe hal_uart.c). ADC ist auf 8-/16-/MIPS
- * umgesetzt; Timer/PWM/SPI/I2C sind dort funktionale Startpunkte und gegen das
- * Datenblatt zu prüfen. Auf PIC32C (ARM) sind ADC/Timer/PWM/SPI/I2C noch Stubs —
- * sie kompilieren, damit ein frisch angelegtes Projekt baut; GPIO-Blink und UART
- * laufen bereits echt.
+ * (auf PIC32C über das SAM-artige PORT-Modell bzw. SysTick). UART, SPI und I2C
+ * sind auf PIC32C echte SERCOM-Treiber (Instanz/Pins über PICKY_UART_* /
+ * PICKY_SPI_* / PICKY_I2C_* einstellbar, siehe die jeweiligen hal_*.c). ADC ist
+ * auf 8-/16-/MIPS umgesetzt; Timer/PWM sind dort funktionale Startpunkte und
+ * gegen das Datenblatt zu prüfen. Auf PIC32C (ARM) sind ADC/Timer/PWM noch
+ * Stubs — sie kompilieren, damit ein frisch angelegtes Projekt baut.
  */
 #ifndef PICKY_HAL_H
 #define PICKY_HAL_H
