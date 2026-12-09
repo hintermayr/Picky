@@ -1,5 +1,24 @@
 # Änderungen
 
+## 0.4.3
+
+**Echter SERCOM-USART-Treiber für PIC32C (ARM Cortex-M).**
+
+- `hal_uart` ist auf PIC32C nicht mehr nur ein Stub, sondern ein
+  register-genauer SERCOM-USART-Treiber: APB-Takt (MCLK) + GCLK-Peripheriekanal
+  freigeben, Pin-Mux setzen, CTRLA/CTRLB/BAUD (16x arithmetisch) konfigurieren,
+  mit SYNCBUSY-Handshakes. Init/Write/Read/Available voll umgesetzt.
+- Board-spezifische Teile über Makros einstellbar (vor `<hal.h>` definieren):
+  `PICKY_UART_SERCOM` (Instanz 0..n), `PICKY_UART_TXPO`/`PICKY_UART_RXPO`
+  (Pad-Auswahl) und `PICKY_UART_{TX,RX}_{GROUP,PIN,FUNC}` (Pin-Mux). Defaults:
+  SERCOM0, PA04 (TxD) / PA05 (RxD), Funktion D.
+- Taktannahme: SERCOM-Core an GCLK-Generator 0 mit F_CPU (wie SysTick). Bei
+  abweichendem GCLK0 F_CPU passend setzen.
+- Verifiziert: PIC32CM1216JH01032 kompiliert HAL+UART-Echo sauber (-Wall
+  -Wextra) bis `.hex` (XC32 v5.00).
+
+ADC/Timer/PWM/SPI/I2C bleiben auf PIC32C vorerst kompilierende Stubs.
+
 ## 0.4.2
 
 **PIC32C (ARM Cortex-M) baut jetzt wirklich — und mehr Programmer.**
