@@ -92,4 +92,6 @@ weil die reale Batterie weniger hergibt als das Datenblatt verspricht (Kapitel 5
 Drei Projekte, drei Schwerpunkte: Speicher, Echtzeit, Energie. Gemeinsam ist ihnen der Weg ---
 Anforderungen zuerst, Bausteine danach, Timing und sichere Zustände bewusst, und am Ende das
 Messen statt des Glaubens. Mehr Handwerk braucht es nicht; es nur \emph{anzuwenden}, ist alles.
-Dafür warten im Anhang die Referenzen und Aufgaben.
+In den Projekten tauchten immer wieder dieselben kleinen Techniken auf --- ein Kommando
+einlesen, einen Wert ohne Fließkomma berechnen, einen Analogwert ausgeben. Der letzte Teil
+sammelt diese wiederkehrenden Handgriffe, bevor die Anhänge zum Nachschlagen übernehmen.

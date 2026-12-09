@@ -24,7 +24,7 @@ nur ein definiertes Ergebnis. Diese Eigenschaft trägt die ganze Arbitrierung (d
 \begin{hinweis}[Die vergessenen Pull-ups]
 Der häufigste I²C-Fehler überhaupt: die Pull-up-Widerstände fehlen. Ohne sie kann die
 Leitung nie \emph{high} werden --- sie bleibt auf low hängen, und gar nichts
-funktioniert. Typische Werte sind 4{,}7\,kΩ (bei 100\,kHz) bis hinab zu 1\,kΩ (bei
+funktioniert. Typische Werte sind 4{,}7\,k$\Omega$ (bei 100\,kHz) bis hinab zu 1\,k$\Omega$ (bei
 schnellen 400\,kHz/1\,MHz) gegen die Versorgungsspannung. \emph{Je ein Pull-up auf SDA
 und SCL}, nicht pro Teilnehmer, sondern einmal für den ganzen Bus. Wer einen I²C-Bus für
 ,,tot`` hält, prüfe als Allererstes die Pull-ups.

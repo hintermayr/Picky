@@ -31,8 +31,8 @@ grundlegend von allem Bisherigen:
   term/.style={draw=pickyGray, fill=white, minimum width=5mm, minimum height=5mm}]
   \draw[pickyAccentD, line width=1pt] (0,0.35) -- (9,0.35) node[right]{CANH};
   \draw[pickyAccentD, line width=1pt] (0,-0.05) -- (9,-0.05) node[right]{CANL};
-  \node[term] at (-0.3,0.15) {$\mathrm{120\Omega}$};
-  \node[term] at (9.3,0.15) {$\mathrm{120\Omega}$};
+  \node[term] at (-0.3,0.15) {$120\,\Omega$};
+  \node[term] at (9.3,0.15) {$120\,\Omega$};
   \foreach \x/\n in {1.5/ECU1, 4/ECU2, 6.5/ECU3} {
     \node[knoten] (\n) at (\x,1.3) {\n};
     \draw[pickyGray] (\x,0.9)--(\x,0.35);
@@ -40,7 +40,7 @@ grundlegend von allem Bisherigen:
   }
   \node[pickyGray] at (4,2.1) {\scriptsize gleichberechtigte Knoten, Abschlusswiderstände an beiden Enden};
 \end{tikzpicture}
-\caption{Ein CAN-Bus: zwei differentielle Leitungen, an beiden Enden mit 120\,Ω abgeschlossen, viele gleichberechtigte Steuergeräte (ECUs).}
+\caption{Ein CAN-Bus: zwei differentielle Leitungen, an beiden Enden mit 120\,$\Omega$ abgeschlossen, viele gleichberechtigte Steuergeräte (ECUs).}
 \end{figure}
 
 ## Der Rahmen: Identifier, Steuerung, Daten, Prüfsumme
@@ -99,8 +99,8 @@ Wichtige Nachrichten (ein Identifier nahe null) drängen sich automatisch vor --
 zentralen Schiedsrichter, ohne verlorene Bits, ohne Zeitverlust. Deshalb kann man sich im
 Auto auf CAN verlassen: Die Bremsnachricht kommt *immer* vor der Komfortmeldung durch.
 
-\begin{hinweis}[Abschlusswiderstände: 120\,Ω an beiden Enden]
-Ein CAN-Bus \emph{muss} an seinen \emph{beiden} Enden mit je 120\,Ω abgeschlossen sein ---
+\begin{hinweis}[Abschlusswiderstände: 120\,$\Omega$ an beiden Enden]
+Ein CAN-Bus \emph{muss} an seinen \emph{beiden} Enden mit je 120\,$\Omega$ abgeschlossen sein ---
 nicht in der Mitte, nicht nur einmal. Diese Widerstände verhindern Reflexionen auf der
 Leitung, die sonst die Bits verschleifen. Ein häufiger Inbetriebnahme-Fehler: nur ein
 Widerstand oder gar keiner. Dann läuft CAN bei kurzen Leitungen scheinbar, versagt aber

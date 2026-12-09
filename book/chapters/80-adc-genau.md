@@ -87,7 +87,7 @@ eine zu hohe Quellimpedanz --- nicht der ADC selbst.
 \begin{aufgabe}[Eine Batteriespannung genau messen]
 Sie messen eine Batteriespannung von bis zu 6\,V mit einem 12-Bit-ADC, dessen Eingang maximal
 3,3\,V verträgt. (a) Wie teilen Sie die Spannung herunter, und was ist dann die kleinste
-auflösbare Spannungsstufe? (b) Warum ist ein Spannungsteiler aus zwei 1-MΩ-Widerständen hier
+auflösbare Spannungsstufe? (b) Warum ist ein Spannungsteiler aus zwei 1-M$\Omega$-Widerständen hier
 eine schlechte Idee, und wie beheben Sie es? (c) Der Wert zappelt in der letzten Stelle --- was
 tun Sie?
 \end{aufgabe}
@@ -96,9 +96,9 @@ tun Sie?
 \textbf{(a)} Ein Spannungsteiler halbiert die 6\,V auf 3\,V (zwei gleiche Widerstände) --- sicher
 unter 3,3\,V. Die ADC-Stufe ist dann $3{,}3\,\text{V} / 4096 \approx 0{,}8\,\text{mV}$ am
 Eingang, was nach dem Teiler $\times 2 \approx 1{,}6\,\text{mV}$ Batteriespannung je Zählstufe
-entspricht. \textbf{(b)} Zwei 1-MΩ-Widerstände bilden eine \emph{hochohmige} Quelle: Der
+entspricht. \textbf{(b)} Zwei 1-M$\Omega$-Widerstände bilden eine \emph{hochohmige} Quelle: Der
 ADC-Kondensator lädt sich an diesem hohen Widerstand zu langsam, und man misst zu wenig (siehe
-Hinweis). Abhilfe: \emph{kleinere} Widerstände (z.\,B.\ 10\,kΩ + 10\,kΩ --- niederohmiger, lädt
+Hinweis). Abhilfe: \emph{kleinere} Widerstände (z.\,B.\ 10\,k$\Omega$ + 10\,k$\Omega$ --- niederohmiger, lädt
 schnell) oder einen Puffer-Verstärker dazwischen; dabei den Kompromiss zum Ruhestrom beachten
 (kleinere Widerstände ziehen mehr Dauerstrom aus der Batterie, Kapitel 55). \textbf{(c)} Das
 Zappeln ist Rauschen --- \emph{mitteln}: mehrere Messungen nehmen und den Durchschnitt bilden
