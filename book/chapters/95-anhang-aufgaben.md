@@ -779,5 +779,6 @@ Protokollen und sicheren Updates. Wer sie alle gelöst hat, liest nicht mehr nur
 schreibt sie. Und genau das war von der ersten LED in der Nacht an das Ziel.
 
 Die folgenden Anhänge sind zum Nachschlagen gedacht --- nicht zum Durchlesen, sondern zum
-Danebenlegen, während Sie arbeiten: eine Assembler-Kurzreferenz, ein Spickzettel der Busse und
-ein Katalog der häufigsten Firmware-Fehler mit ihren Symptomen.
+Danebenlegen, während Sie arbeiten: ein Rechenkompendium zu Zahlensystemen und Bitoperationen, eine
+Formelsammlung für den Alltag, eine Assembler-Kurzreferenz, ein Spickzettel der Busse und ein
+Katalog der häufigsten Firmware-Fehler mit ihren Symptomen.

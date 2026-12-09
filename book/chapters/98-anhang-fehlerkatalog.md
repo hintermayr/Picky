@@ -1,4 +1,4 @@
-# Anhang I: Katalog der häufigen Firmware-Fehler
+# Anhang K: Katalog der häufigen Firmware-Fehler
 
 Dieser Anhang sammelt die Fehler, die jeden Firmware-Entwickler irgendwann treffen --- geordnet nach
 *Symptom*, denn so begegnet man ihnen in Wirklichkeit: Etwas tut nicht, was es soll, und man sucht
@@ -30,7 +30,7 @@ Ganzes ist dieser Katalog die Quintessenz des Kapitels über die Fehlersuche (Ka
 
 - **Baudrate oder Rahmenformat unterschiedlich** auf beiden Seiten (Kapitel 56). *Erster Schritt:*
   beide Baudraten und das 8N1-Format vergleichen; Baudratenfehler durch krummen Takt ausrechnen.
-- **TX/RX nicht gekreuzt** oder keine gemeinsame Masse (Anhang H). *Erster Schritt:* Verdrahtung
+- **TX/RX nicht gekreuzt** oder keine gemeinsame Masse (Anhang J). *Erster Schritt:* Verdrahtung
   gegen den Spickzettel prüfen.
 
 ## „Ein Interrupt verhält sich seltsam / Werte springen.“

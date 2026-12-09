@@ -1,4 +1,4 @@
-# Anhang H: Spickzettel der Busse
+# Anhang J: Spickzettel der Busse
 
 Dieser Anhang stellt die seriellen Busse des Buches nebeneinander --- zum schnellen Nachschlagen,
 wenn man vor einem Datenblatt sitzt und sich fragt: *Welcher Bus, wie viele Leitungen, worauf muss

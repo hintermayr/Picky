@@ -1,4 +1,4 @@
-# Anhang G: Assembler-Kurzreferenz
+# Anhang I: Assembler-Kurzreferenz
 
 Dieser Anhang fasst die Befehlswelt der 8-Bit-PICs so zusammen, dass man ein Listing *lesen*
 kann --- nicht, um in Assembler zu programmieren (das tut heute der Compiler, Kapitel 64), sondern
