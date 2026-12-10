@@ -135,7 +135,7 @@ Für eine Dezimalstelle rechnet man die Nachkomma-Sechzehntel in Zehntel um:
 Produkt, das auftreten kann --- nicht nach dem Endergebnis.
 \end{loesung}
 
-Festkomma gibt uns Brüche zum Preis von Ganzzahlen. Es ist Sparsamkeit im Rechnen. Im
-nächsten Kapitel geht es um eine andere Sparsamkeit, die über Erfolg oder Misserfolg
-eines batteriebetriebenen Geräts entscheidet: den Umgang mit dem kostbarsten Gut, dem
-Strom.
+Festkomma gibt uns Brüche zum Preis von Ganzzahlen. Doch manchmal führt an `float` kein Weg vorbei
+--- weil eine FPU vorhanden ist, der Wertebereich riesig oder der Code schlicht lesbarer sein soll.
+Dann lauern eigene Fallen, die nichts mit Rechenzeit zu tun haben, sondern mit der *Natur* der
+Fließkommazahl selbst. Ihnen gilt das nächste Kapitel, bevor wir die Werkzeugkette öffnen.
