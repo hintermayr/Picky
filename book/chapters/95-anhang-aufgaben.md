@@ -773,10 +773,132 @@ einen Angreifer; echter Zufall wäre verschwendet. Der häufigste Zufalls-Fehler
 ein schlechter Generator, sondern ein \emph{fehlender oder gleicher Startwert} (Kapitel 89j).
 \end{loesung}
 
+## F.11 Datenblatt, Werkzeuge und Speicher
+
+\begin{aufgabe}[F.11.1 --- Die gefährliche Verwechslung im Datenblatt]
+Ein Kollege liest im Datenblatt bei den \emph{Absolute Maximum Ratings} eine Versorgungsspannung
+von 6{,}5\,V und schließt: ,,Dann können wir das Gerät bequem mit 6\,V betreiben.`` Warum ist das ein
+gefährlicher Irrtum, und wo steht der richtige Wert (Kapitel 89l)?
+\end{aufgabe}
+
+\begin{loesung}
+Die \textbf{Absolute Maximum Ratings} sind \emph{nicht} die erlaubten Betriebswerte, sondern das
+\emph{Gegenteil}: die Werte, bei deren Überschreiten der Chip \emph{Schaden} nimmt --- die Klippe,
+nicht der Weg. 6{,}5\,V ist also die Grenze, ab der die Zerstörung beginnt, nicht ein empfohlener
+Betriebspunkt. Das Gerät dauerhaft mit 6\,V zu betreiben hieße, es ständig \emph{knapp unterhalb der
+Zerstörungsgrenze} zu fahren --- jede Spannungsspitze, jede Toleranz, jede Temperaturdrift kann dann
+über die Klippe schieben, und die Lebensdauer leidet ohnehin. Der \emph{richtige} Wert steht in den
+\textbf{Recommended Operating Conditions}, einem eigenen Abschnitt der Electrical Characteristics:
+Dort stünde etwa ,,2{,}0--5{,}5\,V``. Genau in diesem empfohlenen Bereich muss man bleiben, mit
+Reserve zu den Absolute Maximum Ratings. \textbf{Die Lehre:} Zwei ähnlich klingende Tabellen mit
+völlig gegensätzlicher Bedeutung --- ,,maximal, bevor es kaputtgeht`` gegen ,,empfohlen im Betrieb``.
+Wer sie verwechselt, baut Geräte, die im Labor laufen und im Feld sterben (Kapitel 89l).
+\end{loesung}
+
+\begin{aufgabe}[F.11.2 --- Der Fehler, der sich versteckt]
+Ein Fehler tritt im freien Lauf auf, verschwindet aber \emph{sobald} Sie den Hardware-Debugger
+anhängen und im Einzelschritt gehen. Was ist die wahrscheinliche Art des Fehlers, warum verdeckt
+ihn der Debugger, und wie suchen Sie ihn trotzdem (Kapitel 89la)?
+\end{aufgabe}
+
+\begin{loesung}
+Ein Fehler, der im Einzelschritt \emph{verschwindet}, ist fast immer ein \textbf{Timing- oder
+Nebenläufigkeitsproblem} --- eine Wettlaufsituation (\emph{race condition}), ein zu knappes
+Protokoll-Timing, ein Interrupt, der zur Unzeit kommt. Der Debugger \textbf{verdeckt} ihn, weil das
+Einzelschritt-Gehen die \emph{Zeitverhältnisse völlig verändert}: Zwischen zwei Schritten vergehen
+Sekunden statt Mikrosekunden, Interrupts und Peripherie laufen relativ dazu ganz anders, und die
+enge zeitliche Überschneidung, die den Fehler auslöst, tritt im Zeitlupen-Lauf nie auf.
+(Zusätzlich leiht sich der Debug-Modus Ressourcen des Chips, Kapitel 89la --- auch das kann das
+Verhalten minimal verschieben.) \textbf{Trotzdem suchen:} Nicht im Einzelschritt, sondern mit
+Mitteln, die den Lauf \emph{nicht anhalten} --- einen Ausgangspin an der verdächtigen Stelle setzen
+und am \emph{Oszilloskop/Logic-Analyzer} (Kapitel 89b) das reale Timing beobachten; oder Ereignisse
+in einen Ringpuffer protokollieren und \emph{nach} dem Fehler auslesen (ein ,,Trace``). So sieht man
+das Zusammenspiel in Echtzeit, ohne es durch das Anhalten zu zerstören. \textbf{Die Lehre:}
+,,Verschwindet mit Debugger`` ist selbst schon die Diagnose --- es schreit \emph{Timing}. Werkzeuge,
+die den Lauf anhalten, sind dann die falschen; man braucht welche, die \emph{zusehen, ohne zu
+stören}.
+\end{loesung}
+
+\begin{aufgabe}[F.11.3 --- Der Absturz, den das Map-File nicht zeigt]
+Das Map-File meldet 70\,\% RAM-Belegung --- reichlich Luft. Trotzdem stürzt das Gerät gelegentlich
+ab, und zwar immer dann, wenn eine bestimmte, selten aufgerufene Funktion mit einem lokalen Puffer
+\texttt{char zeile[256]} läuft. Was passiert, warum stand das nicht im Map-File, und wie behebt man
+es (Kapitel 89lb, 72)?
+\end{aufgabe}
+
+\begin{loesung}
+\textbf{Was passiert:} Ein \textbf{Stapelüberlauf}. Der lokale Puffer \texttt{char zeile[256]} liegt
+\emph{auf dem Stack} und existiert nur, solange die Funktion läuft. Wird sie aufgerufen --- noch dazu
+vielleicht aus einer schon tiefen Verschachtelung heraus ---, wächst der Stack schlagartig um 256
+Byte. Reicht der verbliebene RAM-Rest dafür nicht, wächst der Stack in den Bereich der festen
+Variablen und \emph{überschreibt} sie: Absturz. Dass es nur \emph{gelegentlich} passiert, passt ---
+nur bei bestimmter Aufruftiefe reißt es. \textbf{Warum das Map-File es nicht zeigte:} Das Map-File
+beziffert nur die \emph{festen} (globalen und \texttt{static}-)Daten --- hier die 70\,\%. Der
+\emph{Stack} wächst und schrumpft zur \emph{Laufzeit} und steht \emph{nicht} im Map-File. Die ,,30\,\%
+Luft`` sind in Wahrheit der gesamte Platz für den Stack \emph{plus} alle lokalen Puffer --- und 256
+Byte sind davon ein großer Brocken. \textbf{Behebung:} den großen Puffer aus dem Stack holen ---
+entweder \texttt{static char zeile[256]} (dann liegt er \emph{fest} im RAM, erscheint im Map-File,
+wird dort \emph{sichtbar} und wächst nicht mehr spontan), oder ihn verkleinern/vermeiden. Faustregel
+(Kapitel 89lb): Was groß ist, gehört ins sichtbare feste RAM, nicht in den unsichtbaren Stack.
+\textbf{Die Lehre:} ,,Map-File zeigt Luft`` heißt nur ,,feste Daten passen`` --- der Stack ist der
+unsichtbare zweite Mieter desselben RAM, und große lokale Puffer sind seine häufigste
+Überlaufursache.
+\end{loesung}
+
+\begin{aufgabe}[F.11.4 --- Warum Modbus-Frames verschmelzen]
+Ein Modbus-Slave verarbeitet empfangene Frames in einer Funktion, die manchmal mehrere
+Millisekunden blockiert (sie schreibt dabei ins EEPROM). Danach häufen sich Fehler: Frames werden
+nicht mehr erkannt oder falsch zusammengesetzt. Was ist der Zusammenhang mit der
+3{,}5-Zeichen-Regel, und wie behebt man es (Kapitel 89n)?
+\end{aufgabe}
+
+\begin{loesung}
+Modbus RTU hat \emph{kein} Start-/Endezeichen --- die Frame-Grenzen werden allein durch eine
+\textbf{Stille von mindestens 3{,}5 Zeichenzeiten} markiert (Kapitel 89n). Der Empfänger muss also
+\emph{fortlaufend} die ankommenden Bytes aufsammeln und bei jedem Byte seinen Timer neu starten;
+läuft der Timer ab, gilt der Frame als komplett. \textbf{Der Fehler:} Blockiert die Verarbeitung
+(EEPROM-Schreiben) mehrere Millisekunden, \emph{verpasst} der Slave in dieser Zeit ankommende Bytes
+oder misst die Pausen falsch --- die 3{,}5-Zeichen-Erkennung reißt. Zwei Frames, zwischen denen die
+Pause eigentlich lang genug war, erscheinen ihm als \emph{einer} (verschmolzen), oder Bytes des
+nächsten Frames gehen verloren. Die blockierende Verarbeitung zerstört also das \emph{Timing}, von
+dem die Frame-Abgrenzung lebt. \textbf{Behebung:} Den Empfang vom Verarbeiten \emph{entkoppeln}. Die
+Bytes kommen per Interrupt in einen Ringpuffer (Kapitel 22, 52), und die 3{,}5-Zeichen-Erkennung
+läuft unabhängig (Timer-gestützt) weiter --- unberührt davon, was der Hauptteil gerade tut. Die
+langsame EEPROM-Verarbeitung findet \emph{nach} dem vollständigen Empfang statt und darf den
+weiteren Empfang nicht blockieren (nichtblockierend schreiben oder den nächsten Frame derweil im
+Puffer sammeln). \textbf{Die Lehre:} Protokolle, deren Rahmen am \emph{Timing} hängt (wie Modbus
+RTU), vertragen keinen blockierenden Code im Empfangspfad --- Empfangen und Verarbeiten müssen
+getrennt laufen (Kapitel 89n, 67).
+\end{loesung}
+
+\begin{aufgabe}[F.11.5 --- Das vergessene \texttt{const}]
+Eine 2\,KB große Textbaustein-Tabelle liegt im Code als \texttt{char meldungen[2048] = \{\ldots\}}.
+Auf einem Chip mit 2\,KB RAM meldet der Linker plötzlich, das RAM reiche nicht. Was ist der Fehler,
+und warum behebt ein einziges Schlüsselwort ihn vollständig (Kapitel 89lb, 89i, 18)?
+\end{aufgabe}
+
+\begin{loesung}
+Ohne \texttt{const} behandelt der Compiler \texttt{meldungen} als \emph{veränderliche} Variable ---
+und veränderliche Daten müssen ins \textbf{RAM}. Eine 2\,KB-Tabelle belegt damit das \emph{gesamte}
+RAM eines 2-KB-Chips, und für alles andere (Stack, übrige Variablen) bleibt nichts --- der Linker
+meldet zu Recht Überlauf. Dabei \emph{ändert} sich die Tabelle nie; sie ist in Wahrheit eine
+Konstante. \textbf{Die Behebung ist ein einziges Wort:} \texttt{const char meldungen[2048] =
+\{\ldots\}}. Mit \texttt{const} (ggf.\ plus dem familienspezifischen Flash-Attribut) legt der
+Compiler die Tabelle in den \textbf{Flash} neben dem Programm --- wo auf einem PIC meist reichlich
+Platz ist --- und \emph{nicht} ins knappe RAM. Das RAM ist schlagartig wieder frei. \textbf{Warum das
+vollständig reicht:} Der Fehler war nie ,,zu wenig Speicher``, sondern ,,richtige Daten im falschen
+Speicher``. Eine Nachschlagetabelle, ein fester Text, eine Kennlinie --- alles Konstante gehört in den
+Flash, nicht ins RAM (Kapitel 89i, 18). Das \texttt{const} ist hier kein Stildetail, sondern
+entscheidet über die Speicherart. \textbf{Die Lehre:} Wenn das RAM überläuft, ist die erste Frage
+nicht ,,wie spare ich?``, sondern ,,liegt hier etwas Konstantes versehentlich im RAM?`` --- das
+Map-File (Kapitel 89lb) zeigt den Brocken, und oft genügt ein \texttt{const}, um ihn in den Flash zu
+verschieben.
+\end{loesung}
+
 Mit diesen Übungen haben Sie das ganze Spektrum des Buches noch einmal mit den eigenen
 Händen durchmessen --- von der Bitmaske über Schnittstellen, Werkzeuge und Produkt bis zu
-Protokollen und sicheren Updates. Wer sie alle gelöst hat, liest nicht mehr nur über Firmware; er
-schreibt sie. Und genau das war von der ersten LED in der Nacht an das Ziel.
+Protokollen, Diagnose und sicheren Updates. Wer sie alle gelöst hat, liest nicht mehr nur über
+Firmware; er schreibt sie. Und genau das war von der ersten LED in der Nacht an das Ziel.
 
 Die folgenden Anhänge sind zum Nachschlagen gedacht --- nicht zum Durchlesen, sondern zum
 Danebenlegen, während Sie arbeiten: ein Rechenkompendium zu Zahlensystemen und Bitoperationen, eine
