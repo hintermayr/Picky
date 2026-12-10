@@ -126,7 +126,6 @@ Verkehr. Der Timeout ist der unscheinbare, aber unverzichtbare Teil --- ohne ihn
 Empfänger beim ersten verlorenen Byte für immer.
 \end{loesung}
 
-Robuste Protokolle hüten die Daten auf dem Draht. Innerhalb des Chips stellt sich eine
-verwandte Frage der Disziplin: Wie verwaltet man Speicher, wenn man --- wie in sicherer
-Firmware geboten --- kein \texttt{malloc} benutzen darf? Dem statischen Speicher und den
-Pool-Mustern gilt das nächste Kapitel.
+Robuste Protokolle hüten die Daten auf dem Draht. Doch dieselbe Prüfsumme hütet sie auch *im
+Ruhezustand* --- im nichtflüchtigen Speicher, über jeden Stromausfall hinweg. Wie man Einstellungen
+so ablegt, dass ein Ausfall mitten im Schreiben sie nicht zerstört, zeigt das nächste Kapitel.
