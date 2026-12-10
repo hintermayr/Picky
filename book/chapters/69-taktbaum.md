@@ -109,7 +109,7 @@ Quelle$\to$PLL$\to$Teiler gegen den \texttt{F\_CPU}-Wert. Die Lehre: ,,Faktor zw
 bei Zeit und Baudrate riechen immer nach einem verrutschten Teiler im Taktbaum.
 \end{loesung}
 
-Mit dem Taktbaum haben wir das Fundament gelegt, auf dem alles schwingt. Ein Gerät, das
-läuft, muss sich auch *erneuern* können --- neue Firmware aufnehmen, im Feld, ohne Programmer.
-Wie ein Bootloader das möglich macht und worauf man dabei achten muss, zeigt das nächste
-Kapitel.
+Mit dem Taktbaum haben wir das Fundament gelegt, auf dem alles schwingt. Doch ein Fundament kann
+bröckeln: Ein Quarz, der beim Start nicht anschwingt, oder einer, der mitten im Betrieb ausfällt,
+bringt die ganze Maschine zum Stillstand --- lautlos und im schlimmsten Moment. Wie ein Chip sich
+gegen einen zögerlichen oder sterbenden Takt wappnet, zeigt das nächste Kapitel.
