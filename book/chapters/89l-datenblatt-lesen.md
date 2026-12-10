@@ -88,6 +88,6 @@ beantwortet fast jede Firmware-Frage \emph{sofort}, wenn man weiß, wo man schau
 langsamere Weg.
 \end{loesung}
 
-Das Datenblatt sagt, was der Chip kann. Sobald zwei Geräte Daten austauschen, kommt eine Frage
-hinzu, die kein einzelnes Datenblatt beantwortet: Wie packt man Daten so, dass die Gegenseite sie
-richtig versteht? Davon handelt das nächste Kapitel.
+Das Datenblatt sagt, was der Chip kann. Was er im eigenen Aufbau wirklich *tut*, verrät es nicht ---
+das zeigt erst das Werkzeug am laufenden Gerät. Wie man der Firmware beim Arbeiten zusieht und wo
+der Simulator endet und die echte Hardware beginnt, klärt das nächste Kapitel.
