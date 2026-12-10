@@ -1,0 +1,35 @@
+@startuml
+' Stammbaum: von CPL/BCPL über B zu C und weiter.
+' Rendert ohne Graphviz dank der reinen Java-Layout-Engine Smetana.
+!pragma layout smetana
+skinparam dpi 200
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam defaultFontName Sans
+skinparam roundcorner 8
+skinparam ArrowColor #6B7280
+skinparam rectangle {
+  BorderColor #0B6E4F
+  BackgroundColor #F6F8FA
+  FontColor #1A1A1A
+}
+
+rectangle "CPL\n(1963, Cambridge/London)" as CPL
+rectangle "BCPL\n(1967, M. Richards)" as BCPL
+rectangle "B\n(1969, K. Thompson)" as B
+rectangle "C\n(1972, D. Ritchie)" as C
+rectangle "K&R C\n(1978)" as KR
+rectangle "ANSI C89 / ISO C90" as C89
+rectangle "C99" as C99
+rectangle "C11 / C17" as C11
+rectangle "C23" as C23
+
+CPL --> BCPL
+BCPL --> B
+B --> C
+C --> KR
+KR --> C89
+C89 --> C99
+C99 --> C11
+C11 --> C23
+@enduml

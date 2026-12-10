@@ -1,0 +1,30 @@
+---
+title: "Embedded C Programming with PIC Microcontrollers — by Mammut"
+subtitle: "From the roots of the C language to modern firmware on PIC10 through PIC32"
+author: "Mammut"
+date: "2026"
+lang: en-US
+documentclass: scrbook
+classoption:
+  - 11pt
+  - twoside
+  - openright
+  - DIV=11
+  - BCOR=8mm
+  - numbers=noenddot
+mainfont: "TeX Gyre Pagella"
+sansfont: "TeX Gyre Heros"
+monofont: "Latin Modern Mono"
+monofontoptions:
+  - "Scale=0.86"
+geometry:
+  - a4paper
+toc: true
+toc-depth: 2
+numbersections: true
+secnumdepth: 2
+linkcolor: pickyAccentD
+urlcolor: pickyAccentD
+toccolor: pickyInk
+colorlinks: true
+...
