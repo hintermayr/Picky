@@ -160,6 +160,9 @@ Dateitransfer. Die Kunst ist, die Frage überhaupt zu stellen: Ein Puffer, desse
 Zeitpunkt.
 \end{loesung}
 
-Der Ringpuffer entkoppelt schnelle Erzeuger von ruhigen Verbrauchern. Im nächsten
-Kapitel wenden wir uns einer anderen Kernfrage kleiner Maschinen zu: Wie rechnet man mit
-Nachkommastellen, wenn der Chip gar keine Fließkomma-Einheit besitzt?
+Der Ringpuffer entkoppelt schnelle Erzeuger von ruhigen Verbrauchern --- und er funktioniert nur,
+weil wir an einer Stelle stillschweigend angenommen haben, dass ein Schreibzugriff auf die Indizes
+*unteilbar* ist. Diese Annahme trägt bei einem schmalen Index, aber sie ist keine
+Selbstverständlichkeit: Sobald Interrupt und Hauptprogramm dieselbe Variable anfassen, lauert eine
+ganze Klasse tückischer Fehler. Ihnen widmet sich das nächste Kapitel, bevor wir uns wieder dem
+Rechnen zuwenden.
