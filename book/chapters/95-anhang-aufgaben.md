@@ -895,10 +895,106 @@ Map-File (Kapitel 89lb) zeigt den Brocken, und oft genügt ein \texttt{const}, u
 verschieben.
 \end{loesung}
 
+## F.12 Sprache, Portabilität und Takt
+
+\begin{aufgabe}[F.12.1 --- Eingegebene Zahl härten]
+Die schlanke \texttt{str\_to\_u16} aus Kapitel 89ha summiert Ziffern mit
+\texttt{wert = wert*10 + ziffer}, ohne Überlaufprüfung. Ein Anwender tippt an der Konsole
+,,70000``. Was geschieht, und wie prüfen Sie \emph{vor} der Multiplikation, ob der nächste Schritt
+überläuft?
+\end{aufgabe}
+
+\begin{loesung}
+\textbf{Was geschieht:} 70000 passt nicht in \texttt{uint16\_t} (max 65535). Die Schleife rechnet
+stur weiter: Bei der letzten Ziffer läuft \texttt{wert} \emph{modulo} $2^{16}$ um und liefert
+stillschweigend 70000 $-$ 65536 $=$ \textbf{4464} --- einen völlig falschen, aber ,,gültig``
+aussehenden Wert. Da die Eingabe von außen kommt, ist das ein echtes Risiko (Kapitel 11, 89ha).
+\textbf{Prüfung vor der Multiplikation:} Bevor man \texttt{wert = wert*10 + z} rechnet, testet man,
+ob das Ergebnis noch in \texttt{uint16\_t} passt:
+\begin{verbatim}
+if (wert > (65535u - z) / 10u) { /* Überlauf! -> abbrechen/begrenzen */ }
+else { wert = wert*10u + z; }
+\end{verbatim}
+Der Term \texttt{(65535 - z)/10} ist der größte Wert, den \texttt{wert} noch haben darf, damit
+\texttt{wert*10 + z} gerade nicht überläuft. So prüft man den Überlauf, \emph{bevor} er passiert ---
+nicht danach, denn danach ist die Information schon verloren. \textbf{Die Lehre:} Jede Umwandlung
+von Eingaben braucht eine Grenzprüfung; die schlanke Lehrbuchversion ist erst mit dieser Härtung
+feldtauglich (Kapitel 43).
+\end{loesung}
+
+\begin{aufgabe}[F.12.2 --- Die verschwundene Hälfte]
+Dieser Code soll den Mittelwert zweier 8-Bit-Werte bilden: \texttt{uint8\_t m = (a + b) / 2;} mit
+\texttt{a = 200}, \texttt{b = 100}. Er liefert das richtige Ergebnis. Nun ändert jemand es zu
+\texttt{uint8\_t m = (a + b) >{}> 1;} --- auch richtig. Aber \texttt{uint8\_t s = a + b;} vorher
+abzuspeichern und dann \texttt{s/2} zu rechnen, geht schief. Warum (Kapitel 11, Anhang L)?
+\end{aufgabe}
+
+\begin{loesung}
+Der Schlüssel ist die \textbf{Integer-Promotion}: In \texttt{(a + b)} werden die \texttt{uint8\_t}
+zuerst zu \texttt{int} heraufgestuft, die Addition passiert in \texttt{int} (mindestens 16 Bit), und
+$200 + 100 = 300$ ist dort \emph{korrekt}. Teilt man dann durch 2 ($= 150$) und weist das Ergebnis
+\texttt{uint8\_t m} zu, passt 150 --- alles gut. \textbf{Der Fehler} bei der Zwischenspeicherung:
+\texttt{uint8\_t s = a + b;} rechnet zwar auch in \texttt{int} (300), aber die Zuweisung an das
+\emph{schmale} \texttt{s} \textbf{verkürzt} 300 auf 8 Bit: $300 - 256 = 44$. Jetzt steht in \texttt{s}
+schon der falsche Wert, und \texttt{s/2} liefert 22 statt 150. \textbf{Die Lehre:} Nicht die
+Rechnung war falsch, sondern das \emph{Zwischenergebnis im zu schmalen Typ}. Promotion rettet den
+Ausdruck nur, solange man das Ergebnis nicht vorzeitig in einen schmalen Typ zwängt. Abhilfe: den
+Summentyp breit genug wählen (\texttt{uint16\_t s = a + b;}). Genau diese stille Verkürzung ist einer
+der häufigsten C-Fallstricke (Anhang L, Kapitel 11).
+\end{loesung}
+
+\begin{aufgabe}[F.12.3 --- Was an diesem Code ist portabel?]
+Gegeben ein Ausschnitt: \texttt{HAL\_PIN\_TOGGLE(B, 0);} in einer Schleife, daneben
+\texttt{LATBbits.LATB0 = \textasciitilde LATBbits.LATB0;} als ,,Alternative``. Welche der beiden Zeilen
+läuft unverändert vom PIC16 bis zum PIC32, welche nicht, und was folgt daraus für den Stil des
+ganzen Projekts (Kapitel 34, 90)?
+\end{aufgabe}
+
+\begin{loesung}
+\textbf{Portabel ist \texttt{HAL\_PIN\_TOGGLE(B, 0)}.} Das Makro gehört zur HAL; darunter löst es
+sich je nach gewählter Familie in die jeweils richtigen Register auf (Kapitel 34, 90). Derselbe
+Quelltext baut und läuft damit auf PIC16, PIC18, PIC24/dsPIC und PIC32 --- ohne Änderung.
+\textbf{Nicht portabel ist \texttt{LATBbits.LATB0 = \textasciitilde LATBbits.LATB0}.} Diese Zeile
+greift \emph{direkt} auf ein familienspezifisches Register (\texttt{LATB}) in einer bestimmten
+Schreibweise zu. Ein anderer Chip hat den Port womöglich anders benannt, anders adressiert oder die
+Bitfeld-Struktur heißt anders --- der Code bricht beim Familienwechsel. \textbf{Was daraus folgt:}
+Ein Projekt, das portabel bleiben soll, geht \emph{konsequent} über die HAL und fasst Register
+\emph{nie direkt} an (Kapitel 34). Jeder direkte Registerzugriff ist eine ,,Verankerung`` an eine
+Familie --- manchmal unvermeidlich für eine Sonderfunktion, aber dann bewusst, dokumentiert und an
+einer Stelle gekapselt, nicht verstreut im ganzen Code. So bleibt der Prozessorwechsel (Kapitel 49)
+eine Sache von Minuten statt Wochen. \textbf{Die Lehre:} Portabilität ist kein Zufall, sondern eine
+Stildisziplin --- alles über die Abstraktionsschicht, direkte Register nur bewusst und gekapselt.
+\end{loesung}
+
+\begin{aufgabe}[F.12.4 --- Alle Zeiten sind viermal zu lang]
+Ein frisch programmiertes Gerät läuft, aber alles ist \emph{viermal} zu langsam: Eine
+\texttt{hal\_delay\_ms(250)} dauert gefühlt eine Sekunde, die UART gibt Müll. \texttt{F\_CPU} im Code
+und die Timer-Rechnungen stimmen nachweislich. Wo liegt der Fehler fast sicher (Kapitel 20, 69,
+Anhang B)?
+\end{aufgabe}
+
+\begin{loesung}
+Der Fehler liegt fast sicher im \textbf{Oszillator-Config-Bit}: Der Chip läuft mit einem
+\emph{anderen Takt}, als \texttt{F\_CPU} im Code annimmt --- und zwar hier offenbar mit einem Viertel
+davon. Typische Ursachen: Die PLL, die \texttt{F\_CPU} voraussetzt, ist in den Fuses \emph{nicht}
+eingeschaltet; oder es ist eine Oszillator-Option mit zusätzlichem Vorteiler gewählt; oder der
+interne Oszillator läuft auf einer anderen Stufe. Da \emph{jede} Zeit im Programm aus
+\texttt{F\_CPU} abgeleitet wird, sind bei einem Vierteltakt \emph{alle} Verzögerungen viermal zu
+lang und die reale Baudrate ein Viertel der eingestellten (daher der UART-Müll, Kapitel 56).
+\textbf{Dass \texttt{F\_CPU} und die Rechnungen ,,stimmen``, ist gerade die Falle:} Der Code rechnet
+korrekt mit dem \emph{angenommenen} Takt --- nur der \emph{echte} Takt ist ein anderer, und den legen
+die \emph{Fuses} fest, nicht der Code (Anhang B). \textbf{Behebung:} Oszillator-/PLL-Config-Bits
+gegen das Datenblatt prüfen und so setzen, dass der reale Takt dem \texttt{F\_CPU}-Wert entspricht;
+zur Kontrolle den Takt an einem Pin ausgeben und messen (Kapitel 20, 46, 89b). \textbf{Die Lehre:}
+,,Alle Zeiten um denselben Faktor daneben`` schreit \emph{Takt} --- und der Takt wohnt in den Fuses,
+unter dem Programm.
+\end{loesung}
+
 Mit diesen Übungen haben Sie das ganze Spektrum des Buches noch einmal mit den eigenen
 Händen durchmessen --- von der Bitmaske über Schnittstellen, Werkzeuge und Produkt bis zu
-Protokollen, Diagnose und sicheren Updates. Wer sie alle gelöst hat, liest nicht mehr nur über
-Firmware; er schreibt sie. Und genau das war von der ersten LED in der Nacht an das Ziel.
+Protokollen, Diagnose, sicheren Updates und den Fallstricken der Sprache selbst. Wer sie alle gelöst
+hat, liest nicht mehr nur über Firmware; er schreibt sie. Und genau das war von der ersten LED in
+der Nacht an das Ziel.
 
 Die folgenden Anhänge sind zum Nachschlagen gedacht --- nicht zum Durchlesen, sondern zum
 Danebenlegen, während Sie arbeiten: ein Rechenkompendium zu Zahlensystemen und Bitoperationen, eine

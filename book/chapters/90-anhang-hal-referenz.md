@@ -106,6 +106,41 @@ Die Verzögerungen rechnen mit `F_CPU`: Stimmt dieser Wert nicht mit dem realen 
 \end{tabular}
 \end{center}
 
+## Die HAL in Aktion --- ein Mini-Programm
+
+Die einzelnen Funktionen fügen sich zu kompletten Programmen, die *über alle Familien gleich*
+aussehen. Das folgende Beispiel liest einen Analogwert, meldet ihn über UART und lässt eine LED im
+Takt blinken --- ohne eine einzige familienspezifische Registerzeile:
+
+```c
+#include "hal.h"
+
+int main(void) {
+    HAL_PIN_OUTPUT(B, 0);          /* LED an RB0                       */
+    HAL_PIN_ANALOG(A, 0);          /* RA0 als Analogeingang            */
+    hal_adc_init();
+    hal_uart_init(9600);
+    hal_timer0_init_ms(500);       /* 500-ms-Takt für das Blinken      */
+
+    for (;;) {
+        if (hal_timer0_expired()) {         /* alle 500 ms:            */
+            HAL_PIN_TOGGLE(B, 0);           /* LED umschalten          */
+            uint16_t roh = hal_adc_read(0); /* Kanal 0 wandeln         */
+            hal_uart_puts("ADC=");
+            uart_zahl16(roh);               /* eigener Helfer (Kap. 23)*/
+            hal_uart_puts("\r\n");
+        }
+        /* Schleife dreht frei weiter -- nichts blockiert (Kap. 35)    */
+    }
+}
+```
+
+Lesen Sie, wie die dokumentierten Funktionen zusammenspielen: Die Initialisierung oben stellt Pins,
+ADC, UART und Timer ein; die Schleife prüft *nichtblockierend* den Timer (Kapitel 35) und erledigt
+beim Ablauf ihre drei Aufgaben. Genau dieses Programm läuft --- nach Wahl der Familie und der Pins im
+Konfigurator (Kapitel 48) --- vom PIC16 bis zum PIC32, ohne eine Zeile zu ändern. Das ist der ganze
+Sinn einer HAL (Kapitel 34).
+
 \begin{hinweis}[Was die HAL bewusst nicht hat]
 Die HAL deckt die gängigen Peripherien ab, nicht jede Sonderfunktion. Für EEPROM/NVM
 (Kapitel 29, 41) schreibt man die zwei kleinen Wrapper \texttt{nvm\_read}/\texttt{nvm\_write}
