@@ -9,7 +9,8 @@ Zeitfenster trägt die Bits, jede Transaktion beginnt mit Reset- und Präsenzpul
 
 **A/B-Verfahren** (Dual-Bank) --- zwei Speicherplätze für Firmware, damit ein Update in die
 inaktive Bank geschrieben werden kann, während die alte läuft; schützt gegen gebrickte Geräte
-(Kapitel 89o).
+(Kapitel 89o). Dasselbe Prinzip (Ping-Pong) schützt auch gespeicherte Einstellungen gegen einen
+Stromausfall mitten im Schreiben (Kapitel 71a).
 
 **ADC** (Analog-Digital-Wandler) --- die Peripherie, die eine Spannung in eine Zahl
 verwandelt (Kapitel 24, 80).
@@ -71,6 +72,10 @@ Druck als ein Ereignis zählt (Kapitel 35).
 **Entropie** --- echte, physikalisch gewonnene Unvorhersehbarkeit; nötig für Schlüssel und
 Kennungen, wo Pseudozufall nicht genügt (Kapitel 89j).
 
+**Fail-Safe Clock Monitor** (FSCM) --- eine Hardware-Überwachung, die bei Ausfall des externen Takts
+selbsttätig auf den internen Oszillator umschaltet und einen Clock-Fail-Interrupt auslöst
+(Kapitel 69a).
+
 **Festkomma** --- das Rechnen mit ganzen Zahlen in einer gedachten festen Einheit (etwa
 Zehntelgrad) statt mit teurem `float` (Kapitel 11, 53).
 
@@ -98,6 +103,9 @@ hinter einheitlichen Funktionen verbirgt (Kapitel 34, Anhang A).
 **Interrupt** --- ein Hardware-Ereignis, das den normalen Programmfluss unterbricht und
 eine Sonderroutine (ISR) aufruft (Kapitel 22).
 
+**Interrupt-Priorität** --- die Einstufung von Interruptquellen in Ebenen, sodass ein dringendes
+Ereignis die laufende ISR eines unwichtigeren unterbrechen darf (Verschachtelung) (Kapitel 22a).
+
 **ISR** (Interrupt Service Routine) --- die kurze Funktion, die ein Interrupt auslöst; sie
 muss schnell sein und geteilte Variablen `volatile` behandeln (Kapitel 17, 22).
 
@@ -106,6 +114,9 @@ bekannte Referenz, Korrekturwerte im NVM (Kapitel 83, 87).
 
 **Kennlinie** --- der Zusammenhang zwischen physikalischer Größe und Messwert eines Sensors, oft
 nichtlinear und per Tabelle interpoliert (Kapitel 83).
+
+**Kritischer Abschnitt** --- ein kurzer Codeteil, für dessen Dauer Interrupts gesperrt werden, damit
+ein mehrschrittiger Zugriff auf geteilte Daten unteilbar bleibt (Kapitel 52a).
 
 **Komparator** --- eine Peripherie, die zwei Spannungen vergleicht und in Hardware ein Bit liefert
 --- schneller als jeder ADC-Vergleich (Kapitel 89k).
@@ -148,6 +159,9 @@ I die Geduld, D die Vorsicht (Kapitel 76).
 
 **Pull-up / Pull-down** --- ein Widerstand, der eine Leitung in Ruhe auf High bzw. Low zieht; nötig
 bei open-drain, Reset-Pin und offenen Eingängen (Kapitel 58, 86).
+
+**Peripheral Pin Select** (PPS) --- die Technik neuerer PICs, Peripheriesignale frei auf umlegbare
+Pins zu führen; Eingänge werden an der Peripherie, Ausgänge am Pin zugeordnet (Kapitel 33a).
 
 **PWM** (Pulsweitenmodulation) --- ein schnell geschaltetes Signal, dessen Tastverhältnis
 eine mittlere Leistung einstellt (Kapitel 25, 76).
@@ -193,6 +207,9 @@ Prozent (Kapitel 25).
 **Timer** --- ein Hardware-Zähler, der Zeit misst, ohne die Hauptschleife zu blockieren
 (Kapitel 21).
 
+**Two-Speed Start-up** --- der Start auf dem schnellen internen Oszillator, während der träge externe
+Quarz anschwingt, mit nahtlosem Umschalten danach (Kapitel 69a).
+
 **TRNG** (echter Zufallsgenerator) --- eine Hardware-Rauschquelle, die echte Zufallsbytes liefert
 --- die sauberste Entropiequelle, wenn vorhanden (Kapitel 89j).
 
@@ -204,6 +221,10 @@ breiteren Typen und Casts zu vermeiden (Kapitel 11, 46).
 **USB** --- ein host-zentrierter, aufzählender Bus; der PIC ist meist das Device und meldet sich
 über eine Klasse wie CDC (Kapitel 89).
 
+**Verschachtelung** (von Interrupts) --- der Fall, dass eine höherpriore ISR eine laufende
+niederpriore unterbricht; erfordert besondere Vorsicht bei geteilten Daten und beim Stapel
+(Kapitel 22a).
+
 **volatile** --- das Schlüsselwort, das dem Compiler verbietet, Zugriffe auf eine Variable
 wegzuoptimieren; Pflicht für Register und ISR-geteilte Variablen (Kapitel 17, 65).
 
@@ -212,6 +233,9 @@ regelmäßig zurückstellt --- das letzte Netz gegen Hänger (Kapitel 28, 43).
 
 **Wear-Leveling** --- das reihum Verteilen von Schreibvorgängen über viele Speicherzellen, damit
 keine einzelne vorzeitig verschleißt (Kapitel 85).
+
+**Zerrissener Zugriff** (Tearing) --- ein mehrschrittig gelesener oder geschriebener Wert, den ein
+dazwischenfunkender Interrupt verfälscht, sodass er zu keinem Zeitpunkt gültig war (Kapitel 52a).
 
 **Zustandsautomat** --- ein Entwurf, der ein Verhalten in benannte Zustände und Übergänge zerlegt;
 das Rückgrat nichtblockierender Firmware (Kapitel 51, 67).
