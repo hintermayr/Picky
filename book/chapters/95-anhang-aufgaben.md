@@ -1054,6 +1054,176 @@ Test (ein Bit gesetzt $\Rightarrow$ danach null, Anhang G). Ein Kommentar danebe
 von selbst liest sich der Trick nicht.
 \end{loesung}
 
+## F.14 Festkomma, Watchdog und Messbereich
+
+\begin{aufgabe}[F.14.1 --- Von Fließkomma zu Festkomma]
+Ein Chip ohne FPU soll einen ADC-Rohwert (0\dots1023) in eine Temperatur umrechnen:
+\texttt{float t = roh * 0.0488f - 20.0f;} (Steigung 0{,}0488\,°C/Digit, Nullpunkt bei $-20$\,°C).
+Rechnen Sie das in reine Ganzzahl-Arithmetik um, sodass das Ergebnis in \emph{Zehntelgrad} vorliegt
+(Kapitel 53).
+\end{aufgabe}
+
+\begin{loesung}
+\texttt{float} ist auf einem FPU-losen Chip teuer (Software-Emulation, viel Code, viele Takte,
+Kapitel 53). Man rechnet in \emph{Zehntelgrad} als \texttt{int16\_t} und vermeidet Fließkomma ganz.
+Der Faktor $0{,}0488\,°\mathrm{C} = 0{,}488$ Zehntelgrad pro Digit --- als Bruch $488/1000$. Also:
+\begin{verbatim}
+int16_t t_zehntel = (int16_t)((int32_t)roh * 488 / 1000) - 200;
+\end{verbatim}
+Erst \emph{multiplizieren} (\texttt{roh * 488}, mit \texttt{int32\_t}-Zwischentyp gegen Überlauf ---
+$1023 \cdot 488 \approx 499\,000$ passt nicht in 16 Bit!), \emph{dann} durch 1000 teilen; so bleibt
+die Genauigkeit erhalten. Das Ergebnis ist in Zehntelgrad: $-200$ steht für $-20{,}0$\,°C, $235$ für
+$+23{,}5$\,°C. Zur Ausgabe trennt man Vorkomma (\texttt{t\_zehntel/10}) und Nachkomma
+(\texttt{t\_zehntel\%10}) und setzt ein Komma dazwischen (Kapitel 89ha). \textbf{Zwei Lehren:}
+\textbf{(1)} Erst multiplizieren, dann dividieren --- umgekehrt verliert die Ganzzahl-Division sofort
+alle Nachkommastellen. \textbf{(2)} Den Zwischentyp breit genug wählen (\texttt{int32\_t}), sonst
+überläuft das Produkt (Kapitel 11, 53). So rechnet der kleine Chip ohne eine einzige
+Fließkomma-Operation --- schneller, kleiner und vorhersehbar.
+\end{loesung}
+
+\begin{aufgabe}[F.14.2 --- Den Watchdog richtig füttern]
+Ein Watchdog (Kapitel 28) soll das Gerät retten, wenn sich das Programm aufhängt. Ein Kollege ruft
+\texttt{CLRWDT()} sicherheitshalber in einem Timer-Interrupt auf, der alle 10\,ms feuert. Warum
+untergräbt das den Schutz, und wo gehört das Füttern stattdessen hin?
+\end{aufgabe}
+
+\begin{loesung}
+Der Watchdog prüft, ob das \emph{Hauptprogramm} noch gesund läuft --- er wird zurückgestellt
+(,,gefüttert``), solange der normale Ablauf regelmäßig an der Fütterstelle vorbeikommt. Sitzt das
+Füttern in einem \textbf{Timer-Interrupt}, läuft es \emph{unabhängig} vom Hauptprogramm weiter:
+Selbst wenn sich die Hauptschleife rettungslos aufgehängt hat (Endlosschleife, verklemmt an einem
+Flag), feuert der Timer-Interrupt stur weiter und füttert den Watchdog --- der dann \emph{nie}
+auslöst. Der Schutz ist damit \emph{wirkungslos}, das Gerät bleibt hängen, ohne dass der Watchdog
+eingreift. \textbf{Wohin das Füttern gehört:} an \emph{genau eine} Stelle im \textbf{Hauptablauf} ---
+typisch einmal pro Durchlauf der Hauptschleife, \emph{nachdem} die wichtigen Aufgaben erledigt
+wurden. So bezeugt das Füttern: ,,die Hauptschleife ist einmal sauber herumgekommen``. Hängt sie,
+bleibt das Füttern aus, der Watchdog läuft ab und setzt den Chip zurück --- genau wie gewollt
+(Kapitel 28, 43). \textbf{Die Lehre:} Der Watchdog darf nur von dem gefüttert werden, dessen
+Gesundheit er überwachen soll. Ihn aus einem unabhängigen Interrupt zu füttern ist, als unterschriebe
+der Nachtwächter die Anwesenheitsliste für den schlafenden Kollegen.
+\end{loesung}
+
+\begin{aufgabe}[F.14.3 --- Einen Messbereich an den ADC anpassen]
+Ein ADC misst 0\dots3{,}3\,V, Sie wollen aber eine Batteriespannung von 0\dots12\,V messen. Welche
+Schaltung brauchen Sie, wie dimensionieren Sie sie, und was muss die Firmware anschließend tun
+(Kapitel 81, Anhang H)?
+\end{aufgabe}
+
+\begin{loesung}
+\textbf{Schaltung: ein Spannungsteiler} aus zwei Widerständen, der die 12\,V auf höchstens 3{,}3\,V
+herunterteilt, bevor sie an den ADC-Pin gehen (Kapitel 81). Das Teilerverhältnis muss mindestens
+$3{,}3/12 \approx 0{,}275$ sein; mit etwas Reserve wählt man z.\,B.\ ein Verhältnis von $1/4$ (teilt
+12\,V auf 3\,V). Nach $U_\mathrm{aus} = U_\mathrm{ein} \cdot R_2/(R_1+R_2) = 1/4$ passt etwa
+$R_1 = 30\,\mathrm{k}\Omega$ (oben) und $R_2 = 10\,\mathrm{k}\Omega$ (unten): $10/(30+10) = 1/4$. Bei
+voller Batterie (12\,V) liegen dann 3\,V am ADC --- sicher unter 3{,}3\,V. (Die Widerstände nicht zu
+klein wählen, sonst fließt unnötig Strom; nicht zu groß, sonst wird die Quelle zu hochohmig für den
+ADC, Kapitel 80, 81.) \textbf{Was die Firmware tut:} Sie misst die \emph{geteilte} Spannung und muss
+den Teiler \emph{herausrechnen}: Die echte Batteriespannung ist das Vierfache der am Pin gemessenen.
+Also $U_\mathrm{batt} = U_\mathrm{gemessen} \cdot 4$, bzw.\ direkt aus dem Rohwert
+$U_\mathrm{batt} = \mathrm{roh} \cdot (U_\mathrm{ref}/2^n) \cdot 4$. Am besten in Festkomma (F.14.1).
+\textbf{Die Lehre:} Liegt ein Messsignal über dem ADC-Bereich, bringt ein Spannungsteiler es hinein
+--- und die Firmware macht die Teilung durch eine Multiplikation wieder rückgängig. Hardware und
+Firmware arbeiten hier Hand in Hand; der Teilerfaktor muss in beiden übereinstimmen.
+\end{loesung}
+
+## F.15 Interrupts und Zeitverhalten
+
+\begin{aufgabe}[F.15.1 --- Warum die ISR kurz sein muss]
+In einem Gerät läuft eine Interrupt-Serviceroutine (ISR), die bei jedem UART-Byte feuert. Jemand
+baut dort hinein eine \texttt{hal\_delay\_ms(5)} und eine Berechnung, die zusammen 6\,ms dauert. Bei
+hoher Datenrate gehen plötzlich empfangene Bytes verloren. Erklären Sie den Zusammenhang und die
+Regel, die hier verletzt wurde (Kapitel 22).
+\end{aufgabe}
+
+\begin{loesung}
+Eine ISR unterbricht das Hauptprogramm und läuft \emph{bevorzugt} --- und während sie läuft, sind
+weitere Interrupts (desselben oder niedrigeren Rangs) oft blockiert oder zumindest verzögert. Dauert
+die ISR 6\,ms, kann in dieser Zeit das \emph{nächste} UART-Byte eintreffen, aber nicht bearbeitet
+werden; trifft dann ein übernächstes ein, bevor das vorige abgeholt wurde, geht eines verloren (ein
+\emph{Overrun}). Bei 9600\,Baud kommt rund alle 1\,ms ein Byte --- in 6\,ms ISR-Laufzeit sind also
+mehrere Bytes aufgelaufen und verloren. \textbf{Die verletzte Regel:} \emph{Eine ISR muss so kurz
+wie möglich sein} (Kapitel 22). Niemals blockierend warten (\texttt{delay}) und keine langen
+Berechnungen in der ISR --- sie soll nur das Nötigste tun: das Byte abholen und in einen Ringpuffer
+legen (Kapitel 52), das Flag setzen, fertig. Die eigentliche Verarbeitung (Berechnung, Reaktion)
+gehört ins \emph{Hauptprogramm}, das den Ringpuffer in Ruhe leert. \textbf{Die Lehre:} Die ISR ist
+ein Blitzbesuch, kein Aufenthalt. Alles, was dauert, verlagert man hinter die ISR --- sonst erstickt
+die ISR genau die Ereignisse, die sie bedienen soll.
+\end{loesung}
+
+\begin{aufgabe}[F.15.2 --- Die Entprellzeit aus der Messung wählen]
+Sie messen am Oszilloskop (Kapitel 89b), dass ein Taster beim Drücken bis zu 4\,ms lang prellt, beim
+Loslassen bis zu 7\,ms. Welche Entprellzeit wählen Sie, warum nicht knapper und warum nicht viel
+großzügiger (Kapitel 35)?
+\end{aufgabe}
+
+\begin{loesung}
+Die Entprellzeit muss \emph{länger} sein als das längste gemessene Prellen --- hier 7\,ms (das
+Loslassen). Zu knapp (etwa 5\,ms) gewählt, würde das 7-ms-Prellen beim Loslassen noch als mehrere
+Ereignisse durchrutschen --- genau der Fehler, den man beseitigen will. Mit etwas Reserve wählt man
+also rund \textbf{10\,ms} (manche nehmen 15--20\,ms). \textbf{Warum nicht knapper:} Dann filtert die
+Entprellung das reale Prellen nicht zuverlässig weg; ein einzelner Druck erzeugt sporadisch
+Mehrfach-Ereignisse. \textbf{Warum nicht viel großzügiger} (etwa 100\,ms): Dann wird die Bedienung
+\emph{träge} --- schnelle, bewusste Doppeldrücke oder kurzes Tippen gehen verloren, und der Nutzer
+empfindet das Gerät als schwerfällig; bei 100\,ms Entprellzeit sind höchstens rund 10 Tastendrücke
+pro Sekunde erkennbar. \textbf{Die Lehre:} Die Entprellzeit liegt im Fenster zwischen ,,länger als
+das reale Prellen`` (untere Grenze, aus der Messung) und ,,kürzer als die schnellste gewollte
+Bedienung`` (obere Grenze, aus der Ergonomie). Man \emph{misst} das Prellen des konkreten Tasters
+(Kapitel 35, 89b) und wählt mit etwas Reserve darüber --- raten führt zu einem Gerät, das entweder
+prellt oder sich zäh anfühlt. Genau solche Begründungen (,,7\,ms gemessen am 12.\,März``) gehören als
+Kommentar an die Konstante (Kapitel 88).
+\end{loesung}
+
+\begin{aufgabe}[F.15.3 --- Der halb gelesene Zähler]
+Eine ISR zählt in einer \texttt{volatile uint16\_t ticks} die Millisekunden hoch. Das Hauptprogramm
+liest \texttt{uint16\_t jetzt = ticks;} und rechnet damit. Gelegentlich springt \texttt{jetzt} um
+Hunderte Werte daneben, obwohl \texttt{ticks} als \texttt{volatile} deklariert ist. Was passiert auf
+einem 8-Bit-Chip, und wie behebt man es (Kapitel 22)?
+\end{aufgabe}
+
+\begin{loesung}
+Auf einem 8-Bit-Chip wird eine 16-Bit-Variable in \emph{zwei} Zugriffen gelesen (erst das eine Byte,
+dann das andere). Zwischen diesen beiden Lesebefehlen kann die ISR feuern und \texttt{ticks}
+verändern --- das Hauptprogramm liest dann das \emph{untere} Byte aus dem alten Wert und das
+\emph{obere} aus dem neuen (oder umgekehrt). Kippt \texttt{ticks} gerade von \texttt{0x00FF} auf
+\texttt{0x0100}, liest man womöglich \texttt{0x01FF} oder \texttt{0x0000} --- ein Sprung um Hunderte.
+Das ist ein \textbf{nicht-atomarer Zugriff} (Kapitel 22). \textbf{\texttt{volatile} hilft hier
+nicht:} Es erzwingt nur, dass \emph{frisch} aus dem Speicher gelesen wird, nicht dass die zwei Bytes
+\emph{zusammen} (ununterbrochen) gelesen werden. \textbf{Behebung:} den Lesevorgang \emph{atomar}
+machen, indem man die Interrupts für die kurze Dauer sperrt:
+\begin{verbatim}
+hal_interrupt_global_disable();
+uint16_t jetzt = ticks;        /* beide Bytes ohne Unterbrechung */
+hal_interrupt_global_enable();
+\end{verbatim}
+(Alternativ ein Schnappschuss-Muster: zweimal lesen, bis zwei gleiche Werte kommen.) \textbf{Die
+Lehre:} \texttt{volatile} und Atomarität sind \emph{zwei verschiedene} Dinge --- das eine sorgt für
+Frische, das andere für Unteilbarkeit. Jeder Mehrbyte-Wert, den eine ISR ändert, braucht beim Lesen
+im Hauptprogramm \emph{beides} (Kapitel 22, Anhang L).
+\end{loesung}
+
+\begin{aufgabe}[F.15.4 --- Welche Aufgabe bekommt den höheren Rang?]
+Ein Gerät hat zwei Interruptquellen: einen UART-Empfang (verliert Bytes, wenn er zu spät bedient
+wird) und einen 1-Sekunden-Takt für eine Uhr (unkritisch, ob er ein paar Mikrosekunden später
+kommt). Welcher bekommt die höhere Priorität, und warum ist die Antwort nicht ,,der wichtigere``
+(Kapitel 22)?
+\end{aufgabe}
+
+\begin{loesung}
+Den höheren Rang bekommt der \textbf{UART-Empfang} --- nicht, weil eine Uhr ,,unwichtiger`` wäre,
+sondern weil er die \emph{härtere Zeitvorgabe} hat. Ein UART-Byte muss abgeholt werden, \emph{bevor}
+das nächste eintrifft (bei 9600\,Baud rund alle 1\,ms), sonst geht es unwiederbringlich verloren
+(ein Overrun). Der Sekundentakt dagegen ist \emph{tolerant}: Kommt seine ISR ein paar Mikrosekunden
+oder sogar eine Millisekunde später dran, weil der UART gerade bedient wird, merkt es niemand --- die
+Uhr geht trotzdem richtig, solange der Takt im Mittel stimmt. \textbf{Warum nicht ,,der wichtigere``:}
+Priorität ordnet man nach \emph{Dringlichkeit} (Frist), nicht nach \emph{Bedeutung}. Die Uhr mag für
+die Anwendung sehr wichtig sein --- aber sie \emph{verträgt Verzögerung}, und genau das zählt bei der
+Priorität. Gäbe man der tolerant-aber-wichtigen Uhr den Vorrang, könnte ihre (womöglich längere)
+ISR den fristgebundenen UART blockieren und Bytes kosten. \textbf{Die Lehre:} Interrupt-Priorität
+richtet sich nach der \emph{Enge der Zeitvorgabe}, nicht nach dem gefühlten Rang der Aufgabe --- das
+Dringende vor das Wichtige, wenn das Wichtige warten kann (Kapitel 22, 79). Und jede ISR bleibt kurz
+(F.15.1), damit auch die niederpriore nicht unnötig lange warten muss.
+\end{loesung}
+
 Mit diesen Übungen haben Sie das ganze Spektrum des Buches noch einmal mit den eigenen
 Händen durchmessen --- von der Bitmaske über Schnittstellen, Werkzeuge und Produkt bis zu
 Protokollen, Diagnose, sicheren Updates und den Fallstricken der Sprache selbst. Wer sie alle gelöst
