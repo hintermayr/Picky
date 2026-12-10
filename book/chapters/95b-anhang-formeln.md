@@ -73,6 +73,33 @@ Tastverhältnis (*duty cycle*) und mittlere Spannung eines PWM-Signals (Kapitel 
 $$\mathrm{Duty} = \frac{t_{\mathrm{an}}}{T_{\mathrm{Periode}}}, \qquad
 U_{\mathrm{mittel}} = \mathrm{Duty} \cdot U_{\mathrm{Versorgung}}$$
 
+## RC-Glied: Zeitkonstante und Einschwingen
+
+Ein Widerstand $R$ mit einem Kondensator $C$ bildet ein *RC-Glied* --- die Grundlage jedes
+Tiefpassfilters (gefiltertes PWM, Kapitel 25) und jeder Entprell-Verzögerung. Die *Zeitkonstante*:
+
+$$\tau = R \cdot C$$
+
+Nach $\tau$ ist der Kondensator auf rund 63\,\% des Endwerts geladen, nach $5\tau$ praktisch
+vollständig ($> 99\,\%$). Die Spannung beim Laden über der Zeit:
+
+$$U(t) = U_{\mathrm{end}} \cdot \left(1 - e^{-t/\tau}\right)$$
+
+Beispiel: $R = 10\,\mathrm{k}\Omega$, $C = 1\,\mu\mathrm{F}$ ergibt
+$\tau = 10^4 \cdot 10^{-6} = 0{,}01\,\mathrm{s} = 10\,\mathrm{ms}$; nach rund 50\,ms ($5\tau$) ist der
+Wert stabil. Für ein gefiltertes PWM wählt man $\tau$ deutlich *größer* als die PWM-Periode, damit die
+Welligkeit klein bleibt --- aber nicht so groß, dass das Signal träge wird (ein Abwägen, Kapitel 25).
+
+## Grenzfrequenz des Tiefpasses
+
+Die $-3$-dB-Grenzfrequenz eines RC-Tiefpasses --- oberhalb davon dämpft er (Kapitel 81):
+
+$$f_{\mathrm{g}} = \frac{1}{2\pi R C}$$
+
+Mit $R = 10\,\mathrm{k}\Omega$, $C = 1\,\mu\mathrm{F}$: $f_{\mathrm{g}} = 1/(2\pi \cdot 10^4 \cdot
+10^{-6}) \approx 16\,\mathrm{Hz}$. Signalanteile darüber werden zunehmend geglättet --- so dimensioniert
+man ein Filter gegen Rauschen oder für ein PWM-geglättetes Analogsignal.
+
 ## Strom und Energie (Batterielaufzeit)
 
 Durchschnittsstrom aus Wach- und Schlafphasen (Kapitel 55, 89g):

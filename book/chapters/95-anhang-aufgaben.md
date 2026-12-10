@@ -990,6 +990,70 @@ zur Kontrolle den Takt an einem Pin ausgeben und messen (Kapitel 20, 46, 89b). \
 unter dem Programm.
 \end{loesung}
 
+## F.13 Rechnen, Bits und Dimensionieren
+
+\begin{aufgabe}[F.13.1 --- Ein gefiltertes PWM dimensionieren]
+Ein PWM-Signal mit 1\,kHz soll über ein RC-Tiefpassfilter zu einer möglichst ruhigen Gleichspannung
+geglättet werden (Kapitel 25, Anhang H). Sie haben einen 10-k$\Omega$-Widerstand. Welche
+Kondensatorgröße ist sinnvoll, und welchen Kompromiss gehen Sie dabei ein?
+\end{aufgabe}
+
+\begin{loesung}
+Die PWM-Periode ist $T = 1/1000\,\mathrm{Hz} = 1\,\mathrm{ms}$. Für eine ruhige Spannung muss die
+Zeitkonstante $\tau = RC$ \emph{deutlich größer} als diese Periode sein, damit der Kondensator die
+Schaltflanken ,,wegmittelt`` und nur wenig Restwelligkeit bleibt --- eine Faustregel ist
+$\tau \approx 10 \cdot T$ oder mehr, hier also $\tau \approx 10\,\mathrm{ms}$. Mit
+$R = 10\,\mathrm{k}\Omega$ folgt $C = \tau / R = 0{,}01\,\mathrm{s} / 10^4\,\Omega = 1\,\mu\mathrm{F}$.
+Die Grenzfrequenz läge dann bei $f_\mathrm{g} = 1/(2\pi RC) \approx 16\,\mathrm{Hz}$ --- weit unter
+der 1-kHz-PWM, die dadurch stark gedämpft wird (gut). \textbf{Der Kompromiss:} Ein \emph{größeres}
+$C$ (bzw.\ $\tau$) glättet besser, macht das Signal aber \emph{träger} --- ändert man das
+Tastverhältnis, folgt die Ausgangsspannung erst nach mehreren $\tau$ (hier $\sim$50\,ms bei
+$5\tau$). Ein \emph{kleineres} $C$ reagiert schneller, lässt aber mehr Welligkeit durch. Man wählt
+$\tau$ so groß wie nötig für die geforderte Ruhe und so klein wie möglich für die geforderte
+Reaktionsgeschwindigkeit (Kapitel 25, 81). \textbf{Die Lehre:} ,,Glättung`` und
+,,Schnelligkeit`` sind Gegenspieler; die Zeitkonstante ist die eine Stellschraube dazwischen.
+\end{loesung}
+
+\begin{aufgabe}[F.13.2 --- Warum der Ringpuffer eine Zweierpotenz-Größe mag]
+Ein Ringpuffer (Kapitel 52) führt seinen Schreibindex mit \texttt{index = (index + 1) \% N} im Kreis.
+Warum ist es klug, \texttt{N} als Zweierpotenz zu wählen, und wie ersetzt man das \texttt{\%} dann
+durch eine schnellere Bitoperation (Anhang G)?
+\end{aufgabe}
+
+\begin{loesung}
+Die Modulo-Operation \texttt{\%} ist auf kleinen PICs \emph{teuer} --- sie bedeutet eine Division,
+und die haben viele 8-Bit-Kerne nicht in Hardware (Kapitel 65). Ist \texttt{N} aber eine
+\textbf{Zweierpotenz} (8, 16, 32, 64, \ldots), lässt sich \texttt{index \% N} durch ein billiges
+\textbf{Und mit einer Maske} ersetzen: \texttt{index = (index + 1) \& (N - 1)}. Das funktioniert, weil
+\texttt{N - 1} bei einer Zweierpotenz genau die unteren Bits als Einsen hat (etwa $N=16 \Rightarrow
+N-1 = 15 = \texttt{0b1111}$); das Und schneidet den Index auf diesen Bereich zurück und lässt ihn
+sauber von $N-1$ auf 0 überlaufen --- dasselbe Ergebnis wie das Modulo, aber in \emph{einem} Takt
+statt einer Division (Anhang G). \textbf{Die Lehre:} Die Wahl der Puffergröße ist kein Zufall --- eine
+Zweierpotenz verwandelt die teure Kreis-Arithmetik in eine einzige, schnelle Und-Operation. Darum
+haben Ringpuffer in guter Firmware fast immer eine Größe wie 16, 32 oder 64.
+\end{loesung}
+
+\begin{aufgabe}[F.13.3 --- Gesetzte Bits zählen]
+Sie wollen wissen, wie viele Bits in einem \texttt{uint16\_t} gesetzt sind (etwa um gesetzte Flags zu
+zählen). Erklären Sie, warum die Schleife \texttt{for (m = wert; m; m \&= (m-1)) anzahl++;} genau so
+oft läuft, wie Bits gesetzt sind --- und was \texttt{m \& (m-1)} in jedem Durchlauf bewirkt (Anhang G).
+\end{aufgabe}
+
+\begin{loesung}
+Der Kern ist der Ausdruck \texttt{m \& (m - 1)}: Das Subtrahieren von 1 von \texttt{m} kippt das
+\emph{unterste gesetzte Bit} auf 0 und alle Nullen darunter auf 1. Das \emph{Und} mit dem
+ursprünglichen \texttt{m} löscht damit genau dieses unterste 1-Bit und lässt alle höheren
+unangetastet. Jeder Schleifendurchlauf entfernt also \emph{ein} gesetztes Bit und zählt einmal.
+\texttt{m} wird mit jedem Schritt um ein 1-Bit ärmer, bis es null ist --- dann endet die Schleife
+(die Bedingung \texttt{m} ist dann falsch). Folglich läuft sie \textbf{exakt so oft, wie Bits gesetzt
+waren}, nicht etwa 16-mal. \textbf{Der Vorteil:} Bei nur wenigen gesetzten Bits ist das viel
+schneller als ein stures Durchprüfen aller 16 Positionen --- ein Byte mit nur zwei gesetzten Bits
+kostet nur zwei Durchläufe. \textbf{Die Lehre:} \texttt{m \& (m-1)} ,,löscht das unterste 1-Bit`` ist
+einer der mächtigsten Bit-Tricks überhaupt; aus ihm folgen das Bitzählen \emph{und} der Zweierpotenz-
+Test (ein Bit gesetzt $\Rightarrow$ danach null, Anhang G). Ein Kommentar daneben ist Pflicht, denn
+von selbst liest sich der Trick nicht.
+\end{loesung}
+
 Mit diesen Übungen haben Sie das ganze Spektrum des Buches noch einmal mit den eigenen
 Händen durchmessen --- von der Bitmaske über Schnittstellen, Werkzeuge und Produkt bis zu
 Protokollen, Diagnose, sicheren Updates und den Fallstricken der Sprache selbst. Wer sie alle gelöst

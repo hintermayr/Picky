@@ -86,6 +86,50 @@ wert &= 0x0F;                 /* nur das untere Nibble behalten */
 wert = (wert & ~0x30) | 0x20; /* die Bits 4-5 auf den Wert 0b10 setzen */
 ```
 
+## Nützliche Bit-Tricks
+
+Ein paar klassische Kniffe, die in der Firmware immer wiederkehren --- knapp, erprobt und auf jedem
+Chip gültig:
+
+```c
+/* Ist n eine Zweierpotenz? (n>0)  -> genau ein Bit gesetzt           */
+bool ist_2er_potenz(uint16_t n) { return n != 0u && (n & (n - 1u)) == 0u; }
+
+/* Rest modulo einer Zweierpotenz N (statt teurem %)                  */
+rest = index & (N - 1u);          /* nur gültig, wenn N Zweierpotenz! */
+
+/* Niederwertiges und höherwertiges Nibble eines Bytes               */
+lo = b & 0x0Fu;                   /* untere 4 Bit                      */
+hi = (b >> 4) & 0x0Fu;            /* obere 4 Bit nach unten holen      */
+
+/* Zwei Nibbles tauschen (0xAB -> 0xBA)                               */
+b = (uint8_t)((b << 4) | (b >> 4));
+
+/* Ein Bit an Position p auf den Wert v (0/1) setzen, Rest unberührt  */
+reg = (reg & ~(1u << p)) | ((uint16_t)(v & 1u) << p);
+
+/* Gesetzte Bits zählen (Population Count), schlicht und portabel     */
+uint8_t anzahl = 0;
+for (uint16_t m = wert; m; m &= (m - 1u)) { anzahl++; }  /* m&(m-1) löscht das unterste 1-Bit */
+
+/* Zwei Werte ohne Hilfsvariable tauschen (XOR-Trick; a und b != selbe Zelle) */
+a ^= b;  b ^= a;  a ^= b;
+```
+
+Der wiederkehrende Kern ist \texttt{n \& (n - 1)}: Das Subtrahieren von 1 kippt das unterste gesetzte
+Bit und alle Nullen darunter; das Und mit dem Original \emph{löscht} damit genau das unterste
+1-Bit. Daraus folgen gleich zwei Tricks --- der Potenz-Test (danach ist das Ergebnis null, wenn nur
+ein Bit da war) und das Bitzählen (so oft wiederholen, bis nichts mehr übrig ist).
+
+\begin{hinweis}[Tricks sparsam und mit Kommentar einsetzen]
+Bit-Tricks sind elegant, aber auch undurchsichtig --- \texttt{n \& (n-1)} liest sich nicht von selbst.
+Setzen Sie sie dort ein, wo sie messbar etwas bringen (eine heiße Schleife, ein Ringpuffer-Index),
+und schreiben Sie \emph{immer} einen Kommentar dazu, der das \emph{Warum} erklärt (Kapitel 88). Ein
+cleverer Einzeiler ohne Erklärung ist für den nächsten Leser --- oder für Sie in einem Jahr --- ein
+Rätsel. Lesbarer, gut benannter Code gewinnt im Zweifel gegen den trickreichen; der Trick muss sich
+seinen Platz durch echten Nutzen verdienen.
+\end{hinweis}
+
 \begin{hinweis}[Schieben und Maskieren statt Multiplizieren und Dividieren]
 Auf einem Chip ohne schnellen Multiplizierer sind \texttt{x << 3} (mal 8) und \texttt{x >{}> 2}
 (geteilt durch 4, unsigned) um ein Vielfaches billiger als \texttt{x * 8} bzw. \texttt{x / 4} ---
