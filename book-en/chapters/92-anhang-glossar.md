@@ -36,14 +36,29 @@ battery devices that talk with the phone (Chapter 89a).
 **Bootloader** --- a small program that takes in new firmware and writes it into the flash,
 without an external programmer (Chapter 70).
 
+**Calibration** --- the correcting of the individual deviation of a sensor/device against a
+known reference, correction values in the NVM (Chapter 83, 87).
+
 **CAN** --- a robust, message-based multi-node bus with arbitration and built-in
 error detection, widespread in vehicle and industry (Chapter 60).
 
 **CDC** (Communications Device Class) --- the USB class that reports at the PC as a virtual serial
 port --- without driver installation (Chapter 89).
 
+**Characteristic curve** --- the relationship between physical quantity and measured value of a sensor, often
+nonlinear and interpolated by a table (Chapter 83).
+
+**Clock tree** --- the path of the clock from the source over PLL and divider to CPU and peripheral
+(Chapter 69).
+
+**Comparator** --- a peripheral that compares two voltages and delivers a bit in hardware
+--- faster than any ADC comparison (Chapter 89k).
+
 **Compiler** --- the program that translates C source text into machine code for the chip;
 at Picky SDCC, XC8, XC16, or XC32 (Chapter 6, 9, 54).
+
+**Complementary filter** --- a simple fusion method that mixes the fast values of one and
+the drift-free values of the other sensor in a fixed ratio (Chapter 84).
 
 **Config bits / fuses** --- once-set switches for basic behaviour like oscillator and
 watchdog (Appendix B, Chapter 28).
@@ -54,20 +69,26 @@ watchdog (Appendix B, Chapter 28).
 **CRC** (cyclic redundancy check) --- a checksum that detects random transmission errors;
 but does not protect against tampering (Chapter 71).
 
+**Critical section** --- a short code part for whose duration interrupts are disabled, so that
+a multi-step access to shared data stays indivisible (Chapter 52a).
+
 **DAC** (digital-to-analog converter) --- the peripheral that produces from a number a true, adjustable
 DC voltage at the pin (Chapter 89k).
 
+**Debouncing** --- the filtering out of the brief bounce of mechanical buttons, so that one
+press counts as one event (Chapter 35).
+
 **DMA** (Direct Memory Access) --- a chip that shovels data between memory and
 peripheral without the CPU and thus keeps it free for urgent matters (Chapter 68).
+
+**Duty cycle** --- the share of the on-time in a PWM period, in
+percent (Chapter 25).
 
 **EMC** (electromagnetic compatibility) --- the property of not disturbing others and being itself
 disturbance-resistant; half hardware, half defensive firmware (Chapter 82, 89d).
 
 **Endianness** --- the order of the bytes of a multi-byte number in memory: big-endian (highest
 byte first) or little-endian (Chapter 89m).
-
-**Debouncing** --- the filtering out of the brief bounce of mechanical buttons, so that one
-press counts as one event (Chapter 35).
 
 **Entropy** --- true, physically gained unpredictability; needed for keys and
 identifiers, where pseudorandomness does not suffice (Chapter 89j).
@@ -109,35 +130,24 @@ event may interrupt the running ISR of a less important one (nesting) (Chapter 2
 **ISR** (Interrupt Service Routine) --- the short function that an interrupt triggers; it
 must be fast and treat shared variables `volatile` (Chapter 17, 22).
 
-**Calibration** --- the correcting of the individual deviation of a sensor/device against a
-known reference, correction values in the NVM (Chapter 83, 87).
-
-**Characteristic curve** --- the relationship between physical quantity and measured value of a sensor, often
-nonlinear and interpolated by a table (Chapter 83).
-
-**Critical section** --- a short code part for whose duration interrupts are disabled, so that
-a multi-step access to shared data stays indivisible (Chapter 52a).
-
-**Comparator** --- a peripheral that compares two voltages and delivers a bit in hardware
---- faster than any ADC comparison (Chapter 89k).
-
-**Complementary filter** --- a simple fusion method that mixes the fast values of one and
-the drift-free values of the other sensor in a fixed ratio (Chapter 84).
-
 **LFSR** (linear feedback shift register) --- a tiny pseudorandom generator from
 shifting and XOR, related to the CRC (Chapter 89j, 71).
 
-**LoRa** --- a radio technology of very large range at a tiny data rate and low current, for
-a few bytes over kilometres (Chapter 89a).
-
 **Lookup table** (LUT) --- precomputed values in the flash that at runtime are only
 read back: computation time traded for memory (Chapter 89i).
+
+**LoRa** --- a radio technology of very large range at a tiny data rate and low current, for
+a few bytes over kilometres (Chapter 89a).
 
 **MISRA** --- a set of rules for safe C that forbids risky constructs; in functional
 safety often mandatory (Chapter 66, 89d).
 
 **Modbus** --- a plain, industrially ubiquitous serial master-slave protocol with
 address, function code, data, and CRC (Chapter 89n).
+
+**Nesting** (of interrupts) --- the case that a higher-priority ISR interrupts a running
+lower-priority one; requires special caution with shared data and with the stack
+(Chapter 22a).
 
 **NVM** (Non-Volatile Memory) --- collective term for memory that is retained without
 power: EEPROM, FRAM, and flash (Chapter 29, 85).
@@ -151,6 +161,12 @@ program (Chapter 20, 46, 69).
 **OTA** (Over the Air) --- the renewing of the firmware from afar; needs the A/B method and
 signature check to be safe (Chapter 89o).
 
+**Overflow** --- the “tipping over” of a number that grows beyond its type range; to be
+avoided with wider types and casts (Chapter 11, 46).
+
+**Peripheral Pin Select** (PPS) --- the technique of newer PICs to route peripheral signals freely onto
+remappable pins; inputs are assigned at the peripheral, outputs at the pin (Chapter 33a).
+
 **PID controller** --- a controller from proportional, integral, and differential component; P is the force,
 I the patience, D the caution (Chapter 76).
 
@@ -159,9 +175,6 @@ but computable sequence (Chapter 89j).
 
 **Pull-up / pull-down** --- a resistor that pulls a line at rest to high resp. low; needed
 with open-drain, reset pin, and open inputs (Chapter 58, 86).
-
-**Peripheral Pin Select** (PPS) --- the technique of newer PICs to route peripheral signals freely onto
-remappable pins; inputs are assigned at the peripheral, outputs at the pin (Chapter 33a).
 
 **PWM** (pulse-width modulation) --- a fast-switched signal whose duty cycle sets
 a mean power (Chapter 25, 76).
@@ -198,32 +211,25 @@ against tampering, unlike a CRC (Chapter 89o).
 **SPI** --- a fast serial bus with separate send, receive, and clock lines and
 four modes from CPOL/CPHA (Chapter 26, 57).
 
-**Clock tree** --- the path of the clock from the source over PLL and divider to CPU and peripheral
-(Chapter 69).
-
-**Duty cycle** --- the share of the on-time in a PWM period, in
-percent (Chapter 25).
+**State machine** --- a design that breaks a behaviour down into named states and transitions;
+the backbone of non-blocking firmware (Chapter 51, 67).
 
 **Timer** --- a hardware counter that measures time without blocking the main loop
 (Chapter 21).
 
-**Two-Speed Start-up** --- the start on the fast internal oscillator while the sluggish external
-crystal swings up, with seamless switching afterwards (Chapter 69a).
+**Torn access** (tearing) --- a multi-step read or written value that an
+interrupt cutting in between falsifies, so that it was valid at no point (Chapter 52a).
 
 **TRNG** (true random generator) --- a hardware noise source that delivers true random bytes
 --- the cleanest entropy source, where present (Chapter 89j).
 
-**UART** --- the classic asynchronous serial interface to the PC (Chapter 23, 56).
+**Two-Speed Start-up** --- the start on the fast internal oscillator while the sluggish external
+crystal swings up, with seamless switching afterwards (Chapter 69a).
 
-**Overflow** --- the “tipping over” of a number that grows beyond its type range; to be
-avoided with wider types and casts (Chapter 11, 46).
+**UART** --- the classic asynchronous serial interface to the PC (Chapter 23, 56).
 
 **USB** --- a host-centric, enumerating bus; the PIC is usually the device and reports
 over a class like CDC (Chapter 89).
-
-**Nesting** (of interrupts) --- the case that a higher-priority ISR interrupts a running
-lower-priority one; requires special caution with shared data and with the stack
-(Chapter 22a).
 
 **volatile** --- the keyword that forbids the compiler to optimize away accesses to a variable
 ; mandatory for registers and ISR-shared variables (Chapter 17, 65).
@@ -233,9 +239,3 @@ regularly reset it --- the last net against hangs (Chapter 28, 43).
 
 **Wear-leveling** --- the round-robin distribution of write operations across many memory cells, so that
 no single one wears out prematurely (Chapter 85).
-
-**Torn access** (tearing) --- a multi-step read or written value that an
-interrupt cutting in between falsifies, so that it was valid at no point (Chapter 52a).
-
-**State machine** --- a design that breaks a behaviour down into named states and transitions;
-the backbone of non-blocking firmware (Chapter 51, 67).
