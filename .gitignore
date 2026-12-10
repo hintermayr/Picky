@@ -15,8 +15,7 @@ build/
 *.map
 *.d
 
-# Book build output (sources are kept; PDF + rendered diagrams are generated)
-book/picky-buch.pdf
+# Book build output (the PDF is committed; rendered diagrams are generated)
 book/diagrams/out/
 
 # Editor / OS
@@ -27,5 +26,5 @@ book/diagrams/out/
 # Project-local device/config caches
 **/.picky/devices/imported.json
 
-# English book build output (the PDF is committed on request; rendered diagrams are generated)
+# English book build output (the PDF is committed; rendered diagrams are generated)
 book-en/diagrams/out/
