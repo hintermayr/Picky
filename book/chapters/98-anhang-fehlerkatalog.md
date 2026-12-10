@@ -77,8 +77,7 @@ eigentlichen Programmcode. Diese Disziplin --- vom Einfachen und Häufigen zum K
 --- ist das ganze Geheimnis effizienter Fehlersuche.
 \end{hinweis}
 
-Mit diesem Katalog schließt das Buch. Von der ersten Zeile über jede Schnittstelle, jede Familie,
-jedes Werkzeug bis zum fertigen Produkt und seinen Fehlern haben wir den Weg genommen. Was bleibt,
-ist das Tun --- und die Gewissheit, dass jeder Fehler, der kommt, schon einmal jemandem begegnet ist
-und eine Ursache hat, die man finden kann. Genau das macht aus dem Lesenden einen, der Firmware
-schreibt. Viel Freude dabei --- von Mammut.
+Dieser Katalog ist die Quintessenz der Fehlersuche: Jeder Fehler, der kommt, ist schon einmal
+jemandem begegnet und hat eine Ursache, die man finden kann --- vom Einfachen und Häufigen zum
+Komplexen und Seltenen. Der letzte Anhang stellt daneben die sprachlichen Fallstricke von C selbst,
+denn auch sie sind wiederkehrende Ursachen, die man kennen muss.

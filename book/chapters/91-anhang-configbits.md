@@ -78,3 +78,40 @@ Bits also nicht aus dem Nichts tippen. Dennoch lohnt es, ihre Bedeutung zu kenne
 denn wenn ein Gerät schweigt, ist der Blick auf Oszillator- und Watchdog-Bit oft der
 kürzeste Weg zur Lösung.
 \end{hinweis}
+
+## Die fünf Bits, die am häufigsten Ärger machen
+
+Die genaue Zahl der Config-Bits geht in die Dutzende, doch eine Handvoll ist für fast alle
+,,tut-nicht``-Fälle verantwortlich. Diese kennt man am besten auswendig (Kapitel 46, Anhang K):
+
+- **Oszillatorauswahl** (`FOSC`, `FNOSC`, `POSCMOD` …) --- *die* Fehlerquelle Nummer eins. Sie
+  legt fest, *woher* der Takt kommt: interner Oszillator, externer Quarz, mit oder ohne PLL. Steht
+  hier etwas anderes, als die Platine hergibt (Quarz gewählt, aber keiner bestückt --- oder
+  umgekehrt), bekommt der Chip gar keinen oder den falschen Takt, und *keine* Zeit im Programm
+  stimmt. Erst recht muss `F_CPU` im Code zu dieser Wahl passen.
+- **Watchdog-Enable** (`WDTE`, `FWDTEN`) --- ist er versehentlich *an* und wird nicht regelmäßig
+  zurückgestellt, setzt er den Chip ständig zurück: Das Gerät scheint endlos neu zu starten
+  (Kapitel 28).
+- **Low-Voltage-Programming / Debug-Pins** (`LVP`, `JTAGEN`, `ICSP`) --- stehen sie falsch, blockieren
+  oder vertauschen sie Beine, die man eigentlich als GPIO nutzen will, oder das Flashen schlägt fehl.
+- **Brown-out-Reset** (`BOREN`) --- sinnvoll zur Sicherheit, aber bei einer zu hoch gewählten Schwelle
+  oder einer schwachen Versorgung hält er den Chip im Dauer-Reset.
+- **Code-Protection** (`CP`) --- einmal eingeschaltet, lässt sich der Flash nicht mehr auslesen (und
+  beim Debuggen oft nicht mehr erreichen); versehentlich gesetzt, erschwert es jede weitere Arbeit.
+
+\begin{werkstatt}[Config-Bits prüfen in 30 Sekunden]
+Wenn ein frisch geflashtes Gerät nichts tut, geht der schnellste Blick in dieser Reihenfolge:
+\textbf{(1)} Oszillator-Bit --- passt die gewählte Taktquelle zur Platine, und stimmt \texttt{F\_CPU}?
+\textbf{(2)} Watchdog-Bit --- ist er an und wird nicht gefüttert (sieht aus wie Dauer-Reset)?
+\textbf{(3)} Reset/Brown-out --- hält etwas den Chip im Reset? Diese drei erklären die große Mehrheit
+der Fälle (Anhang K). Erst danach lohnt der Blick in den Programmcode --- die Fuses prüft man
+\emph{zuerst}, weil sie \emph{vor} der ersten Programmzeile wirken.
+\end{werkstatt}
+
+\begin{hinweis}[Fuses sind kein Programm --- sie gelten sofort und dauerhaft]
+Anders als Code werden Config-Bits nicht ,,ausgeführt``; sie stehen fest, sobald der Chip
+programmiert ist, und prägen sein Verhalten vom ersten Takt an (Kapitel 28). Darum kann kein noch
+so guter Code einen falsch gesetzten Oszillator oder einen aktiven Watchdog ,,reparieren`` --- die
+Fuses liegen \emph{unter} dem Programm. Man ändert sie nur durch erneutes Programmieren. Wer das
+verinnerlicht, sucht Takt- und Reset-Probleme an der richtigen Stelle: in den Fuses, nicht im Code.
+\end{hinweis}
