@@ -119,5 +119,7 @@ Interpreter verarbeitet \emph{ausschließlich} Eingaben von außen --- also muss
 misstrauisch sein. Robuste Konsolen sterben nicht an Tippfehlern (Kapitel 43).
 \end{loesung}
 
-Der Interpreter liest Befehle. Manche davon verlangen eine Rechnung --- und oft eine, für die der
-kleine PIC keine Fließkomma-Einheit hat. Wie man ohne sie rechnet, zeigt das nächste Kapitel.
+Der Interpreter liest Befehle --- und ihre Argumente kommen als *Text*: die ,,500`` in
+\texttt{pwm 500} ist eine Zeichenkette, keine Zahl. Bevor man damit rechnen kann, muss man Text in
+Zahlen verwandeln und Zahlen wieder in Text --- und das, ohne das schwergewichtige \texttt{printf}.
+Davon handelt das nächste Kapitel.
