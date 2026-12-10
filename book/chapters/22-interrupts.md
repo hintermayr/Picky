@@ -150,7 +150,7 @@ sauberer, interrupt-getriebener Firmware.
 \end{loesung}
 
 Mit Interrupts haben wir das letzte allgemeine Werkzeug der Zeitbeherrschung in der
-Hand. Nun können wir uns den konkreten Kommunikations-Peripherien zuwenden, die auf
-genau diesen Mechanismen aufbauen. Den Anfang macht die klassischste und
-lehrreichste von allen: die serielle Schnittstelle, der UART --- mit ihr gibt der
-Chip zum ersten Mal lesbare Worte von sich.
+Hand --- fast. Bisher taten wir, als käme immer nur ein Ereignis zur Zeit. Was aber, wenn
+ein *dringendes* Ereignis eintrifft, während die ISR eines *unwichtigen* noch läuft? Wer
+darf wen unterbrechen? Dieser Frage --- den Prioritäten und der Verschachtelung --- widmet
+sich das nächste Kapitel, bevor wir zu den konkreten Peripherien übergehen.
