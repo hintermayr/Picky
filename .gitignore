@@ -27,6 +27,5 @@ book/diagrams/out/
 # Project-local device/config caches
 **/.picky/devices/imported.json
 
-# English book build output (mirror of book/)
-book-en/picky-book-en.pdf
+# English book build output (the PDF is committed on request; rendered diagrams are generated)
 book-en/diagrams/out/
