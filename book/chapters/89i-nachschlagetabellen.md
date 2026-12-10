@@ -84,5 +84,6 @@ Eingaberaum und die Kosten abschätzen, dann entscheiden --- genau wie bei der S
 (Kapitel 85).
 \end{loesung}
 
-Tabellen liefern feste Werte ab. Manchmal aber braucht man das Gegenteil --- einen Wert, der
-*nicht* vorhersehbar ist. Woher ein Mikrocontroller Zufall nimmt, klärt das nächste Kapitel.
+Tabellen liefern nicht nur Zahlen ab --- eine Tabelle kann auch das *Verhalten* eines Programms
+steuern: welcher Zustand bei welchem Ereignis folgt. Diese besonders mächtige Spielart, der
+tabellengetriebene Zustandsautomat, ist das Thema des nächsten Kapitels.
