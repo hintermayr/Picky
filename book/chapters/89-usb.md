@@ -1,6 +1,6 @@
 \part{Werkzeug, Funk und Außenwelt}
 
-# USB verstehen: der universelle Stecker
+# 89 USB verstehen: der universelle Stecker
 
 \epigraph{„USB ist bequem für den, der es benutzt --- und ehrfurchtgebietend für den, der es versteht.“}{--- Mammut}
 

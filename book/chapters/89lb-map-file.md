@@ -1,4 +1,4 @@
-# Das Map-File lesen: Speicher sichtbar machen
+# 89lb Das Map-File lesen: Speicher sichtbar machen
 
 \epigraph{„Ein Programm, das ,gerade noch passt`, passt gerade noch nicht. Das Map-File sagt dir, wie knapp es wirklich ist.“}{--- Mammut}
 

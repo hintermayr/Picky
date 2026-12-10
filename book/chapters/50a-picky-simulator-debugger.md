@@ -1,4 +1,4 @@
-# Simulieren und Debuggen mit Picky
+# 50a Simulieren und Debuggen mit Picky
 
 \epigraph{„Ein Fehler, den du siehst, ist schon halb behoben. Ein Debugger macht das Unsichtbare sichtbar.“}{--- Mammut}
 

@@ -1,6 +1,6 @@
 \part{Drei Projekte von Anfang bis Ende}
 
-# Projekt 1: Ein Datenlogger mit SD-Karte
+# 89e Projekt 1: Ein Datenlogger mit SD-Karte
 
 \epigraph{„Ein Projekt ist der Prüfstein des Gelernten: Hier zeigt sich, ob die Einzelteile ein Ganzes ergeben.“}{--- Mammut}
 

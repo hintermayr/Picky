@@ -1,4 +1,4 @@
-# I²C im Detail: zwei Drähte für viele
+# 58 I²C im Detail: zwei Drähte für viele
 
 \epigraph{„Sparsamkeit an Drähten erkauft man mit Reichtum an Regeln.“}{--- Mammut}
 

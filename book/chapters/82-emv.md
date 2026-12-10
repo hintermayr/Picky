@@ -1,4 +1,4 @@
-# EMV und Signalintegrität: wenn es nur fast funktioniert
+# 82 EMV und Signalintegrität: wenn es nur fast funktioniert
 
 \epigraph{„Das tückischste Gerät ist das, das meistens läuft. Der Fehler, der nur manchmal kommt, wohnt oft in der Masse.“}{--- Mammut}
 

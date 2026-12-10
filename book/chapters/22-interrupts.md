@@ -1,4 +1,4 @@
-# Interrupts: wenn die Maschine aufhorcht
+# 22 Interrupts: wenn die Maschine aufhorcht
 
 \epigraph{„Ein Interrupt ist das Klopfen an der Tür, das man nicht überhören kann.“}{--- Mammut}
 

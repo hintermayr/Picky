@@ -1,4 +1,4 @@
-# Speicher und Harvard: zwei getrennte Welten
+# 18 Speicher und Harvard: zwei getrennte Welten
 
 \epigraph{„Auf dem PIC wohnen Code und Daten in verschiedenen Häusern --- und die Post wird nicht automatisch weitergeleitet.“}{--- Mammut}
 

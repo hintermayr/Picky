@@ -1,4 +1,4 @@
-# Die analoge Signalkette: verstärken, filtern, schützen
+# 81 Die analoge Signalkette: verstärken, filtern, schützen
 
 \epigraph{„Ein guter Sensor und ein guter ADC nützen nichts, wenn dazwischen Pfusch liegt.“}{--- Mammut}
 

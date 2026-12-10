@@ -1,4 +1,4 @@
-# CAN: der robuste Feldbus
+# 60 CAN: der robuste Feldbus
 
 \epigraph{„Wo es rüttelt, staubt und funkt, zählt nicht Tempo, sondern Verlässlichkeit.“}{--- Mammut}
 

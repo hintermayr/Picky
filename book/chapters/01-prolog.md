@@ -1,6 +1,6 @@
 \part{Herkunft: Geschichte und Grundlagen}
 
-# Prolog: Eine LED in der Nacht
+# 1 Prolog: Eine LED in der Nacht
 
 \epigraph{„Am Anfang war das Register, und das Register war leer.“}{--- aus einem Datenblatt, frei zitiert}
 

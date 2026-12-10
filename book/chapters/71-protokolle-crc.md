@@ -1,4 +1,4 @@
-# Protokolle entwerfen: Rahmen, Prüfsummen, CRC
+# 71 Protokolle entwerfen: Rahmen, Prüfsummen, CRC
 
 \epigraph{„Ein Draht lügt gelegentlich. Ein gutes Protokoll ertappt ihn dabei.“}{--- Mammut}
 

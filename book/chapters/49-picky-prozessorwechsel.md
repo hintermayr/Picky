@@ -1,4 +1,4 @@
-# Den Prozessor wechseln
+# 49 Den Prozessor wechseln
 
 \epigraph{„Der beste Code ist der, den du nicht noch einmal schreiben musst, wenn sich die Hardware ändert.“}{--- Mammut}
 

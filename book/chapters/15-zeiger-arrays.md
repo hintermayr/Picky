@@ -1,4 +1,4 @@
-# Zeiger und Arrays: Adressen und Reihen
+# 15 Zeiger und Arrays: Adressen und Reihen
 
 \epigraph{„Ein Zeiger ist keine Zahl, die man hat --- sondern ein Ort, den man meint.“}{--- Mammut}
 

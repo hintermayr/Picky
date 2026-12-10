@@ -1,4 +1,4 @@
-# Der Taktbaum: Oszillatoren, PLL und Teiler
+# 69 Der Taktbaum: Oszillatoren, PLL und Teiler
 
 \epigraph{„Alles im Chip tanzt nach einem Takt. Stimmt der Takt nicht, stolpert das ganze Werk.“}{--- Mammut}
 

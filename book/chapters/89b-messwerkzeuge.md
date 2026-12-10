@@ -1,4 +1,4 @@
-# Dem Signal zusehen: Oszilloskop und Logic-Analyzer
+# 89b Dem Signal zusehen: Oszilloskop und Logic-Analyzer
 
 \epigraph{„Der Debugger zeigt, was die Software denkt. Das Oszilloskop zeigt, was wirklich geschieht.“}{--- Mammut}
 

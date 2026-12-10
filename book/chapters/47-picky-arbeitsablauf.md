@@ -1,6 +1,6 @@
 \part{Programmieren mit Picky}
 
-# Der Arbeitsablauf mit Picky
+# 47 Der Arbeitsablauf mit Picky
 
 \epigraph{„Ein Werkzeug ist dann gut, wenn es dir aus dem Weg geht --- und im richtigen Moment zur Stelle ist.“}{--- Mammut}
 

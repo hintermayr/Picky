@@ -1,4 +1,4 @@
-# PWM: analog wirken mit digitalen Mitteln
+# 25 PWM: analog wirken mit digitalen Mitteln
 
 \epigraph{„Schnell genug blinken sieht aus wie Leuchten.“}{--- Mammut}
 

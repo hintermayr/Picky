@@ -1,4 +1,4 @@
-# Motoren und Regelung: die Welt bewegen
+# 76 Motoren und Regelung: die Welt bewegen
 
 \epigraph{„Ein Ausgang, der nur schaltet, ist ein Schalter. Ein Ausgang, der regelt, ist ein Ingenieur.“}{--- Mammut}
 

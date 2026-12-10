@@ -1,4 +1,4 @@
-# Bedienung: Taster, Drehgeber, Menüs
+# 78 Bedienung: Taster, Drehgeber, Menüs
 
 \epigraph{„Ein gutes Bedienteil verzeiht die zittrige Hand und errät die Absicht.“}{--- Mammut}
 

@@ -1,4 +1,4 @@
-# Werkstatt: Motor und Servo
+# 38 Werkstatt: Motor und Servo
 
 \epigraph{„Einen Motor zu steuern heißt, Energie zu dosieren --- und das kann der Chip nur durch schnelles An und Aus.“}{--- Mammut}
 

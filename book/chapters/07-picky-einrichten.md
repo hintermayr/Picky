@@ -1,4 +1,4 @@
-# Die Picky-IDE einrichten
+# 7 Die Picky-IDE einrichten
 
 \epigraph{„Die halbe Arbeit ist getan, wenn die Werkbank aufgeräumt ist.“}{--- Mammut}
 

@@ -1,4 +1,4 @@
-# Wie der Compiler C in Assembler übersetzt
+# 64 Wie der Compiler C in Assembler übersetzt
 
 \epigraph{„Der Compiler ist kein Zauberer. Er ist ein sehr gewissenhafter Übersetzer --- und man kann ihm über die Schulter sehen.“}{--- Mammut}
 

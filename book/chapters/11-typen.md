@@ -1,6 +1,6 @@
 \part{Die Sprache C für die Maschine}
 
-# Typen: wie viel Platz eine Zahl braucht
+# 11 Typen: wie viel Platz eine Zahl braucht
 
 \epigraph{„Auf dem PC fragt niemand, wie groß eine Zahl ist. Auf dem PIC fragt man nichts anderes.“}{--- Mammut}
 

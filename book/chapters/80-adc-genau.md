@@ -1,6 +1,6 @@
 \part{Die analoge Wirklichkeit}
 
-# Den ADC genau machen: Auflösung, Referenz, Rauschen
+# 80 Den ADC genau machen: Auflösung, Referenz, Rauschen
 
 \epigraph{„Die Welt ist analog; der Chip ist digital. Zwischen beiden steht der ADC --- und er lügt, wenn man ihn lässt.“}{--- Mammut}
 

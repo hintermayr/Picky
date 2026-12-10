@@ -1,4 +1,4 @@
-# DMA: Daten bewegen, ohne die CPU zu bemühen
+# 68 DMA: Daten bewegen, ohne die CPU zu bemühen
 
 \epigraph{„Der beste Arbeiter ist der, der die Arbeit erledigt, während du an etwas anderes denkst.“}{--- Mammut}
 

@@ -1,4 +1,4 @@
-# Bootloader und Firmware-Update
+# 70 Bootloader und Firmware-Update
 
 \epigraph{„Ein Gerät, das sich selbst erneuern kann, altert nicht --- es lernt.“}{--- Mammut}
 

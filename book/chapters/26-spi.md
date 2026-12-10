@@ -1,4 +1,4 @@
-# SPI: der schnelle Draht zwischen Chips
+# 26 SPI: der schnelle Draht zwischen Chips
 
 \epigraph{„Vier Drähte, ein Takt, kein Gerede --- SPI ist die Autobahn unter den Bussen.“}{--- Mammut}
 

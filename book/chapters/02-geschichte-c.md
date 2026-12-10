@@ -1,4 +1,4 @@
-# Die Geburt von C
+# 2 Die Geburt von C
 
 \epigraph{„C ist eine Sprache, die nicht entworfen, sondern gewachsen ist.“}{--- sinngemäß Dennis Ritchie}
 

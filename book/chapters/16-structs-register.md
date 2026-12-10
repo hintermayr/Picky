@@ -1,4 +1,4 @@
-# Structs und Register: Dinge mit Namen
+# 16 Structs und Register: Dinge mit Namen
 
 \epigraph{„Ein Register ohne Namen ist eine Telefonnummer ohne Kontakt.“}{--- Mammut}
 

@@ -1,4 +1,4 @@
-# Die ARM-Welt: PIC32C und Cortex-M
+# 50 Die ARM-Welt: PIC32C und Cortex-M
 
 \epigraph{„Ein neuer Kern spricht eine neue Sprache --- aber die Grammatik des Handwerks bleibt.“}{--- Mammut}
 

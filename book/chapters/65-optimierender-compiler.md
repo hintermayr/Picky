@@ -1,4 +1,4 @@
-# Wie ein optimierender Compiler arbeitet
+# 65 Wie ein optimierender Compiler arbeitet
 
 \epigraph{„Ein guter Compiler tut, was du meinst --- nicht, was du schreibst. Meist ist das ein Segen, manchmal eine Falle.“}{--- Mammut}
 

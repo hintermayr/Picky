@@ -1,4 +1,4 @@
-# Watchdog, Reset und Stromsparen
+# 28 Watchdog, Reset und Stromsparen
 
 \epigraph{„Ein gutes Gerät erholt sich von seinen eigenen Fehlern, bevor jemand sie bemerkt.“}{--- Mammut}
 

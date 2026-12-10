@@ -1,4 +1,4 @@
-# Projekt 3: Ein funkender Sensorknoten für Jahre
+# 89g Projekt 3: Ein funkender Sensorknoten für Jahre
 
 \epigraph{„Jedes Mikroampere, das man im Schlaf verschwendet, bezahlt man mit Wochen Batterielaufzeit.“}{--- Mammut}
 

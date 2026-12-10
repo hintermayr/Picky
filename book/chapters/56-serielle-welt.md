@@ -1,6 +1,6 @@
 \part{Schnittstellen und Busse im Detail}
 
-# Die serielle Welt: UART, RS-232, RS-485
+# 56 Die serielle Welt: UART, RS-232, RS-485
 
 \epigraph{„Zwei Drähte und eine Verabredung über die Zeit --- mehr braucht es nicht, um zu reden.“}{--- Mammut}
 

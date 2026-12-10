@@ -1,4 +1,4 @@
-# Werkstatt: ein Display ansteuern
+# 39 Werkstatt: ein Display ansteuern
 
 \epigraph{„Ein Gerät mit eigener Anzeige braucht keinen Zeugen mehr --- es spricht für sich.“}{--- Mammut}
 

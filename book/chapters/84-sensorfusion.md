@@ -1,4 +1,4 @@
-# Sensorfusion: aus vielen Messungen eine Wahrheit
+# 84 Sensorfusion: aus vielen Messungen eine Wahrheit
 
 \epigraph{„Ein Zeuge irrt, zwei widersprechen sich, viele ergeben ein Bild. So auch Sensoren.“}{--- Mammut}
 

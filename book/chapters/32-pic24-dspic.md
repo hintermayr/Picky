@@ -1,4 +1,4 @@
-# Die Rechner: PIC24 und dsPIC
+# 32 Die Rechner: PIC24 und dsPIC
 
 \epigraph{„Mit 16 Bit beginnt das Rechnen Freude zu machen.“}{--- Mammut}
 

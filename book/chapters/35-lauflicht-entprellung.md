@@ -1,6 +1,6 @@
 \part{Werkstätten: Projekte von Anfang bis Ende}
 
-# Werkstatt: Lauflicht mit Entprellung
+# 35 Werkstatt: Lauflicht mit Entprellung
 
 \epigraph{„Das erste richtige Projekt ist das, bei dem zum ersten Mal mehrere Dinge zugleich stimmen müssen.“}{--- Mammut}
 

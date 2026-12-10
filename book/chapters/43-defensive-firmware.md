@@ -1,6 +1,6 @@
 \part{Handwerk und Qualität}
 
-# Defensive Firmware
+# 43 Defensive Firmware
 
 \epigraph{„Code, der nur im Guten funktioniert, ist eine Schönwetter-Brücke. Eine Brücke baut man für den Sturm.“}{--- Mammut}
 

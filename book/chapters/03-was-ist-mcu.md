@@ -1,4 +1,4 @@
-# Von Bits und Bausteinen: was ein Microcontroller ist
+# 3 Von Bits und Bausteinen: was ein Microcontroller ist
 
 \epigraph{„Ein Computer ist eine Maschine, die darauf wartet, missverstanden zu werden.“}{--- Mammut, an einem langen Abend}
 

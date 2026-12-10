@@ -1,4 +1,4 @@
-# Der Ringpuffer: Brücke zwischen schnell und langsam
+# 52 Der Ringpuffer: Brücke zwischen schnell und langsam
 
 \epigraph{„Zwischen dem, der in Eile ist, und dem, der Zeit hat, steht ein guter Puffer.“}{--- Mammut}
 

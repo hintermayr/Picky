@@ -1,4 +1,4 @@
-# NVM: Daten, die den Stromausfall überleben
+# 29 NVM: Daten, die den Stromausfall überleben
 
 \epigraph{„Was der Chip sich merken soll, muss er aufschreiben --- der RAM vergisst beim Abschalten alles.“}{--- Mammut}
 

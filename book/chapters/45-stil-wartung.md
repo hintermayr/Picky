@@ -1,4 +1,4 @@
-# Stil und Wartbarkeit
+# 45 Stil und Wartbarkeit
 
 \epigraph{„Code wird einmal geschrieben und hundertmal gelesen. Schreibe für die hundert Leser, nicht für den einen Schreiber.“}{--- Mammut}
 

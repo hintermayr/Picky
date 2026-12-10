@@ -1,4 +1,4 @@
-# Stromsparen: Schlafen, Wecken, Haushalten
+# 55 Stromsparen: Schlafen, Wecken, Haushalten
 
 \epigraph{„Der sparsamste Befehl ist der, den die Maschine gar nicht erst ausführt.“}{--- Mammut}
 

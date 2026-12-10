@@ -1,4 +1,4 @@
-# Werkstatt: ein kleiner Scheduler
+# 40 Werkstatt: ein kleiner Scheduler
 
 \epigraph{„Wenn die Aufgaben mehr werden als die Finger an einer Hand, braucht die Hauptschleife einen Plan.“}{--- Mammut}
 

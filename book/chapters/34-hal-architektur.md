@@ -1,4 +1,4 @@
-# Portabel schreiben: die Picky-HAL
+# 34 Portabel schreiben: die Picky-HAL
 
 \epigraph{„Eine gute Abstraktion verschweigt nicht, was darunter geschieht --- sie ordnet es nur.“}{--- Mammut}
 

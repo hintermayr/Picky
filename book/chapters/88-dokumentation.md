@@ -1,4 +1,4 @@
-# Dokumentation, die man liest
+# 88 Dokumentation, die man liest
 
 \epigraph{„Code sagt, \emph{was} geschieht. Nur die Dokumentation sagt, \emph{warum}.“}{--- Mammut}
 

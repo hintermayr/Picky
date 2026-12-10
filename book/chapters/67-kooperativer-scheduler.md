@@ -1,6 +1,6 @@
 \part{Firmware im Großen: Architektur und Praxis}
 
-# Viele Aufgaben, ein Kern: der kooperative Scheduler
+# 67 Viele Aufgaben, ein Kern: der kooperative Scheduler
 
 \epigraph{„Ein guter Plan lässt jeden zur rechten Zeit dran kommen --- ohne Aufseher.“}{--- Mammut}
 

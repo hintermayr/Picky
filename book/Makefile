@@ -33,7 +33,7 @@ PANDOC_OPTS  = --from=markdown+tex_math_dollars+raw_tex \
                --listings \
                -H $(PREAMBLE) \
                --lua-filter=$(FILTER) \
-               --toc --number-sections \
+               --toc \
                --top-level-division=chapter
 
 .PHONY: all pdf diagrams clean distclean count

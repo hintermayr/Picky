@@ -1,4 +1,4 @@
-# Firmware aus der Ferne erneuern --- sicher
+# 89o Firmware aus der Ferne erneuern --- sicher
 
 \epigraph{„Ein Update, das schiefgeht, verwandelt ein Gerät in einen Briefbeschwerer. Ein Update, das manipuliert wird, verwandelt es in eine Waffe.“}{--- Mammut}
 

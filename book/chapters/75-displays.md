@@ -1,4 +1,4 @@
-# Displays: dem Gerät ein Gesicht geben
+# 75 Displays: dem Gerät ein Gesicht geben
 
 \epigraph{„Was der Chip denkt, bleibt verborgen --- bis ein Display es ausspricht.“}{--- Mammut}
 

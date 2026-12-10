@@ -1,4 +1,4 @@
-# Wenn ein RTOS sich lohnt
+# 79 Wenn ein RTOS sich lohnt
 
 \epigraph{„Ein Betriebssystem ist eine Wette: dass die Ordnung, die es schenkt, mehr wert ist als die Einfachheit, die es nimmt.“}{--- Mammut}
 

@@ -1,4 +1,4 @@
-# Werkstatt: ein Datenlogger
+# 41 Werkstatt: ein Datenlogger
 
 \epigraph{„Ein Messwert, der niemand überdauert, ist ein Flüstern im Wind. Ein aufgezeichneter Messwert ist ein Zeuge.“}{--- Mammut}
 

@@ -1,6 +1,6 @@
 \part{Vom Baustein zum Produkt}
 
-# Schaltplan und Platine lesen
+# 86 Schaltplan und Platine lesen
 
 \epigraph{„Der Schaltplan ist die Landkarte. Wer ihn nicht lesen kann, verirrt sich schon im Vorgarten.“}{--- Mammut}
 

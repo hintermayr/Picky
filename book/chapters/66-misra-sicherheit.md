@@ -1,6 +1,6 @@
 \part{Sicherheit und Normen}
 
-# Sicherheitskritische Firmware und MISRA C
+# 66 Sicherheitskritische Firmware und MISRA C
 
 \epigraph{„Wenn ein Fehler jemanden verletzen kann, ist Eleganz zweitrangig und Beweisbarkeit alles.“}{--- Mammut}
 

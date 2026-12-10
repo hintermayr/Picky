@@ -1,4 +1,4 @@
-# Simulieren und Debuggen: gpsim und gdb
+# 10 Simulieren und Debuggen: gpsim und gdb
 
 \epigraph{„Ein Programm, das man nicht beobachten kann, versteht man nicht --- man hofft nur.“}{--- Mammut}
 

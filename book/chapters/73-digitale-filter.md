@@ -1,4 +1,4 @@
-# Digitale Filter: Signale glätten und formen
+# 73 Digitale Filter: Signale glätten und formen
 
 \epigraph{„Ein roher Messwert ist ein Gerücht. Ein gefilterter ist eine Aussage.“}{--- Mammut}
 

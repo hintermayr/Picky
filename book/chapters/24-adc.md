@@ -1,4 +1,4 @@
-# ADC: die analoge Welt in Zahlen
+# 24 ADC: die analoge Welt in Zahlen
 
 \epigraph{„Die Wirklichkeit kennt kein An und Aus --- nur Mehr und Weniger.“}{--- Mammut}
 

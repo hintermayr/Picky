@@ -1,4 +1,4 @@
-# Timer: Zeit, die nebenbei vergeht
+# 21 Timer: Zeit, die nebenbei vergeht
 
 \epigraph{„Der Anfänger wartet auf die Zeit. Der Könner lässt sie für sich arbeiten.“}{--- Mammut}
 

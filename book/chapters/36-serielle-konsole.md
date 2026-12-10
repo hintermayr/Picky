@@ -1,4 +1,4 @@
-# Werkstatt: eine serielle Konsole
+# 36 Werkstatt: eine serielle Konsole
 
 \epigraph{„Gib einem Gerät eine Kommandozeile, und du kannst mit ihm reden wie mit einem alten Freund.“}{--- Mammut}
 

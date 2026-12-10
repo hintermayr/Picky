@@ -7,6 +7,15 @@
 \usepackage{microtype}
 \usepackage{ragged2e}
 
+% ---- Nummerierung ----
+% Kapitel/Abschnitte tragen ihre feste Nummer (z.B. "19", "89l") direkt im
+% Titeltext, passend zu den "Kapitel NN"-Querverweisen. Darum die automatische
+% Nummerierung von Kapiteln/Abschnitten unterdruecken (Teile bleiben nummeriert).
+\setcounter{secnumdepth}{-1}
+% Abbildungen fortlaufend zaehlen (nicht pro Kapitel), da Kapitel keine Nummer tragen.
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
 % ---- Farben ----
 \usepackage{xcolor}
 \definecolor{pickyInk}{HTML}{1A1A1A}       % Fließtext fast-schwarz

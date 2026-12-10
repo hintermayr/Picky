@@ -1,4 +1,4 @@
-# Firmware auf dem PC testen
+# 74 Firmware auf dem PC testen
 
 \epigraph{„Prüfe die Logik dort, wo das Prüfen leicht ist --- nicht dort, wo der Fehler teuer wird.“}{--- Mammut}
 

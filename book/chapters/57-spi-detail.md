@@ -1,4 +1,4 @@
-# SPI im Detail: vier Drähte, volle Fahrt
+# 57 SPI im Detail: vier Drähte, volle Fahrt
 
 \epigraph{„Ein gemeinsamer Takt macht aus zwei Fremden ein eingespieltes Paar.“}{--- Mammut}
 

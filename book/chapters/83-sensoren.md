@@ -1,4 +1,4 @@
-# Sensoren verstehen: Kennlinie und Kalibrierung
+# 83 Sensoren verstehen: Kennlinie und Kalibrierung
 
 \epigraph{„Ein Sensor misst nie, was du willst --- er misst, was er misst. Die Übersetzung ist deine Aufgabe.“}{--- Mammut}
 

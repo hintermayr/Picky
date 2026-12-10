@@ -1,4 +1,4 @@
-# 1-Wire: ein Draht für alles
+# 59 1-Wire: ein Draht für alles
 
 \epigraph{„Wenn dir nur ein Draht bleibt, wird die Zeit selbst zur Sprache.“}{--- Mammut}
 

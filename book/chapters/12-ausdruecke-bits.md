@@ -1,4 +1,4 @@
-# Ausdrücke und Bits: die Währung der Maschine
+# 12 Ausdrücke und Bits: die Währung der Maschine
 
 \epigraph{„Wer Bits schieben kann, spricht die Muttersprache des Prozessors.“}{--- Mammut}
 

@@ -1,4 +1,4 @@
-# Werkstatt: ein Thermometer
+# 37 Werkstatt: ein Thermometer
 
 \epigraph{„Zwischen dem rohen Zahlenwert und einer Temperatur liegt die ganze Kunst der Messtechnik.“}{--- Mammut}
 

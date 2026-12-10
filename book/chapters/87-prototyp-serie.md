@@ -1,4 +1,4 @@
-# Vom Prototyp zur Serie
+# 87 Vom Prototyp zur Serie
 
 \epigraph{„Ein Gerät, das einmal funktioniert, ist ein Kunststück. Tausend, die funktionieren, sind ein Produkt.“}{--- Mammut}
 

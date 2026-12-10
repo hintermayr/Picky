@@ -1,4 +1,4 @@
-# Warum C auf kleinen Maschinen regiert
+# 4 Warum C auf kleinen Maschinen regiert
 
 \epigraph{„C ist tragbare Assemblersprache --- und das ist ein Kompliment.“}{--- ein Embedded-Veteran}
 

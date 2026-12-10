@@ -1,6 +1,6 @@
 \part{Fortgeschrittene Firmware-Techniken}
 
-# Zustandsautomaten: Ordnung im Ablauf
+# 51 Zustandsautomaten: Ordnung im Ablauf
 
 \epigraph{„Ein Programm, das nicht weiß, in welchem Zustand es ist, weiß gar nichts.“}{--- Mammut}
 

@@ -1,4 +1,4 @@
-# Daten, die bleiben: Speichertechnologien im Vergleich
+# 85 Daten, die bleiben: Speichertechnologien im Vergleich
 
 \epigraph{„Rechnen kann jeder Chip. Sich erinnern --- das will gelernt sein.“}{--- Mammut}
 

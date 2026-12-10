@@ -1,4 +1,4 @@
-# Analog ausgeben: DAC und Komparator
+# 89k Analog ausgeben: DAC und Komparator
 
 \epigraph{„Der ADC bringt die Welt in den Chip. Der DAC und der Komparator bringen den Chip zurück in die Welt.“}{--- Mammut}
 

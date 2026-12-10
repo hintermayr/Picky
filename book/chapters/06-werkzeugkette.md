@@ -1,6 +1,6 @@
 \part{Das Handwerkszeug}
 
-# Die Werkzeugkette: vom Text zur Maschine
+# 6 Die Werkzeugkette: vom Text zur Maschine
 
 \epigraph{„Ein Handwerker ist nur so gut wie sein Verständnis seiner Werkzeuge.“}{--- Mammut}
 

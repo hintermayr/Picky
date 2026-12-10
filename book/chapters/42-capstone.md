@@ -1,4 +1,4 @@
-# Abschlussprojekt: die Wetterstation
+# 42 Abschlussprojekt: die Wetterstation
 
 \epigraph{„Ein großes Gerät ist nichts als viele kleine, die einander nicht im Weg stehen.“}{--- Mammut}
 

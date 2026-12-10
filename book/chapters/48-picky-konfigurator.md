@@ -1,4 +1,4 @@
-# Der Hardware-Konfigurator
+# 48 Der Hardware-Konfigurator
 
 \epigraph{„Zeichne erst die Verdrahtung, dann schreib den Code --- nicht umgekehrt.“}{--- Mammut}
 

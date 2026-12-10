@@ -1,4 +1,4 @@
-# Die PIC-Dynastie im Überblick
+# 5 Die PIC-Dynastie im Überblick
 
 \epigraph{„Eine Familie erkennt man nicht an der Größe, sondern an der Ähnlichkeit.“}{--- Mammut}
 

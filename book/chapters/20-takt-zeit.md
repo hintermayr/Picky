@@ -1,4 +1,4 @@
-# Takt und Zeit: der Herzschlag der Maschine
+# 20 Takt und Zeit: der Herzschlag der Maschine
 
 \epigraph{„Zeit ist für den Prozessor nichts als das Zählen von Takten.“}{--- Mammut}
 

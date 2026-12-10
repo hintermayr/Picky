@@ -1,4 +1,4 @@
-# Zahlen als Text --- ohne printf
+# 89ha Zahlen als Text --- ohne printf
 
 \epigraph{„\texttt{printf} ist ein Schweizer Taschenmesser. Auf einem kleinen PIC schleppt man lieber das eine Messer, das man braucht.“}{--- Mammut}
 
@@ -109,6 +109,6 @@ Ziffer-zu-Zeichen-Abbildung wechseln. Wer sie einmal verstanden hat, braucht fü
 nie wieder das schwergewichtige \texttt{printf}.
 \end{loesung}
 
-Nun kann die Firmware Zahlen lesen und schreiben. Oft genug muss sie damit aber auch *rechnen* ---
-und zwar Dinge, die der kleine Chip ohne Fließkomma-Einheit nur mühsam berechnet. Die klassische
-Abhilfe, vorberechnete Werte abzulesen statt sie auszurechnen, zeigt das nächste Kapitel.
+Nun kann die Firmware Zahlen lesen und schreiben. Eine Zahl, die besonders oft in etwas
+Menschenlesbares verwandelt werden will, ist die *Zeit*: Eine Echtzeituhr liefert nackte Sekunden,
+der Mensch will ein Datum. Wie man das eine ins andere rechnet, zeigt das nächste Kapitel.

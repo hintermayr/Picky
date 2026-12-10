@@ -1,4 +1,4 @@
-# Speicher ohne `malloc`: Pools und feste Puffer
+# 72 Speicher ohne `malloc`: Pools und feste Puffer
 
 \epigraph{„Im Kleinen ist jeder Byte gezählt --- und jeder, der sich heimlich nimmt, wird zum Verräter.“}{--- Mammut}
 

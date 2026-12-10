@@ -1,4 +1,4 @@
-# Zeiger in der Praxis: Adressen beherrschen
+# 15a Zeiger in der Praxis: Adressen beherrschen
 
 \epigraph{„Ein Zeiger ist kein Wert --- er ist ein Weg zu einem Wert. Verwechsle beide nie.“}{--- Mammut}
 

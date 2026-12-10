@@ -1,4 +1,4 @@
-# Funktionen: Ordnung im knappen Raum
+# 14 Funktionen: Ordnung im knappen Raum
 
 \epigraph{„Ein guter Name ist die beste Dokumentation.“}{--- Mammut}
 

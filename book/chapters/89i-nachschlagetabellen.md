@@ -1,4 +1,4 @@
-# Nachschlagetabellen: Rechenzeit gegen Speicher tauschen
+# 89i Nachschlagetabellen: Rechenzeit gegen Speicher tauschen
 
 \epigraph{„Warum rechnen, was man schon weiß? Die Tabelle erinnert sich, damit der Prozessor nicht nachdenken muss.“}{--- Mammut}
 
